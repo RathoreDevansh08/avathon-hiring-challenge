@@ -1,52 +1,74 @@
-"""Public API of the telemetry module (spec/SPEC-telemetry.md). CONTRACT: stubs until implemented.
+"""Public API of the telemetry module (spec/SPEC-telemetry.md).
 
-Recording must never raise into callers and must never block the request path.
+Recording must never raise into callers and must never block the request path: every
+`record_*` builds a row and appends it to the process-wide buffered sink (see `sink.py`).
 """
 
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from typing import Any, Literal, TypeVar
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+import structlog
 
 from knowledge_assistant.platform import LLMClient
-from knowledge_assistant.telemetry.context import current_span, open_span, traced_callable
+from knowledge_assistant.telemetry.context import (
+    FinishedSpan,
+    current_span,
+    open_span,
+    traced_callable,
+)
 from knowledge_assistant.telemetry.log_config import configure_logging as _configure_logging
+from knowledge_assistant.telemetry.models import (
+    AgentStepEvent,
+    RetrievalEvent,
+    ReviewAction,
+    TraceContext,
+)
+from knowledge_assistant.telemetry.records import TelemetryRecord
+from knowledge_assistant.telemetry.service import (
+    agent_step_record,
+    feedback_record,
+    retrieval_record,
+    trace_record,
+)
+from knowledge_assistant.telemetry.sink import TelemetrySink, get_sink
 
 F = TypeVar("F", bound=Callable[..., Any])
 
-ReviewAction = Literal["auto", "approved", "edited", "rejected", "rewound"]
+__all__ = [
+    "AgentStepEvent",
+    "RetrievalEvent",
+    "ReviewAction",
+    "TelemetrySink",
+    "TraceContext",
+    "configure_logging",
+    "current_trace_id",
+    "flush",
+    "get_sink",
+    "instrument",
+    "record_agent_step",
+    "record_feedback",
+    "record_retrieval",
+    "trace",
+    "traced",
+]
+
+_log = structlog.get_logger(__name__)
 
 
-class TraceContext(BaseModel):
-    trace_id: UUID
-    span_id: UUID
-    name: str
+def _emit(build: Callable[[], TelemetryRecord]) -> None:
+    """Build a record and buffer it. Swallows (and logs) every error by design."""
+    try:
+        get_sink().emit(build())
+    except Exception:
+        _log.exception("telemetry_record_failed")
 
 
-class RetrievalEvent(BaseModel):
-    query: str
-    mode: str
-    filters: dict[str, Any] = Field(default_factory=dict)
-    k: int
-    graph_expand: bool = False
-    rerank: bool = False
-    returned_doc_ids: list[str] = Field(default_factory=list)
-    scores: list[float] = Field(default_factory=list)
-    latency_ms_by_stage: dict[str, float] = Field(default_factory=dict)
-
-
-class AgentStepEvent(BaseModel):
-    thread_id: str
-    checkpoint_id: str | None = None
-    node: str
-    category: str | None = None
-    hyperparams: dict[str, Any] = Field(default_factory=dict)
-    input_summary: dict[str, Any] = Field(default_factory=dict)
-    output_summary: dict[str, Any] = Field(default_factory=dict)
-    review_action: ReviewAction = "auto"
-    latency_ms: float = 0.0
+def _on_span_end(finished: FinishedSpan) -> None:
+    if finished.span.parent_span_id is None:
+        _emit(lambda: trace_record(finished))
 
 
 @contextmanager
@@ -58,7 +80,9 @@ def trace(
     attrs: Mapping[str, Any] | None = None,
 ) -> Iterator[TraceContext]:
     """Open a trace (or a child span if one is active). Writes a `traces` row on exit."""
-    with open_span(name, user_id=user_id, session_id=session_id, attrs=attrs) as span:
+    with open_span(
+        name, user_id=user_id, session_id=session_id, attrs=attrs, on_end=_on_span_end
+    ) as span:
         yield TraceContext(trace_id=span.trace_id, span_id=span.span_id, name=span.name)
 
 
@@ -77,17 +101,19 @@ def current_trace_id() -> UUID | None:
 
 
 def record_retrieval(event: RetrievalEvent) -> None:
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    trace_id = current_trace_id()
+    _emit(lambda: retrieval_record(event, trace_id=trace_id, created_at=datetime.now(UTC)))
 
 
 def record_agent_step(event: AgentStepEvent) -> None:
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    trace_id = current_trace_id()
+    _emit(lambda: agent_step_record(event, trace_id=trace_id, created_at=datetime.now(UTC)))
 
 
 def record_feedback(
     trace_id: UUID, user_id: str, rating: Literal[-1, 1], comment: str = ""
 ) -> None:
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    _emit(lambda: feedback_record(trace_id, user_id, rating, comment, created_at=datetime.now(UTC)))
 
 
 def instrument(llm: LLMClient, *, module: str) -> LLMClient:
@@ -102,4 +128,4 @@ def configure_logging(level: str = "INFO") -> None:
 
 def flush(timeout_s: float = 5.0) -> None:
     """Block until buffered events are written (or the timeout passes)."""
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    get_sink().flush(timeout_s)
