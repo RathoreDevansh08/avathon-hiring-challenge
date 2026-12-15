@@ -25,8 +25,11 @@ def test_defaults_match_spec_for_local_development(clean_env: pytest.MonkeyPatch
     assert settings.neo4j_uri == "bolt://localhost:7687"
     assert settings.llm_provider == "ollama"
     assert settings.ollama_base_url == "http://localhost:11434"
-    assert settings.llm_model_smart == "qwen2.5:7b-instruct"
-    assert settings.llm_model_fast == "llama3.2:3b"
+    assert settings.ollama_model_smart == "qwen2.5:7b-instruct"
+    assert settings.ollama_model_fast == "llama3.2:3b"
+    assert settings.llm_base_url == "https://api.groq.com/openai/v1"
+    assert settings.llm_model_smart == "llama-3.3-70b-versatile"
+    assert settings.llm_model_fast == "llama-3.1-8b-instant"
     assert settings.llm_timeout_s == 120
     assert settings.embedding_model == "BAAI/bge-small-en-v1.5"
     assert settings.embedding_dim == 384
@@ -79,6 +82,8 @@ def test_neo4j_password_is_required(clean_env: pytest.MonkeyPatch) -> None:
 
 
 def test_get_settings_is_cached(clean_env: pytest.MonkeyPatch) -> None:
+    # Process env wins over any developer .env, so this test never depends on local config.
+    clean_env.setenv("LLM_PROVIDER", "ollama")
     get_settings.cache_clear()
 
     first = get_settings()

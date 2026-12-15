@@ -12,6 +12,7 @@ from knowledge_assistant.platform.llm.base import (
     Usage,
 )
 from knowledge_assistant.platform.llm.errors import (
+    LLMConfigurationError,
     LLMError,
     LLMOutputInvalid,
     LLMTimeout,
@@ -31,6 +32,7 @@ __all__ = [
     "FakeCall",
     "FakeLLM",
     "LLMClient",
+    "LLMConfigurationError",
     "LLMError",
     "LLMOutputInvalid",
     "LLMResult",

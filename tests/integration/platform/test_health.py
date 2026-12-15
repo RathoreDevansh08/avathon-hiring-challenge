@@ -28,8 +28,12 @@ def unmigrated_engine(test_database_url: URL) -> Iterator[Engine]:
         admin.dispose()
 
 
-def test_all_default_checks_pass_against_the_running_stack(migrated_engine: Engine) -> None:
-    results = run_checks(default_checks(engine=migrated_engine))
+def test_all_infrastructure_checks_pass_against_the_running_stack(
+    migrated_engine: Engine,
+) -> None:
+    # The LLM row depends on which provider .env selects; providers are covered by the
+    # contract suite (test_llm_contract.py) against each real service instead.
+    results = run_checks(default_checks(engine=migrated_engine, include_llm=False))
 
     failures = [r for r in results if not r.ok]
     assert failures == []

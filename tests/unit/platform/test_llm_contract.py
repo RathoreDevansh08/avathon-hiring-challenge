@@ -36,14 +36,22 @@ def _fake() -> LLMClient:
 
 
 def _ollama() -> LLMClient:
-    settings = Settings(llm_provider="ollama")
-    return create_llm(settings)
+    return create_llm(Settings(llm_provider="ollama"))
+
+
+def _openai_compatible() -> LLMClient:
+    return create_llm(Settings(llm_provider="openai_compatible"))
 
 
 PROVIDERS = [
     pytest.param(_fake, id="fake"),
     pytest.param(
         _ollama, id="ollama", marks=[pytest.mark.integration, pytest.mark.requires_ollama]
+    ),
+    pytest.param(
+        _openai_compatible,
+        id="openai_compatible",
+        marks=[pytest.mark.integration, pytest.mark.requires_llm_api],
     ),
 ]
 

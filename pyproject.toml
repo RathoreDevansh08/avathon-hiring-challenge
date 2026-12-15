@@ -6,9 +6,12 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.14",
+    "httpx2>=2.18",
     "langchain-core>=0.3",
     "langchain-ollama>=0.3",
+    "langchain-openai>=0.3",
     "neo4j>=5.26",
+    "openai>=1.50",
     "psycopg[binary]>=3.2",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
@@ -90,7 +93,7 @@ unmatched_ignore_imports_alerting = "none"
 name = "LLM provider SDKs are imported only in platform.llm.providers"
 type = "forbidden"
 source_modules = ["knowledge_assistant"]
-forbidden_modules = ["ollama", "langchain_ollama", "anthropic", "openai"]
+forbidden_modules = ["ollama", "langchain_ollama", "anthropic", "openai", "langchain_openai"]
 ignore_imports = ["knowledge_assistant.platform.llm.providers.** -> *"]
 unmatched_ignore_imports_alerting = "none"
 
@@ -102,6 +105,7 @@ markers = [
     "integration: needs the docker compose services (Postgres, Neo4j)",
     "eval: live-LLM evaluation suite; slow, run on demand only",
     "requires_ollama: needs the local ollama service with models pulled",
+    "requires_llm_api: needs a hosted LLM API key (LLM_API_KEY) and network access",
 ]
 
 [tool.coverage.run]

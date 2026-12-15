@@ -100,6 +100,16 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Verify:** gate + the commands above · **Depends on:** T1.7
 **Files:** `docker-compose.yml`, `platform/llm/providers/{__init__.py,ollama.py}`, `platform/{__main__.py,health.py}`, `tests/integration/platform/test_ollama_contract.py` · **Size:** M
 
+### T1.8b: Hosted open-model provider (OpenAI-compatible, Groq default)
+**Description:** Checkpoint P2 decision (2026-12-15): local CPU inference is 44–66 s per reply, so hosted open-weight models become the recommended configuration and Ollama the offline fallback. Add an `openai_compatible` provider (Groq, OpenRouter, Cerebras, Together, self-hosted vLLM/TGI…) using `LLM_BASE_URL` + `LLM_API_KEY` + `LLM_MODEL_*`; Ollama moves to its own `OLLAMA_MODEL_*` settings. Retries honour `Retry-After` on 429.
+**Acceptance:**
+- [x] Unit tests (mock HTTP transport): text + usage, JSON mode with schema instruction, 429 + `Retry-After` → transient with delay, 5xx/connection → transient, timeout → `LLMTimeout`, 401/403 → configuration error, missing key → clear error.
+- [x] `call_with_retry` waits at least `Retry-After`, and raises `LLMTimeout` if that would pass the deadline.
+- [ ] Contract suite parametrized with `openai_compatible` (`integration` + `requires_llm_api`); passes against Groq once the user adds a key.
+- [x] `.env` prepared with the hosted block; only `LLM_API_KEY` left for the user. Ollama contract + `pull-models` still work via `OLLAMA_MODEL_*`.
+**Verify:** gate; `pytest -m requires_llm_api` after the key is added · **Depends on:** T1.8
+**Files:** `platform/settings.py`, `platform/llm/{errors.py,retry.py,providers/__init__.py,providers/openai_compatible.py,providers/ollama.py}`, tests, `spec/SPEC-platform.md`, `.env.example` · **Size:** M
+
 ### ✅ Checkpoint P2: LLM layer
 - [ ] Gate + integration (incl. `requires_ollama`) green
 - [ ] Benchmark reviewed. Model defaults confirmed or changed (ask first)

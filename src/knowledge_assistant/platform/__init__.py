@@ -3,6 +3,7 @@
 from knowledge_assistant.platform.api import (
     FakeLLM,
     LLMClient,
+    LLMConfigurationError,
     LLMError,
     LLMOutputInvalid,
     LLMResult,
@@ -24,6 +25,7 @@ from knowledge_assistant.platform.api import (
 __all__ = [
     "FakeLLM",
     "LLMClient",
+    "LLMConfigurationError",
     "LLMError",
     "LLMOutputInvalid",
     "LLMResult",
