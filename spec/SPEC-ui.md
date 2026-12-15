@@ -20,9 +20,23 @@ A Streamlit front end for internal users: log in, search with filters, optionall
 - User badge + logout.
 
 **Main pane**
-- Filter bar: Author (multiselect from `list_filter_options`), Date range, Scope (Global / Team / Personal), File format (multiselect), Category (multiselect).
+- Filter bar (primary, from the README): Author, Date range, Scope (Global / Team / Personal), File format, Category. Options and counts come from `list_filter_options` (visible docs only).
+- **More filters** (expander), one control per `SearchFilters` field:
+  - Person + role (e.g. "Rahul · attended")
+  - Date kind (event / effective / expiry / due…)
+  - Doc type (sub_type)
+  - Container (channel / repo / space / series)
+  - Team, Project / Organization / System, Topic, Speaker
+  - Status attributes for the selected doc type, Sensitivity, Latest version only
+  - Related to doc (+ link types, hops)
+- Filters that `understand_query` extracts from the question appear as removable chips with the same controls, so typed and clicked filters are the same thing.
 - Toggles: **Public / Private** (for a new session; owner can change later) and **Semantic / FTS** (with "Hybrid" as an advanced option and the default for the agent).
-- Query input → **Search** → ranked document list: title, category/source/format chips, authors, date, highlighted snippet, score explainer ("matched: text + semantic + graph via tag *billing*").
+- Query input → **Search** → ranked document list:
+  - title (links to `source_url`), sub_type/source/format chips
+  - people by role ("organizer Priya · 4 attendees"), `event_at`, container, topics/entities chips
+  - highlighted snippet and a score explainer ("matched: text + semantic + graph via Voltix ← PARTY ← contract")
+  - **Related** expander per result, showing the doc's thread/series neighbors and linked docs (`related_docs`, 1 hop), each clickable to pivot the search
+- Relational answers (people, decisions, action items, timelines) render as tables or timelines, with each row linking to its source doc.
 - **Generate summary** button → starts an agent run over the current results (`candidate_doc_ids`) or the whole accessible corpus (checkbox).
 - **Agent panel**:
   - Auto-approve toggle.

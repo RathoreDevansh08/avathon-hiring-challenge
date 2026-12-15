@@ -80,6 +80,7 @@ The default is local Ollama (free, open-source). A paid provider will replace it
 |---|---|
 | LLM / embedder / reranker clients + fakes | `src/knowledge_assistant/platform/` |
 | ACL context | `identity.AccessContext` |
+| Metadata fields + graph schema | `spec/DATA-MODEL.md` |
 | Search contract | `spec/SPEC-retrieval.md` → Contract |
 | Agent graph + HITL | `spec/SPEC-agent-workflow.md` |
 | Metrics definitions | `spec/SPEC-evaluation.md` → Metrics |

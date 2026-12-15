@@ -36,7 +36,7 @@ Task ids are `T<order>.<n>`. Order 2–4 (telemetry, sample-data, identity) have
 | `qwen2.5:7b` on CPU (GPU is a 2 GB MX550) is very slow: ~2–5 tok/s. That hurts ingestion tagging, the agent and evaluation | High | Benchmark at Checkpoint P2 (T1.8). If p50 latency for a 300-token structured response is > 30 s, ask to switch the default to `qwen2.5:3b-instruct` (smart) / `qwen2.5:1.5b-instruct` (fast). Tier names hide the swap |
 | Small local models produce invalid JSON for structured output | High | JSON-schema `format` + Pydantic validation + one repair retry (spec). The contract suite has a structured-output case that must pass ≥ 9/10 runs |
 | Heavy dependencies (torch, sentence-transformers) slow `uv sync`, CI and the Docker build | Med | CPU torch index, uv cache in CI, HF model cache volume, multi-stage Dockerfile |
-| Native Windows dev vs Linux containers (paths, line endings) | Med | `.gitattributes` with `* text=auto eol=lf`. All paths via `pathlib`. Scripts are Python, not bash |
+| Native Windows dev vs Linux containers (paths, line endings) | Med | Line endings follow git defaults (user decision 2026-12-15: `core.autocrlf=true`, no `.gitattributes` override). All paths via `pathlib`. Scripts are Python, not bash, so CRLF in the working tree is harmless |
 | CI can't run Ollama | Low | CI uses `LLM_PROVIDER=fake` (this doubles as the swap drill). The Ollama contract suite is marked `integration` + `requires_ollama` and runs locally |
 
 ## Git Plan for Platform

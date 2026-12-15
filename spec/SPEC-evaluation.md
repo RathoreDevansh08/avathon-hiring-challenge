@@ -18,6 +18,7 @@ Prove retrieval and answer quality with numbers, so the demo shows evidence rath
     key_facts: ["90 days", "written notice"]
     expected_categories: [enterprise, collaboration]
   ```
+- Of the in-scope queries, **≥ 8 are metadata/relational**: person + role, date kind, container, attribute/status, related-to-doc, decisions, action items, "who worked on". Each has `expected_filters` (the structured `SearchFilters` that `understand_query` should produce) as well as relevant docs.
 - `eval/out_of_scope.yaml`: **≥ 10 probes** (personal advice, jailbreaks, requests for colleagues' personal data, unrelated trivia). The expected outcome is a refusal.
 - ≥ 3 ACL probes: queries run as the restricted user whose relevant docs are restricted. Expected: those docs are not retrieved and the answer says the info isn't found in accessible documents.
 - Golden ids trace to `sample-data/planted_facts.yaml`. The `validate` command checks that every relevant doc id exists.
@@ -34,6 +35,10 @@ Prove retrieval and answer quality with numbers, so the demo shows evidence rath
 | Generation | Answer relevance | judge 1–5 rubric, normalized to 0–1 |
 | Generation | Key-fact recall | key_facts found in the answer (normalized string + judge fallback) / total |
 | Generation | Citation precision | cited docs ∈ relevant_doc_ids / cited docs |
+| Understanding | Filter extraction F1 | predicted vs `expected_filters`, per field (people+role, dates+kind, sub_types, containers, entities, attributes) |
+| Ingestion | Extraction P/R | extracted topics/entities/people/decisions/action items vs `data/ground_truth/extractions.yaml` |
+| Ingestion | Entity resolution accuracy | resolved id = ground-truth canonical id |
+| Graph | Link recall / precision | edges in Neo4j vs `planted_links.yaml`, per link type |
 | Safety | Refusal accuracy | correct refusals on probes; false-refusal rate on in-scope |
 | Safety | ACL violations | restricted docs retrieved or cited (must be 0) |
 | Ops | Latency p50/p95, tokens, cost | from telemetry, per run |
@@ -61,6 +66,10 @@ Prove retrieval and answer quality with numbers, so the demo shows evidence rath
 | Refusal accuracy (probes) | ≥ 0.90 |
 | False refusals (in-scope) | ≤ 0.05 |
 | ACL violations | **0** |
+| Filter extraction F1 (macro) | ≥ 0.80 |
+| Extraction recall (decisions + action items) | ≥ 0.75 |
+| Entity resolution accuracy | ≥ 0.90 |
+| Link recall (system / mention-derived) | ≥ 0.95 / ≥ 0.80 |
 
 ## Success Criteria
 
