@@ -85,8 +85,8 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.7: Retry and timeout policy
 **Description:** `llm/retry.py`: exponential backoff with jitter (3 attempts) on retryable errors (429, 5xx, connection refused) and a hard timeout from `LLM_TIMEOUT_S`. No retry on 4xx validation errors. Implemented as a wrapper that every provider gets through the registry.
 **Acceptance:**
-- [ ] Unit tests with a fake transport: success after 2 failures, giving up after 3, no retry on a non-retryable error, timeout raises `LLMTimeout`. Sleep and clock are injected (no real waiting).
-- [ ] Contract suite gains a "retry path" case that passes for `fake`.
+- [x] Unit tests with a fake transport: success after 2 failures, giving up after 3, no retry on a non-retryable error, timeout raises `LLMTimeout`. Sleep and clock are injected (no real waiting).
+- [x] Contract suite gains a "retry path" case that passes for `fake`.
 **Verify:** gate · **Depends on:** T1.6
 **Files:** `platform/llm/retry.py`, `platform/llm/providers/__init__.py`, `tests/unit/platform/{test_retry.py,test_llm_contract.py}` · **Size:** S
 

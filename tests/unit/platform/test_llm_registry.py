@@ -17,6 +17,12 @@ def test_fake_provider_creates_a_fake_llm() -> None:
     assert isinstance(create_llm(_settings("fake")), FakeLLM)
 
 
+def test_retry_deadline_comes_from_llm_timeout_s(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_TIMEOUT_S", "42")
+
+    assert create_llm(_settings("fake")).retry_policy.deadline_s == 42
+
+
 def test_unknown_provider_error_lists_the_valid_providers() -> None:
     with pytest.raises(UnknownProviderError, match=r"'nope'.*fake"):
         create_llm(_settings("nope"))

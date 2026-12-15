@@ -11,6 +11,7 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 from pydantic import BaseModel, ConfigDict
 
 from knowledge_assistant.platform.llm.base import LLMClient, Message, RawCompletion, Tier, Usage
+from knowledge_assistant.platform.llm.retry import RetryPolicy
 
 _LANGCHAIN_ROLES: dict[str, Any] = {"system": "system", "human": "user", "ai": "assistant"}
 
@@ -36,7 +37,9 @@ class FakeLLM(LLMClient):
         *,
         default: str = "This is a fake response.",
         model: str = "fake-model",
+        retry_policy: RetryPolicy | None = None,
     ) -> None:
+        super().__init__(retry_policy=retry_policy)
         self._responses = {
             key: reply.model_dump_json() if isinstance(reply, BaseModel) else reply
             for key, reply in (responses or {}).items()

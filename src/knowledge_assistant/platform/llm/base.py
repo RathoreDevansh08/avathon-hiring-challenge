@@ -2,19 +2,24 @@
 
 Providers implement `_complete_raw` (one model call) and `as_langchain`. Everything shared —
 timing, usage accounting, structured-output parsing and the one-shot repair retry — lives in
-`LLMClient.complete`, so callers get identical behavior whichever provider is configured.
+`LLMClient.complete`, so callers get identical behavior whichever provider is configured. Every
+model call (including the repair call) runs under the retry policy (see `retry.py`).
 """
 
 import json
+import random
 import re
 import time
 from abc import ABC, abstractmethod
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal, TypeVar, overload
 
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, ConfigDict, ValidationError
+
+from knowledge_assistant.platform.llm.errors import LLMOutputInvalid
+from knowledge_assistant.platform.llm.retry import RetryPolicy, call_with_retry
 
 Tier = Literal["smart", "fast"]
 M = TypeVar("M", bound=BaseModel)
@@ -65,15 +70,20 @@ class RawCompletion:
     usage: Usage
 
 
-class LLMError(Exception):
-    """Base class for LLM failures."""
-
-
-class LLMOutputInvalid(LLMError):
-    """The model's reply did not match the requested schema, even after one repair attempt."""
-
-
 class LLMClient(ABC):
+    def __init__(
+        self,
+        *,
+        retry_policy: RetryPolicy | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+        rand: Callable[[], float] = random.random,
+    ) -> None:
+        self.retry_policy = retry_policy or RetryPolicy()
+        self._sleep = sleep
+        self._clock = clock
+        self._rand = rand
+
     @overload
     def complete(
         self,
@@ -108,13 +118,7 @@ class LLMClient(ABC):
         started = time.perf_counter()
         schema = response_model.model_json_schema() if response_model else None
         conversation = list(messages)
-        raw = self._complete_raw(
-            conversation,
-            tier=tier,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            json_schema=schema,
-        )
+        raw = self._call(conversation, tier, temperature, max_tokens, schema)
         usage = raw.usage
 
         if response_model is None:
@@ -132,13 +136,7 @@ class LLMClient(ABC):
                     ),
                 ),
             ]
-            raw = self._complete_raw(
-                conversation,
-                tier=tier,
-                temperature=temperature,
-                max_tokens=max_tokens,
-                json_schema=schema,
-            )
+            raw = self._call(conversation, tier, temperature, max_tokens, schema)
             usage = usage + raw.usage
             try:
                 parsed = _parse(response_model, raw.text)
@@ -149,6 +147,29 @@ class LLMClient(ABC):
                 ) from second_error
 
         return LLMResult(raw.text, parsed, raw.model, usage, _elapsed_ms(started))
+
+    def _call(
+        self,
+        conversation: Sequence[Message],
+        tier: Tier,
+        temperature: float,
+        max_tokens: int,
+        schema: dict[str, Any] | None,
+    ) -> RawCompletion:
+        """One logical model call: `_complete_raw` under the retry policy."""
+        return call_with_retry(
+            lambda: self._complete_raw(
+                conversation,
+                tier=tier,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                json_schema=schema,
+            ),
+            self.retry_policy,
+            sleep=self._sleep,
+            clock=self._clock,
+            rand=self._rand,
+        )
 
     @abstractmethod
     def _complete_raw(

@@ -8,12 +8,19 @@ from functools import lru_cache
 
 from knowledge_assistant.platform.llm.base import LLMClient
 from knowledge_assistant.platform.llm.fake import FakeLLM
+from knowledge_assistant.platform.llm.retry import RetryPolicy
 from knowledge_assistant.platform.settings import Settings, get_settings
 
 ProviderFactory = Callable[[Settings], LLMClient]
 
+
+def retry_policy_for(settings: Settings) -> RetryPolicy:
+    """Every provider shares one policy; LLM_TIMEOUT_S bounds the whole call."""
+    return RetryPolicy(deadline_s=settings.llm_timeout_s)
+
+
 PROVIDERS: dict[str, ProviderFactory] = {
-    "fake": lambda _settings: FakeLLM(),
+    "fake": lambda settings: FakeLLM(retry_policy=retry_policy_for(settings)),
 }
 
 

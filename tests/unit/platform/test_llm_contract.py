@@ -5,11 +5,18 @@ A new provider is added as another entry in PROVIDERS. Live providers are marked
 """
 
 from collections.abc import Callable
+from typing import Any
 
 import pytest
 from pydantic import BaseModel
 
-from knowledge_assistant.platform.llm import FakeLLM, LLMClient, Message
+from knowledge_assistant.platform.llm import (
+    FakeLLM,
+    LLMClient,
+    LLMTransientError,
+    Message,
+    RawCompletion,
+)
 
 HELLO_PROMPT = "Say hello in one short sentence."
 CAPITAL_PROMPT = 'What is the capital of France? Reply only with JSON like {"city": "..."}.'
@@ -60,6 +67,30 @@ def test_structured_output_parses_into_the_response_model(llm: LLMClient, tier: 
 
     assert isinstance(result.parsed, Capital)
     assert "paris" in result.parsed.city.lower()
+
+
+def test_a_transient_failure_is_retried_transparently(
+    llm: LLMClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_call = llm._complete_raw
+    attempts = 0
+
+    def flaky_call(*args: Any, **kwargs: Any) -> RawCompletion:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise LLMTransientError("simulated 503 from provider")
+        return real_call(*args, **kwargs)
+
+    monkeypatch.setattr(llm, "_complete_raw", flaky_call)
+    monkeypatch.setattr(llm, "_sleep", lambda _seconds: None)
+
+    result = llm.complete(
+        [Message(role="user", content=HELLO_PROMPT)], tier="fast", temperature=0, max_tokens=50
+    )
+
+    assert result.text.strip()
+    assert attempts == 2
 
 
 def test_as_langchain_returns_an_invocable_chat_model(llm: LLMClient) -> None:
