@@ -15,8 +15,8 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.0: Commit approved specs and guides; first push
 **Description:** The specs, CAPABILITY-MAP, DEV-GUIDE, AGENTS.md, CLAUDE.md and `tasks/` are committed and pushed on branch `docs/spec/initial-specs` before the build step starts (user request, 2026-12-15). This task applies the three spec amendments from plan-platform.md on the same branch, pushes, and opens the PR to `main`.
 **Acceptance:**
-- [ ] Specs reflect the approved amendments. The commit follows the DEV-GUIDE format (`docs(spec): …`).
-- [ ] Credentials requested from the user before the push. Nothing credential-related is written to disk or git config.
+- [x] Specs reflect the approved amendments. The commit follows the DEV-GUIDE format (`docs(spec): …`).
+- [x] Credentials requested from the user before the push. Nothing credential-related is written to disk or git config.
 - [ ] PR merged into `main`.
 **Verify:** `git log --oneline -1`, PR visible on GitHub.
 **Depends on:** none · **Files:** `spec/SPEC-platform.md`, `spec/SPEC.md`, `tasks/*` · **Size:** XS

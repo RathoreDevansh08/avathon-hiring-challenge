@@ -54,8 +54,7 @@ uv run pre-commit install                                 # git hooks
 
 # Infrastructure
 docker compose up -d postgres neo4j ollama                # start backing services
-docker compose exec ollama ollama pull qwen2.5:7b-instruct
-docker compose exec ollama ollama pull llama3.2:3b        # one-time model downloads
+uv run python -m knowledge_assistant.platform pull-models   # one-time model downloads (idempotent)
 docker compose up --build                                 # full stack incl. app on :8501
 docker compose down -v                                    # stop + wipe volumes
 
