@@ -156,3 +156,92 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 - [ ] Every SPEC-platform success criterion met
 - [ ] CI green on `main`
 - [ ] Human review → then write `tasks/plan-telemetry.md` (and optionally plan sample-data/identity in parallel)
+
+---
+
+# Parallel build: modules 2–10 (contract-first, started 2026-12-15)
+
+User decisions: contract-first with one agent per module in its own worktree; tests are written per task but **run once at the end** (end-of-build test pass); lighter evaluation. Interfaces are fixed in `src/knowledge_assistant/<module>/api.py` (see [contracts.md](contracts.md)). Each agent commits one task at a time with a `Task: Tn.m` trailer; the orchestrator ticks this list from those commits. Legend: `[ ]` pending · `[~]` in progress · `[x]` committed by the agent (tests not yet run).
+
+## Module 2: telemetry — branch `feat/telemetry/impl`
+- [ ] T2.1 Migration `0003_telemetry`: traces, llm_calls, retrieval_events, agent_steps, feedback + analytics views
+- [ ] T2.2 Tracing: `trace`/`traced`/`current_trace_id` (contextvars, nested spans) + structlog `configure_logging`
+- [ ] T2.3 Buffered sink: batch flush (2 s / 100 events), bounded 10k drop-oldest, never raises; `record_*`, `flush`
+- [ ] T2.4 `instrument()` LLM wrapper: one `llm_calls` row per model call; prompt hash vs `TELEMETRY_STORE_PROMPTS`; LangSmith toggle
+- [ ] T2.5 Unit + integration tests (written, run at the end)
+
+## Module 3: sample-data — branch `feat/sample-data/impl`
+- [ ] T3.1 Loaders: `iter_corpus`, `load_seed`, `load_planted_facts/links`, `load_extraction_truth`
+- [ ] T3.2 `scenario.yaml` + seed registries: 4 teams, ~12 users with aliases, external contacts, entities with aliases, access items, user_access (≥1 restricted user)
+- [ ] T3.3 Generator: LLM prose from the scenario with facts/links/extraction truth planted by template; renders md/json/html/pdf/docx
+- [ ] T3.4 Committed corpus (~200 docs, all 12 sub_types, ≥5 formats) + `planted_facts.yaml` (≥40) + `planted_links.yaml` (≥60) + `data/ground_truth/extractions.yaml`
+- [ ] T3.5 `validate` + CLI (`python -m knowledge_assistant.sample_data validate|generate`)
+- [ ] T3.6 Golden-set draft for evaluation: `eval/golden_queries.yaml` (≥20 in-scope incl. ≥8 relational), `eval/out_of_scope.yaml` (≥10), ≥3 ACL probes
+- [ ] T3.7 Unit tests (written, run at the end)
+
+## Module 4: identity — branch `feat/identity/impl`
+- [ ] T4.1 Migration `0002_identity`: teams, users (aliases), access_items, user_access_items, auth_sessions, login_events
+- [ ] T4.2 argon2id hashing, `authenticate` with timing equalization, 5-failure / 15-min lockout
+- [ ] T4.3 Session tokens (SHA-256 stored, 8 h sliding TTL), `resolve_session`, `logout`, `get_access_context`
+- [ ] T4.4 `seed` from data/seed + CLI, `list_users`, `PasswordAuthProvider`
+- [ ] T4.5 Unit + integration tests (written, run at the end)
+
+## Module 5: ingestion — branch `feat/ingestion/impl`
+- [ ] T5.1 Migration `0004_ingestion`: `docs` schema tables + all indexes (DATA-MODEL §6)
+- [ ] T5.2 Parsers (md/txt/json/html/pdf/docx) + structure/message-aware chunker (speakers, event_at)
+- [ ] T5.3 Embedding + per-document replace into Postgres (documents, chunks, people, dates, attributes, denormalized arrays)
+- [ ] T5.4 LLM extraction per sub_type with evidence-span check, cached by content_hash
+- [ ] T5.5 Resolution of people/entities/topics to canonical ids (registries → full-text → embedding → provisional)
+- [ ] T5.6 Linking: system links, type-pair rules for mentions, thread/series, SIMILAR_TO, derived WORKS_ON
+- [ ] T5.7 Neo4j projection (constraints, indexes, UNWIND batches) + `graph_sync --verify`
+- [ ] T5.8 `run_ingestion` orchestration, report, CLI, prune; `ingest_upload`; registry lookups
+- [ ] T5.9 Unit + integration tests (written, run at the end)
+
+## Module 6: retrieval — branch `feat/retrieval/impl`
+- [ ] T6.1 Filter compiler → one SQL statement, ACL first (arrays, EXISTS on doc_people/doc_dates, jsonb, speakers)
+- [ ] T6.2 FTS, semantic (HNSW iterative scan), RRF hybrid; chunk→doc aggregation, snippets
+- [ ] T6.3 `resolve_mentions` + graph-anchored third ranking signal
+- [ ] T6.4 The 9 graph templates with ACL-on-every-node, supernode guard, IDF topic weight, 2 s timeout
+- [ ] T6.5 Graph expansion, cross-encoder rerank, supersede demotion
+- [ ] T6.6 `list_filter_options`, `list_action_items`, `list_decisions`; telemetry events
+- [ ] T6.7 Unit + integration tests (written, run at the end)
+
+## Module 7: agent-workflow — branch `feat/agent-workflow/impl`
+- [ ] T7.1 State model, LangGraph skeleton, PostgresSaver in schema `agent`
+- [ ] T7.2 Guardrail (rule pre-filter + LLM) and refuse path
+- [ ] T7.3 `understand_query`: NL → `SearchFilters` (roles, date kinds, entities…), question shape, categories
+- [ ] T7.4 `select_configs` with hard per-category bounds and clamping
+- [ ] T7.5 Category agents (parallel `Send`): retrieval + allow-listed graph tools → findings
+- [ ] T7.6 `merge_rerank`, cited `synthesize`, `verify` with ≤1 revision
+- [ ] T7.7 HITL interrupts (plan/sources/answer), auto mode, `start_run`/`resume`/`get_run`/`list_steps`, ownership checks
+- [ ] T7.8 `rewind` (stretch)
+- [ ] T7.9 Unit + integration tests with FakeLLM (written, run at the end)
+
+## Module 8: sessions — branch `feat/sessions/impl`
+- [ ] T8.1 Migration `0005_sessions`: search_sessions, session_queries, session_files, `mv_popular_searches`
+- [ ] T8.2 create / rename / visibility / archive; `record_search`, `record_answer`
+- [ ] T8.3 Keyset-paginated history + public feed; `get_session` with the public-session ACL leak rule
+- [ ] T8.4 `popular_searches`; `add_session_file` (stretch, via `ingestion.ingest_upload`)
+- [ ] T8.5 Unit + integration tests incl. the leak test (written, run at the end)
+
+## Module 9: evaluation (lighter scope) — branch `feat/evaluation/impl`
+- [ ] T9.1 Migration `0006_evaluation`: eval.runs, eval.query_results, eval.metric_summary
+- [ ] T9.2 Metric functions: P@k, R@k, MRR, nDCG@10, citation precision, key-fact recall, refusal accuracy, ACL violations, filter-extraction F1
+- [ ] T9.3 LLM judge (faithfulness, answer relevance) with versioned prompts in `eval/judge/`
+- [ ] T9.4 Runner over `hybrid` vs `hybrid+graph` + CLI
+- [ ] T9.5 Report writer (Markdown + CSV, deltas, targets) + `tests/eval/test_thresholds.py`
+- [ ] T9.6 Unit tests for metrics (written, run at the end)
+
+## Module 10: ui — branch `feat/ui/impl`
+- [ ] T10.1 App shell, login page and session gate
+- [ ] T10.2 Sidebar: new session, history, public sessions, popular searches
+- [ ] T10.3 Filter bar + "More filters" + Public/Private and Semantic/FTS toggles + results with Related expander
+- [ ] T10.4 Agent panel: step timeline, HITL approve/edit/regenerate, auto-approve, jump-to-step, citations, feedback
+- [ ] T10.5 File upload (stretch) + user-safe errors with trace ids
+- [ ] T10.6 AppTest smoke tests + `docs/demo-script.md`
+
+## End-of-build checkpoint
+- [ ] All module branches merged into the integration branch; migrations chain 0001→0006 applies cleanly
+- [ ] Full test pass (unit, integration, provider contracts) and fixes
+- [ ] Corpus ingested, evaluation run, report generated
+- [ ] `docker compose up --build` serves the full app; CI green
