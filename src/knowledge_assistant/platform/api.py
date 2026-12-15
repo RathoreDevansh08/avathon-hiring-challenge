@@ -16,9 +16,12 @@ from knowledge_assistant.platform.llm import (
     Usage,
     get_llm,
 )
+from knowledge_assistant.platform.models import Embedder, FakeEmbedder, get_embedder
 from knowledge_assistant.platform.settings import Settings, get_settings
 
 __all__ = [
+    "Embedder",
+    "FakeEmbedder",
     "FakeLLM",
     "LLMClient",
     "LLMConfigurationError",
@@ -33,6 +36,7 @@ __all__ = [
     "Usage",
     "create_db_engine",
     "create_neo4j_driver",
+    "get_embedder",
     "get_engine",
     "get_llm",
     "get_neo4j_driver",

@@ -1,6 +1,8 @@
 """Shared foundation: settings, connections, and provider interfaces. See spec/SPEC-platform.md."""
 
 from knowledge_assistant.platform.api import (
+    Embedder,
+    FakeEmbedder,
     FakeLLM,
     LLMClient,
     LLMConfigurationError,
@@ -15,6 +17,7 @@ from knowledge_assistant.platform.api import (
     Usage,
     create_db_engine,
     create_neo4j_driver,
+    get_embedder,
     get_engine,
     get_llm,
     get_neo4j_driver,
@@ -23,6 +26,8 @@ from knowledge_assistant.platform.api import (
 )
 
 __all__ = [
+    "Embedder",
+    "FakeEmbedder",
     "FakeLLM",
     "LLMClient",
     "LLMConfigurationError",
@@ -37,6 +42,7 @@ __all__ = [
     "Usage",
     "create_db_engine",
     "create_neo4j_driver",
+    "get_embedder",
     "get_engine",
     "get_llm",
     "get_neo4j_driver",

@@ -1,4 +1,4 @@
-from knowledge_assistant.platform import FakeLLM
+from knowledge_assistant.platform import FakeEmbedder, FakeLLM
 from knowledge_assistant.platform.health import (
     CheckResult,
     default_checks,
@@ -50,7 +50,27 @@ def test_render_shows_status_name_and_detail_per_row() -> None:
 def test_default_checks_cover_every_service_in_order() -> None:
     names = [name for name, _ in default_checks()]
 
-    assert names == ["postgres", "pgvector", "schemas", "neo4j", "llm"]
+    assert names == ["postgres", "pgvector", "schemas", "neo4j", "embedder", "llm"]
+
+
+def test_embedder_check_reports_model_and_dim() -> None:
+    checks = dict(default_checks(embedder=FakeEmbedder(dim=384), embedding_dim=384))
+
+    (result,) = run_checks([("embedder", checks["embedder"])])
+
+    assert result.ok
+    assert "fake" in result.detail
+    assert "384" in result.detail
+
+
+def test_embedder_check_fails_when_dim_differs_from_embedding_dim() -> None:
+    checks = dict(default_checks(embedder=FakeEmbedder(dim=768), embedding_dim=384))
+
+    (result,) = run_checks([("embedder", checks["embedder"])])
+
+    assert not result.ok
+    assert "768" in result.detail
+    assert "EMBEDDING_DIM=384" in result.detail
 
 
 def test_llm_check_can_be_skipped() -> None:
