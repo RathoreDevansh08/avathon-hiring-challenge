@@ -10,7 +10,7 @@ Authenticate internal users with a username and password stored in Postgres (no 
 
 ### Data (schema `identity`)
 - `teams(id, slug, name)`
-- `users(id uuid, username unique citext, display_name, email unique, team_id, password_hash, is_active, failed_attempts, locked_until, created_at, last_login_at)`
+- `users(id uuid, username unique citext, display_name, email unique, aliases text[], team_id, password_hash, is_active, failed_attempts, locked_until, created_at, last_login_at)`
 - `access_items(id text pk, kind enum, name, team_id null)`. Kinds: `email_group, teams_channel, meeting, github_repo, sharepoint_folder, confluence_space`
 - `user_access_items(user_id, access_item_id, granted_at)`. This represents the "common portal" mapping from the README.
 - `auth_sessions(id, user_id, token_hash, created_at, expires_at, revoked_at)`
@@ -27,7 +27,7 @@ Authenticate internal users with a username and password stored in Postgres (no 
 - Seed CLI: `identity seed --from data/seed` upserts teams, users, access items and mappings. Passwords come from `SEED_USER_PASSWORD` in env.
 
 ### Public API
-`authenticate`, `resolve_session(token) -> AccessContext`, `logout(token)`, `get_access_context(user_id)`, `list_users()` (for author filter display names), `AuthProvider`, `AccessContext`, exceptions.
+`authenticate`, `resolve_session(token) -> AccessContext`, `logout(token)`, `get_access_context(user_id)`, `list_users()` (directory with display names, emails and aliases; ingestion's people registry is seeded from it, see [DATA-MODEL §4](DATA-MODEL.md#4-extracted-metadata-llm-per-document)), `AuthProvider`, `AccessContext` (also carries `person_id` = `person:<username>` so "me / my" in queries resolves), exceptions.
 
 ## Success Criteria
 

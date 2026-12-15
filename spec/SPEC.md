@@ -2,7 +2,7 @@
 
 Status: **Approved** (2026-12-15)
 
-This file holds what every module shares: objective, tech stack, commands, structure, code style, testing and boundaries. Module-specific requirements live in `SPEC-<module-id>.md` (see [CAPABILITY-MAP.md](../CAPABILITY-MAP.md)). If the two disagree, the module spec wins for its own module. Fix the conflict here too.
+This file holds what every module shares: objective, tech stack, commands, structure, code style, testing and boundaries. Module-specific requirements live in `SPEC-<module-id>.md` (see [CAPABILITY-MAP.md](../CAPABILITY-MAP.md)). Document metadata, search fields and the knowledge-graph schema live in [DATA-MODEL.md](DATA-MODEL.md). If the two disagree, the module spec wins for its own module. Fix the conflict here too.
 
 ## Objective
 

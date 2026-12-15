@@ -17,6 +17,8 @@ This map is the index of modules. Module ids are stable — never rename them. E
 | `evaluation` | `knowledge_assistant.evaluation` | Golden queries (20+), runner, Precision@k / Recall@k / MRR / nDCG, faithfulness, refusal accuracy, reports | retrieval, agent-workflow, telemetry | [SPEC-evaluation.md](spec/SPEC-evaluation.md) |
 | `ui` | `knowledge_assistant.ui` | Streamlit login + home page (history pane, filters, toggles, results, agent step viewer, HITL controls, file upload) | identity, sessions, agent-workflow, retrieval | [SPEC-ui.md](spec/SPEC-ui.md) |
 
+**Shared data model:** [spec/DATA-MODEL.md](spec/DATA-MODEL.md) defines every searchable field and every graph node/relationship. It is produced by `sample-data`, stored by `ingestion`, queried by `retrieval`, filled from questions by `agent-workflow`, and measured by `evaluation`.
+
 **Build order:** `platform` → `telemetry`, `sample-data`, `identity` → `ingestion` → `retrieval` → `agent-workflow` → `sessions`, `evaluation` → `ui`
 
 Note: `ui` also calls `retrieval` directly for search without a summary (README flow: search first, summarize second). The dependency still points one way.

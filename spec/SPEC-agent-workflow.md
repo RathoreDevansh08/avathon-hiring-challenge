@@ -36,7 +36,16 @@ collab   enterprise  knowledge    (each: retrieve_chunks → extract cited findi
 
 ### Nodes
 1. **guardrail** (fast tier, temperature 0): classifies the query as `in_scope | out_of_scope | unsafe` for professional use (work topics about the company's documents, processes, projects). Out-of-scope or unsafe → `refuse` with a polite reason. A rule pre-filter catches obvious cases (prompt-injection markers, requests for personal data about colleagues) without an LLM call.
-2. **understand_query** (smart tier, temperature 0): rewrites the query, extracts implicit filters (dates, authors, doc types) and decides which categories are relevant (1–3). It must not widen user-set filters.
+2. **understand_query** (smart tier, temperature 0): rewrites the query and turns natural language into a **structured `SearchFilters`** ([SPEC-retrieval](SPEC-retrieval.md#contract), [DATA-MODEL §8](DATA-MODEL.md#8-what-users-can-ask--how-its-answered)).
+   - It extracts people *with roles* ("from Priya" → sender, "Rahul attended" → attendee, "assigned to me" → assignee) and dates *with kinds* ("expiring before June" → expiry). Relative dates are resolved against today.
+   - It also extracts sub_types, containers ("#grid-ops"), entities, topics, attribute predicates ("open PRs", "active SOPs"), `latest_only`, and `related` ("everything related to the Voltix contract").
+   - Names go through `retrieval.resolve_mentions`, so filters only ever hold canonical ids. Unresolved names stay in the free-text query.
+   - It classifies the **question shape**:
+     - `lookup`: find and summarize documents
+     - `relational`: who / what is linked / decisions / action items / timeline
+     - `mixed`
+   - It decides which categories are relevant (1–3).
+   - It must not widen user-set filters. Extracted filters are shown at HITL#1 as editable chips.
 3. **select_configs**: the config agent picks a `CategoryConfig` per category within hard bounds:
 
    | Category | temperature | k | rerank threshold | graph_expand | answer style |
@@ -46,7 +55,7 @@ collab   enterprise  knowledge    (each: retrieve_chunks → extract cited findi
    | knowledge | 0.0–0.3 (0.2) | 6–12 (8) | medium (0.15) | on | technical; include paths/links/snippets |
 
    The agent may adjust within bounds based on the query (e.g. "exact notice period" → smaller k). Values outside the bounds are clamped in code and the clamping is logged.
-4. **category agents** (run in parallel): `retrieve_chunks(mode="hybrid", filters ∧ category, config)` → LLM extracts `Finding{claim, chunk_ids, confidence}` from the retrieved chunks only.
+4. **category agents** (run in parallel): `retrieve_chunks(mode="hybrid", filters ∧ category, config)`. For `relational`/`mixed` questions, the agent also calls the allow-listed `retrieval.graph_query` templates and `list_action_items` / `list_decisions`, with at most 3 graph calls per agent and parameters validated against the template schema. The returned docs' chunks join the context, and the graph paths and outcome nodes are kept as structured evidence. The LLM then extracts `Finding{claim, chunk_ids | graph_evidence, confidence}` from that evidence only.
 5. **merge_rerank**: unions findings and chunks, dedupes by chunk, cross-encoder reranks against the rewritten query, applies pins/exclusions, and keeps the top N (default 12).
 6. **synthesize** (smart tier, temperature = min over the used categories): answers only from the merged chunks with `[n]` markers mapped to `Citation{n, doc_id, chunk_id, title, quote}`. It says "not found in accessible documents" when the context is insufficient.
 7. **verify** (fast tier): splits the answer into claims and checks each against its cited chunks. Faithfulness below 0.8 → one revision with the unsupported claims listed. If it still fails, the answer is flagged in the UI.
@@ -75,4 +84,5 @@ collab   enterprise  knowledge    (each: retrieve_chunks → extract cited findi
 ## Boundaries (module-specific)
 
 - Never: let the LLM see chunks outside the user's ACL. Never let a state patch change `user` or bypass the guardrail. Never use an unbounded agent loop (max 1 revision, max 25 graph steps).
-- Ask first: adding tools beyond retrieval (web search, code execution), or changing the category bounds table.
+- Ask first: adding tools beyond the retrieval API (web search, code execution), adding graph templates, or changing the category bounds table.
+- Never: let the LLM generate Cypher or SQL.
