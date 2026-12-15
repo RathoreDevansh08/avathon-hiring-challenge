@@ -51,9 +51,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.4: DB engine factory and Alembic baseline
 **Description:** `platform/db.py` (`get_engine()` with pool settings, `session_scope()` context manager), Alembic config, and revision `0001_platform_baseline` creating the extensions `vector`, `pg_trgm`, `citext` and the schemas `identity, docs, telemetry, sessions, eval, agent` with `IF NOT EXISTS`. Integration test conftest with a DB fixture.
 **Acceptance:**
-- [ ] `uv run alembic upgrade head` succeeds on an empty DB. Running it twice is a no-op. `downgrade base` succeeds.
-- [ ] Integration test asserts the extensions and schemas exist and `session_scope` rolls back on exception.
-- [ ] Naming rule for future migrations documented in `migrations/README`.
+- [x] `uv run alembic upgrade head` succeeds on an empty DB. Running it twice is a no-op. `downgrade base` succeeds.
+- [x] Integration test asserts the extensions and schemas exist and `session_scope` rolls back on exception.
+- [x] Naming rule for future migrations documented in `migrations/README`.
 **Verify:** gate + `uv run pytest -m integration tests/integration/platform`
 **Depends on:** T1.3
 **Files:** `alembic.ini`, `migrations/env.py`, `migrations/versions/0001_platform_baseline.py`, `src/knowledge_assistant/platform/db.py`, `tests/integration/{conftest.py,platform/test_db.py}` · **Size:** M
