@@ -1,0 +1,109 @@
+[project]
+name = "knowledge-assistant"
+version = "0.0.0"
+description = "Enterprise Knowledge Assistant: search and agentic RAG over a knowledge graph"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+]
+
+[dependency-groups]
+dev = [
+    "detect-secrets>=1.5.0",
+    "import-linter>=2.17",
+    "mypy>=1.13",
+    "pre-commit>=4.7.0",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_assistant"]
+
+# --- ruff -------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+# Spec/docs code blocks are illustrative pseudo-code, not source; format code files only.
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest uses bare asserts by design
+"tests/**" = ["S101"]
+
+# --- mypy -------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+
+# --- import-linter: enforces CAPABILITY-MAP.md dependency direction ----------
+# Layers run top (may import lower) to bottom. `a | b` = siblings that must not import each other.
+# Parenthesised layers are optional so contracts hold before every module exists.
+[tool.importlinter]
+root_package = "knowledge_assistant"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Capability map: modules depend only downwards"
+type = "layers"
+containers = ["knowledge_assistant"]
+layers = [
+    "(ui)",
+    "(sessions) | (evaluation)",
+    "(agent_workflow)",
+    "(retrieval)",
+    "(ingestion)",
+    "(telemetry) | (sample_data) | (identity)",
+    "platform",
+]
+
+[[tool.importlinter.contracts]]
+name = "Streamlit is used only by the ui module"
+type = "forbidden"
+source_modules = ["knowledge_assistant"]
+forbidden_modules = ["streamlit"]
+ignore_imports = ["knowledge_assistant.ui.** -> streamlit"]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "LLM provider SDKs are imported only in platform.llm.providers"
+type = "forbidden"
+source_modules = ["knowledge_assistant"]
+forbidden_modules = ["ollama", "langchain_ollama", "anthropic", "openai"]
+ignore_imports = ["knowledge_assistant.platform.llm.providers.** -> *"]
+unmatched_ignore_imports_alerting = "none"
+
+# --- pytest / coverage ------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+    "integration: needs the docker compose services (Postgres, Neo4j)",
+    "eval: live-LLM evaluation suite; slow, run on demand only",
+    "requires_ollama: needs the local ollama service with models pulled",
+]
+
+[tool.coverage.run]
+source = ["knowledge_assistant"]
+branch = true
+omit = ["*/__main__.py", "*/ui/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true

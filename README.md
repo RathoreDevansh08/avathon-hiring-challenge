@@ -14,7 +14,7 @@ a. Collaboration - Emails, Teams Channels, Meeting Summaries
 b. Enterprise - Contracts, SOPs, Reports, Design-Docs
 c. Knowledge Repositories - Github, Sharepoint, Confluence
 
-We want to create an application for our internal users so that they can - 
+We want to create an application for our internal users so that they can -
 1. Get filtered documents based on their semantic/fts search query.
 2. Get summarised answers (with attached references) for their semantic queries based on the documents.
 
