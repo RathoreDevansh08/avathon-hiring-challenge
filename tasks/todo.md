@@ -148,6 +148,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 - [ ] Both jobs green on the PR.
 - [ ] Swap drill: the integration job runs on `LLM_PROVIDER=fake` with no code differences. Locally, setting `.env` to `fake` serves the app page.
 - [ ] All SPEC-platform success criteria checked off (or deferred with a reason).
+**Status:** implemented 2026-12-15; CI run and swap drill verified on the PR / end-of-build pass (user decision).
 **Verify:** GitHub Actions run link · **Depends on:** T1.11
 **Files:** `.github/workflows/ci.yml`, `spec/SPEC-platform.md` (tick criteria), `CHANGELOG.md` · **Size:** S
 

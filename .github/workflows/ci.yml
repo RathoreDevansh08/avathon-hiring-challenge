@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.15"
+  PYTHON_VERSION: "3.12"
+  # Settings that are required but irrelevant to these jobs; CI never talks to a real LLM.
+  NEO4J_PASSWORD: ci-neo4j-password
+  LLM_PROVIDER: fake
+
+jobs:
+  quality:
+    name: Lint, types, import contracts, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run lint-imports
+      - run: uv run pytest -m "not integration and not eval" --cov=knowledge_assistant --cov-report=term-missing
+      # Added when the sample-data module lands:
+      # - run: uv run python -m knowledge_assistant.sample_data validate --root data
+
+  integration:
+    name: Integration (Postgres + Neo4j, fake LLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_USER: ka
+          POSTGRES_PASSWORD: ka
+          POSTGRES_DB: ka
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ka -d ka"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/ci-neo4j-password
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-neo4j-password 'RETURN 1'"
+          --health-interval 5s --health-timeout 10s --health-retries 24 --health-start-period 20s
+    env:
+      DATABASE_URL: postgresql+psycopg://ka:ka@localhost:5432/ka
+      NEO4J_URI: bolt://localhost:7687
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Cache Hugging Face models (embedder + reranker)
+        uses: actions/cache@v4
+        with:
+          path: .hf-cache
+          key: hf-${{ hashFiles('src/knowledge_assistant/platform/settings.py') }}
+      - run: uv sync --frozen
+      - run: uv run alembic upgrade head
+      # Swap drill: LLM_PROVIDER=fake for the whole job, no code differences.
+      - run: uv run pytest -m "integration and not requires_ollama and not requires_llm_api"
