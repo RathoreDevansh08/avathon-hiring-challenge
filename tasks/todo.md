@@ -93,10 +93,10 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.8: Ollama provider (compose service, pull-models, health check)
 **Description:** Add the `ollama` service to compose (volume, healthcheck, `gpu` profile). `providers/ollama.py` (`OllamaLLMClient`: HTTP chat API, JSON-schema `format` + Pydantic validation + one repair retry, usage from `prompt_eval_count`/`eval_count`, `as_langchain` via `ChatOllama`). A `pull-models` CLI subcommand, and an LLM ping row in `check`.
 **Acceptance:**
-- [ ] `docker compose up -d ollama && uv run python -m knowledge_assistant.platform pull-models` pulls both tier models. A re-run is a no-op.
-- [ ] Contract suite passes for `ollama` (`pytest -m "integration and requires_ollama"`). Structured output is valid in ≥ 9/10 repeated runs.
-- [ ] `platform check` shows LLM ping with model + latency. `--no-llm` skips it.
-- [ ] **Benchmark recorded** in this file's notes: p50 latency for a ~300-token structured response, both tiers. If > 30 s, raise the model-default question at the checkpoint.
+- [x] `docker compose up -d ollama && uv run python -m knowledge_assistant.platform pull-models` pulls both tier models. A re-run is a no-op.
+- [x] Contract suite passes for `ollama` (`pytest -m "integration and requires_ollama"`). Structured output is valid in ≥ 9/10 repeated runs.
+- [x] `platform check` shows LLM ping with model + latency. `--no-llm` skips it.
+- [x] **Benchmark recorded** in this file's notes: p50 latency for a ~300-token structured response, both tiers. If > 30 s, raise the model-default question at the checkpoint.
 **Verify:** gate + the commands above · **Depends on:** T1.7
 **Files:** `docker-compose.yml`, `platform/llm/providers/{__init__.py,ollama.py}`, `platform/{__main__.py,health.py}`, `tests/integration/platform/test_ollama_contract.py` · **Size:** M
 

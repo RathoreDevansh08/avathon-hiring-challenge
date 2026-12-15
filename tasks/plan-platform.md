@@ -60,3 +60,19 @@ src/knowledge_assistant/platform/
 1. SPEC-platform "init SQL" → "Alembic revision `0001_platform_baseline`" (works in CI too).
 2. `scripts/pull-models.sh` → `python -m knowledge_assistant.platform pull-models`.
 3. `DATABASE_URL` default uses host port 5433.
+
+## T1.8 benchmark (2026-12-15)
+
+Ollama 0.13.5 in Docker Desktop (8 GB VM), CPU only (host GPU: MX550 2 GB, unused). Structured
+output (`Causes` schema, 5 items, ~250 output tokens), temperature 0, 10 runs per tier,
+`OLLAMA_MAX_LOADED_MODELS=1`.
+
+| Tier | Model | Valid | p50 | p95 | Throughput |
+|---|---|---|---|---|---|
+| fast | llama3.2:3b | 10/10 | 44.3 s | 53.3 s | ~6 tok/s |
+| smart | qwen2.5:7b-instruct | 9/10 | 66.0 s | 79.6 s | ~3 tok/s |
+
+- The single smart failure was `LLMTimeout` at 120 s on the first run (cold load + tier swap), not
+  invalid JSON: 9/9 completed replies were valid.
+- Contract suite against Ollama: 5/5 passed (2 min 51 s). `platform check` LLM ping: ~1 s.
+- **Both tiers exceed the 30 s p50 threshold** → model-default decision raised at Checkpoint P2.

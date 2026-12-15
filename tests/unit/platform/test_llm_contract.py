@@ -10,12 +10,14 @@ from typing import Any
 import pytest
 from pydantic import BaseModel
 
+from knowledge_assistant.platform import Settings
 from knowledge_assistant.platform.llm import (
     FakeLLM,
     LLMClient,
     LLMTransientError,
     Message,
     RawCompletion,
+    create_llm,
 )
 
 HELLO_PROMPT = "Say hello in one short sentence."
@@ -33,10 +35,20 @@ def _fake() -> LLMClient:
     )
 
 
-PROVIDERS: list[Callable[[], LLMClient]] = [_fake]
+def _ollama() -> LLMClient:
+    settings = Settings(llm_provider="ollama")
+    return create_llm(settings)
 
 
-@pytest.fixture(params=PROVIDERS, ids=lambda factory: factory.__name__.strip("_"))
+PROVIDERS = [
+    pytest.param(_fake, id="fake"),
+    pytest.param(
+        _ollama, id="ollama", marks=[pytest.mark.integration, pytest.mark.requires_ollama]
+    ),
+]
+
+
+@pytest.fixture(params=PROVIDERS)
 def llm(request: pytest.FixtureRequest) -> LLMClient:
     factory: Callable[[], LLMClient] = request.param
     return factory()
