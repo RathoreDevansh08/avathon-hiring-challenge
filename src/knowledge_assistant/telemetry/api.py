@@ -11,6 +11,8 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from knowledge_assistant.platform import LLMClient
+from knowledge_assistant.telemetry.context import current_span, open_span, traced_callable
+from knowledge_assistant.telemetry.log_config import configure_logging as _configure_logging
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -56,17 +58,22 @@ def trace(
     attrs: Mapping[str, Any] | None = None,
 ) -> Iterator[TraceContext]:
     """Open a trace (or a child span if one is active). Writes a `traces` row on exit."""
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
-    yield  # pragma: no cover
+    with open_span(name, user_id=user_id, session_id=session_id, attrs=attrs) as span:
+        yield TraceContext(trace_id=span.trace_id, span_id=span.span_id, name=span.name)
 
 
 def traced(name: str) -> Callable[[F], F]:
-    """Decorator form of `trace` for functions."""
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    """Decorator form of `trace` for functions (sync or async)."""
+
+    def decorate(func: F) -> F:
+        return traced_callable(name, trace, func)
+
+    return decorate
 
 
 def current_trace_id() -> UUID | None:
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    span = current_span()
+    return span.trace_id if span else None
 
 
 def record_retrieval(event: RetrievalEvent) -> None:
@@ -90,7 +97,7 @@ def instrument(llm: LLMClient, *, module: str) -> LLMClient:
 
 def configure_logging(level: str = "INFO") -> None:
     """structlog JSON logging with trace_id/span_id/user_id/module on every line."""
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    _configure_logging(level)
 
 
 def flush(timeout_s: float = 5.0) -> None:
