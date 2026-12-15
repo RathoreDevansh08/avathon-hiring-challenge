@@ -118,9 +118,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.9: Embedder (fake and sentence-transformers)
 **Description:** `models/embedder.py`: `Embedder` protocol, `FakeEmbedder` (sha256 → seeded unit vector of `dim`), `SentenceTransformerEmbedder` (bge query instruction prefix for `kind="query"`, normalized, batched, lazy load once per process). `get_embedder()` selects fake/real via settings (`EMBEDDING_PROVIDER`, default `sentence-transformers`). CPU torch index in `pyproject.toml`. Add an embedder row to `check`.
 **Acceptance:**
-- [ ] Unit: `FakeEmbedder` is deterministic across processes, has the right dim and unit norm.
-- [ ] Integration: the real model returns 384-dim unit vectors. Query vs passage of a paraphrase scores a higher cosine than of an unrelated sentence.
-- [ ] `check` shows the embedder model + dim and fails if the dim ≠ `EMBEDDING_DIM`.
+- [x] Unit: `FakeEmbedder` is deterministic across processes, has the right dim and unit norm.
+- [x] Integration: the real model returns 384-dim unit vectors. Query vs passage of a paraphrase scores a higher cosine than of an unrelated sentence.
+- [x] `check` shows the embedder model + dim and fails if the dim ≠ `EMBEDDING_DIM`.
 **Verify:** gate + `pytest -m integration tests/integration/platform/test_embedder.py` · **Depends on:** T1.5
 **Files:** `pyproject.toml`, `platform/models/embedder.py`, `platform/{api.py,health.py}`, `tests/{unit,integration}/platform/test_embedder.py` · **Size:** M
 
@@ -129,6 +129,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [ ] Unit: `FakeReranker` ranks an overlapping passage above a disjoint one, deterministically.
 - [ ] Integration: the real cross-encoder ranks the relevant passage first for 3 hand-written query/passage sets.
+**Status:** implemented 2026-12-15; tests written, run deferred to the end-of-build test pass (user decision).
 **Verify:** gate + integration test · **Depends on:** T1.9
 **Files:** `platform/models/reranker.py`, `platform/api.py`, `tests/{unit,integration}/platform/test_reranker.py` · **Size:** S
 
@@ -137,6 +138,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [ ] `docker compose up --build` → `http://localhost:8501` shows the health table, all green (`--no-llm` behavior if Ollama is absent).
 - [ ] The image runs as non-root. The image size is reported in the PR.
+**Status:** implemented 2026-12-15; image build + `compose up` verification deferred to the end-of-build test pass (user decision).
 **Verify:** manual + `docker compose ps` · **Depends on:** T1.8, T1.10
 **Files:** `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `src/knowledge_assistant/ui/{__init__.py,app.py}` · **Size:** M
 
@@ -146,6 +148,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 - [ ] Both jobs green on the PR.
 - [ ] Swap drill: the integration job runs on `LLM_PROVIDER=fake` with no code differences. Locally, setting `.env` to `fake` serves the app page.
 - [ ] All SPEC-platform success criteria checked off (or deferred with a reason).
+**Status:** implemented 2026-12-15; CI run and swap drill verified on the PR / end-of-build pass (user decision).
 **Verify:** GitHub Actions run link · **Depends on:** T1.11
 **Files:** `.github/workflows/ci.yml`, `spec/SPEC-platform.md` (tick criteria), `CHANGELOG.md` · **Size:** S
 

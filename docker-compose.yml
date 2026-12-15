@@ -57,7 +57,28 @@ services:
       timeout: 5s
       retries: 12
 
+  app:
+    build: .
+    image: knowledge-assistant:dev
+    env_file: .env
+    environment:
+      # Inside the compose network services are reached by name, not via host ports.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ka}:${POSTGRES_PASSWORD:-ka}@postgres:5432/${POSTGRES_DB:-ka}
+      NEO4J_URI: bolt://neo4j:7687
+      OLLAMA_BASE_URL: http://ollama:11434
+    ports:
+      - "8501:8501"
+    volumes:
+      - hfcache:/home/app/.cache/huggingface  # embedder/reranker weights survive rebuilds
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    # Ollama is optional (only for LLM_PROVIDER=ollama): start it explicitly when needed.
+
 volumes:
   pgdata:
   neo4jdata:
   ollamadata:
+  hfcache:

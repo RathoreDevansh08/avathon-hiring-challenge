@@ -40,9 +40,12 @@ This we need to deliver by setting up a Knowledge Graph to efficiently query the
 2. Authentication is done based on an auth table in the DB (since we don't have cloud setup)
 
 ## Tech Stack
-* Python (with Langraph/Langsmith for Agentic AI, Streamlit for UI)
+* Python (with Ollama, Langgraph, Langsmith, Streamlit)
+* SQL
+* Cypher
 * Neo4J
 * Postgres (with tsvector, pgvector)
+* Docker
 
 
 ## Additional Requirements

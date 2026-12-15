@@ -1,5 +1,6 @@
 """Health checks for the stack. Each check returns a detail string or raises."""
 
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
@@ -9,6 +10,8 @@ from sqlalchemy import Engine, text
 from knowledge_assistant.platform.db import get_engine
 from knowledge_assistant.platform.graph import get_neo4j_driver
 from knowledge_assistant.platform.llm import LLMClient, Message, get_llm
+from knowledge_assistant.platform.models import Embedder, get_embedder
+from knowledge_assistant.platform.settings import get_settings
 
 Check = Callable[[], str]
 
@@ -52,6 +55,8 @@ def default_checks(
     driver: Driver | None = None,
     llm: LLMClient | None = None,
     include_llm: bool = True,
+    embedder: Embedder | None = None,
+    embedding_dim: int | None = None,
 ) -> list[tuple[str, Check]]:
     """Checks for Postgres, pgvector, module schemas, Neo4j and (optionally) the LLM.
 
@@ -88,6 +93,18 @@ def default_checks(
         info = graph.get_server_info()
         return f"Neo4j {info.agent} at {info.address}"
 
+    def embedder_check() -> str:
+        model = embedder or get_embedder()
+        expected = embedding_dim or get_settings().embedding_dim
+        started = time.perf_counter()
+        (vector,) = model.embed(["health check"], kind="query")
+        elapsed_ms = (time.perf_counter() - started) * 1000
+        if len(vector) != expected:
+            raise RuntimeError(
+                f"{model.name} returned {len(vector)} dims but EMBEDDING_DIM={expected}"
+            )
+        return f"{model.name} dim={len(vector)} ({elapsed_ms:.0f} ms incl. first load)"
+
     def llm_ping() -> str:
         result = (llm or get_llm()).complete(
             [Message(role="user", content="Reply with the single word OK.")],
@@ -102,6 +119,7 @@ def default_checks(
         ("pgvector", pgvector),
         ("schemas", schemas),
         ("neo4j", neo4j),
+        ("embedder", embedder_check),
     ]
     if include_llm:
         checks.append(("llm", llm_ping))
