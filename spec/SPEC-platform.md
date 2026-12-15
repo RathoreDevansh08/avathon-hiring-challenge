@@ -17,11 +17,12 @@ Provide the shared foundation every other module builds on: a reproducible local
 ### Stack
 - Services: `postgres` (`pgvector/pgvector:pg16`), `neo4j` (`neo4j:5-community`), `ollama` (`ollama/ollama`, port 11434, optional GPU via a compose profile `gpu`), `app` (built from `Dockerfile`, runs Streamlit on 8501).
 - Named volumes for PG, Neo4j and Ollama models. Healthchecks on all three. `app` depends on healthy services.
-- `scripts/pull-models.sh` pulls the configured `LLM_MODEL_SMART` / `LLM_MODEL_FAST` into the `ollama` container. It is idempotent.
-- An init SQL creates the extensions `vector` and `pg_trgm` and the schemas `identity, docs, telemetry, sessions, eval, agent`.
+- `python -m knowledge_assistant.platform pull-models` pulls the configured `LLM_MODEL_SMART` / `LLM_MODEL_FAST` through the Ollama HTTP API (`/api/pull`). It is idempotent and cross-platform (no bash needed on Windows).
+- Alembic revision `0001_platform_baseline` creates the extensions `vector`, `pg_trgm` and `citext` and the schemas `identity, docs, telemetry, sessions, eval, agent` (`IF NOT EXISTS`). It is the single mechanism for local, test and CI databases. There is no init SQL, because CI service containers cannot mount init scripts.
+- Postgres is published on host port **5433** (container 5432), because a native PostgreSQL may already use 5432 on dev machines.
 
 ### Settings (`pydantic-settings`, read from env / `.env`)
-`DATABASE_URL`, `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_PROVIDER` (default `ollama`), `OLLAMA_BASE_URL` (default `http://localhost:11434`), `LLM_MODEL_SMART` (default `qwen2.5:7b-instruct`), `LLM_MODEL_FAST` (default `llama3.2:3b`), `LLM_TIMEOUT_S` (default 120), `LLM_API_KEY` (optional `SecretStr`, for a future paid provider), `EMBEDDING_MODEL` (default `BAAI/bge-small-en-v1.5`), `EMBEDDING_DIM` (384), `RERANKER_MODEL`, `LANGSMITH_API_KEY` (optional), `LOG_LEVEL`, `TELEMETRY_STORE_PROMPTS` (default `false`).
+`DATABASE_URL` (default `postgresql+psycopg://ka:ka@localhost:5433/ka`), `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_PROVIDER` (default `ollama`), `OLLAMA_BASE_URL` (default `http://localhost:11434`), `LLM_MODEL_SMART` (default `qwen2.5:7b-instruct`), `LLM_MODEL_FAST` (default `llama3.2:3b`), `LLM_TIMEOUT_S` (default 120), `LLM_API_KEY` (optional `SecretStr`, for a future paid provider), `EMBEDDING_MODEL` (default `BAAI/bge-small-en-v1.5`), `EMBEDDING_DIM` (384), `RERANKER_MODEL`, `LANGSMITH_API_KEY` (optional), `LOG_LEVEL`, `TELEMETRY_STORE_PROMPTS` (default `false`).
 Secrets are typed as `SecretStr`. Settings load once through `get_settings()` (cached).
 
 ### Interfaces (public API)
