@@ -1,0 +1,66 @@
+"""Corpus -> pgvector + tsvector + Neo4j knowledge graph. See spec/SPEC-ingestion.md.
+
+Re-exports the shared document vocabulary so downstream modules depend only on `ingestion`.
+"""
+
+from knowledge_assistant.ingestion.api import (
+    DocFailure,
+    EntityRecord,
+    GraphSyncReport,
+    IngestionReport,
+    PersonRecord,
+    RegistryMatch,
+    get_entity,
+    get_person,
+    graph_sync,
+    ingest_upload,
+    run_ingestion,
+    search_registry,
+)
+from knowledge_assistant.sample_data import (
+    CATEGORY_OF,
+    ROLES_BY_SUBTYPE,
+    Category,
+    ContainerKind,
+    DateKind,
+    EntityRole,
+    EntityType,
+    Format,
+    LinkType,
+    Provenance,
+    Role,
+    Sensitivity,
+    SourceMeta,
+    SourceSystem,
+    SubType,
+)
+
+__all__ = [
+    "CATEGORY_OF",
+    "ROLES_BY_SUBTYPE",
+    "Category",
+    "ContainerKind",
+    "DateKind",
+    "DocFailure",
+    "EntityRecord",
+    "EntityRole",
+    "EntityType",
+    "Format",
+    "GraphSyncReport",
+    "IngestionReport",
+    "LinkType",
+    "PersonRecord",
+    "Provenance",
+    "RegistryMatch",
+    "Role",
+    "Sensitivity",
+    "SourceMeta",
+    "SourceSystem",
+    "SubType",
+    "get_entity",
+    "get_person",
+    "graph_sync",
+    "ingest_upload",
+    "run_ingestion",
+    "search_registry",
+]
