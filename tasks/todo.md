@@ -68,17 +68,17 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Files:** `platform/{graph.py,health.py,__main__.py,api.py}`, `tests/unit/platform/test_health.py` · **Size:** M
 
 ### ✅ Checkpoint P1: Foundation
-- [ ] Gate + integration tests green
-- [ ] `platform check` green on a fresh `docker compose down -v && up`
-- [ ] PR for `chore/platform/tooling` and `feat/platform/infra-db` merged
-- [ ] Human review before the LLM work
+- [x] Gate + integration tests green
+- [x] `platform check` green on a fresh `docker compose down -v && up`
+- [x] PR for `chore/platform/tooling` and `feat/platform/infra-db` merged
+- [x] Human review before the LLM work
 
 ### T1.6: LLMClient interface, FakeLLM, provider registry, contract suite
 **Description:** `llm/base.py` (`LLMClient` protocol, `Message`, `LLMResult[T]`, `Usage`, `Tier`, `LLMError`/`LLMTimeout`/`LLMOutputInvalid`), `llm/fake.py` (`FakeLLM`: scripted responses by prompt substring, records calls, supports `response_model`; `as_langchain` via langchain-core's fake chat model), and the `llm/providers` registry plus `get_llm()`. Contract suite `tests/unit/platform/test_llm_contract.py` parametrized over providers (only `fake` for now).
 **Acceptance:**
-- [ ] `LLM_PROVIDER=fake` → `get_llm()` returns a `FakeLLM`. An unknown provider raises a clear error listing the valid ones.
-- [ ] The contract suite passes for `fake`: text completion, structured output into a Pydantic model, usage populated, `as_langchain` invocable.
-- [ ] mypy strict passes on the generic `LLMResult[T]`.
+- [x] `LLM_PROVIDER=fake` → `get_llm()` returns a `FakeLLM`. An unknown provider raises a clear error listing the valid ones.
+- [x] The contract suite passes for `fake`: text completion, structured output into a Pydantic model, usage populated, `as_langchain` invocable.
+- [x] mypy strict passes on the generic `LLMResult[T]`.
 **Verify:** gate · **Depends on:** T1.5
 **Files:** `platform/llm/{base.py,fake.py,providers/__init__.py}`, `platform/api.py`, `tests/unit/platform/test_llm_contract.py` · **Size:** M
 
