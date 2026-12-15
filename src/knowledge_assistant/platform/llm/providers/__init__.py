@@ -9,6 +9,7 @@ from functools import lru_cache
 from knowledge_assistant.platform.llm.base import LLMClient
 from knowledge_assistant.platform.llm.fake import FakeLLM
 from knowledge_assistant.platform.llm.providers.ollama import OllamaLLMClient
+from knowledge_assistant.platform.llm.providers.openai_compatible import OpenAICompatibleLLMClient
 from knowledge_assistant.platform.llm.retry import RetryPolicy
 from knowledge_assistant.platform.settings import Settings, get_settings
 
@@ -23,6 +24,9 @@ def retry_policy_for(settings: Settings) -> RetryPolicy:
 PROVIDERS: dict[str, ProviderFactory] = {
     "fake": lambda settings: FakeLLM(retry_policy=retry_policy_for(settings)),
     "ollama": lambda settings: OllamaLLMClient(settings, retry_policy=retry_policy_for(settings)),
+    "openai_compatible": lambda settings: OpenAICompatibleLLMClient(
+        settings, retry_policy=retry_policy_for(settings)
+    ),
 }
 
 

@@ -38,8 +38,8 @@ class OllamaLLMClient(LLMClient):
         self._base_url = settings.ollama_base_url
         self._timeout_s = settings.llm_timeout_s
         self._models: dict[Tier, str] = {
-            "smart": settings.llm_model_smart,
-            "fast": settings.llm_model_fast,
+            "smart": settings.ollama_model_smart,
+            "fast": settings.ollama_model_fast,
         }
         self._client = Client(host=self._base_url, timeout=self._timeout_s)
 
@@ -85,7 +85,7 @@ def pull_models(settings: Settings, *, report: Callable[[str], None] = print) ->
     """Ensure both tier models are present locally. Idempotent: present models are skipped."""
     client = Client(host=settings.ollama_base_url)
     present = {model.model for model in client.list().models}
-    wanted = dict.fromkeys([settings.llm_model_smart, settings.llm_model_fast])
+    wanted = dict.fromkeys([settings.ollama_model_smart, settings.ollama_model_fast])
     pulled = []
     for name in wanted:
         if name in present:

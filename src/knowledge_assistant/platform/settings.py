@@ -23,13 +23,21 @@ class Settings(BaseSettings):
     neo4j_user: str = "neo4j"
     neo4j_password: SecretStr
 
-    # LLM: provider is chosen by name from the provider registry
+    # LLM: provider is chosen by name from the provider registry. The default needs no secrets;
+    # the recommended setup is `openai_compatible` (hosted open-weight models, see SPEC-platform).
     llm_provider: str = "ollama"
-    ollama_base_url: str = "http://localhost:11434"
-    llm_model_smart: str = "qwen2.5:7b-instruct"
-    llm_model_fast: str = "llama3.2:3b"
     llm_timeout_s: float = Field(default=120, gt=0)
+
+    # Hosted, OpenAI-compatible API (Groq by default)
+    llm_base_url: str = "https://api.groq.com/openai/v1"
     llm_api_key: SecretStr | None = None
+    llm_model_smart: str = "qwen/qwen3.8-27b"
+    llm_model_fast: str = "qwen/qwen3.8-27b"
+
+    # Local Ollama (offline fallback)
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model_smart: str = "qwen2.5:7b-instruct"
+    ollama_model_fast: str = "llama3.2:3b"
 
     # Local models
     embedding_model: str = "BAAI/bge-small-en-v1.5"

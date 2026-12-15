@@ -17,12 +17,15 @@ Provide the shared foundation every other module builds on: a reproducible local
 ### Stack
 - Services: `postgres` (`pgvector/pgvector:pg16`), `neo4j` (`neo4j:5-community`), `ollama` (`ollama/ollama`, port 11434, optional GPU via a compose profile `gpu`), `app` (built from `Dockerfile`, runs Streamlit on 8501).
 - Named volumes for PG, Neo4j and Ollama models. Healthchecks on all three. `app` depends on healthy services.
-- `python -m knowledge_assistant.platform pull-models` pulls the configured `LLM_MODEL_SMART` / `LLM_MODEL_FAST` through the Ollama HTTP API (`/api/pull`). It is idempotent and cross-platform (no bash needed on Windows).
+- `python -m knowledge_assistant.platform pull-models` pulls the configured `OLLAMA_MODEL_SMART` / `OLLAMA_MODEL_FAST` through the Ollama HTTP API (`/api/pull`). It is idempotent and cross-platform (no bash needed on Windows).
 - Alembic revision `0001_platform_baseline` creates the extensions `vector`, `pg_trgm` and `citext` and the schemas `identity, docs, telemetry, sessions, eval, agent` (`IF NOT EXISTS`). It is the single mechanism for local, test and CI databases. There is no init SQL, because CI service containers cannot mount init scripts.
 - Postgres is published on host port **5433** (container 5432), because a native PostgreSQL may already use 5432 on dev machines.
 
 ### Settings (`pydantic-settings`, read from env / `.env`)
-`DATABASE_URL` (default `postgresql+psycopg://ka:ka@localhost:5433/ka`), `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_PROVIDER` (default `ollama`), `OLLAMA_BASE_URL` (default `http://localhost:11434`), `LLM_MODEL_SMART` (default `qwen2.5:7b-instruct`), `LLM_MODEL_FAST` (default `llama3.2:3b`), `LLM_TIMEOUT_S` (default 120), `LLM_API_KEY` (optional `SecretStr`, for a future paid provider), `EMBEDDING_MODEL` (default `BAAI/bge-small-en-v1.5`), `EMBEDDING_DIM` (384), `RERANKER_MODEL`, `LANGSMITH_API_KEY` (optional), `LOG_LEVEL`, `TELEMETRY_STORE_PROMPTS` (default `false`).
+`DATABASE_URL` (default `postgresql+psycopg://ka:ka@localhost:5433/ka`), `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_PROVIDER` (default `ollama`, so the app runs with no secrets; recommended `openai_compatible`), `LLM_TIMEOUT_S` (default 120).
+Hosted (`openai_compatible`): `LLM_BASE_URL` (default `https://api.groq.com/openai/v1`), `LLM_API_KEY` (`SecretStr`, required for this provider), `LLM_MODEL_SMART` and `LLM_MODEL_FAST` (both default `qwen/qwen3.8-27b`: ~0.1–0.25 s per reply on Groq and reliable under tight `max_tokens`; reasoning models such as `openai/gpt-oss-120b` spend hidden reasoning tokens from `max_tokens` and truncate JSON at small budgets, so they need extra headroom before being used as a tier).
+Local (`ollama`): `OLLAMA_BASE_URL` (default `http://localhost:11434`), `OLLAMA_MODEL_SMART` (default `qwen2.5:7b-instruct`), `OLLAMA_MODEL_FAST` (default `llama3.2:3b`).
+Other:  `EMBEDDING_MODEL` (default `BAAI/bge-small-en-v1.5`), `EMBEDDING_DIM` (384), `RERANKER_MODEL`, `LANGSMITH_API_KEY` (optional), `LOG_LEVEL`, `TELEMETRY_STORE_PROMPTS` (default `false`).
 Secrets are typed as `SecretStr`. Settings load once through `get_settings()` (cached).
 
 ### Interfaces (public API)
@@ -44,15 +47,17 @@ class Reranker(Protocol):
 ```
 
 - **Provider swap design:**
-  - Implementations register in a provider registry (`llm/providers/__init__.py`: `{"ollama": OllamaLLMClient, "fake": FakeLLM}`). `get_llm()` picks one by `LLM_PROVIDER`.
-  - Adding a paid provider later means one new file (e.g. `providers/anthropic.py`), one registry entry and `.env` changes. No other module changes, enforced by the rule that nothing outside `platform` imports a provider SDK (an import-linter `forbidden` contract on `ollama`, `langchain_ollama`, `anthropic`, `openai`).
+  - Implementations register in a provider registry (`llm/providers/__init__.py`: `{"openai_compatible": OpenAICompatibleLLMClient, "ollama": OllamaLLMClient, "fake": FakeLLM}`). `get_llm()` picks one by `LLM_PROVIDER`.
+  - **Decision (Checkpoint P2, 2026-12-15):** local CPU inference measured 44–66 s per ~250-token structured reply (benchmark in `tasks/plan-platform.md`). The recommended configuration is therefore **hosted open-weight models** through `openai_compatible` (Groq by default; OpenRouter, Cerebras, Together or a self-hosted vLLM/TGI endpoint work by changing `LLM_BASE_URL` and the model names). **Ollama remains the offline fallback.** Hosted inference sends prompts (including document text) to the provider: acceptable for the synthetic corpus; real internal data needs a DPA or a self-hosted endpoint.
+  - Adding a paid provider later means one new file (e.g. `providers/anthropic.py`) or just new `LLM_BASE_URL`/`LLM_API_KEY`/model values for any OpenAI-compatible service. No other module changes, enforced by the rule that nothing outside `platform` imports a provider SDK (an import-linter `forbidden` contract on `ollama`, `langchain_ollama`, `anthropic`, `openai`, `langchain_openai`).
   - Model *tiers* (`smart`/`fast`) are the only model vocabulary other modules use. They never name concrete models.
+- `OpenAICompatibleLLMClient`: OpenAI chat-completions API via the `openai` SDK (SDK retries disabled; ours apply), `langchain-openai` `ChatOpenAI` for `as_langchain`. Structured output uses JSON mode (`response_format={"type": "json_object"}`) plus the schema in a system instruction, which works across services, then Pydantic validation and the repair retry. 429s carry `Retry-After`, which the retry policy honours.
 - `OllamaLLMClient`: uses the Ollama HTTP API (`langchain-ollama` `ChatOllama` for `as_langchain`). Structured output uses Ollama's JSON-schema `format` parameter plus Pydantic validation, with one automatic repair retry on a validation failure.
 - A provider **contract test suite** (`tests/unit/platform/test_llm_contract.py`, parametrized over providers; live providers marked `integration`) defines the behavior every provider must pass: text completion, structured output, usage reporting, timeout and the retry path. A future provider is accepted only when it passes this suite.
 - Other implementations: `SentenceTransformerEmbedder` (applies the bge query instruction prefix for `kind="query"`, normalizes vectors), `CrossEncoderReranker`.
 - Fakes (shipped in the package for tests): `FakeLLM` (scripted responses keyed by prompt substring, records calls), `FakeEmbedder` (deterministic hash → unit vector of `dim`), `FakeReranker`.
 - Factories: `get_engine()`, `session_scope()`, `get_neo4j_driver()`, `get_llm()`, `get_embedder()`, `get_reranker()`. Models load lazily and once per process.
-- Transient LLM errors (429/5xx/connection refused) are retried with exponential backoff (3 attempts, jitter). A hard timeout (`LLM_TIMEOUT_S`) applies to every call.
+- Transient LLM errors (429/5xx/connection refused) are retried with exponential backoff (3 attempts, jitter), waiting at least the server's `Retry-After` when given. A hard timeout (`LLM_TIMEOUT_S`) applies to every call.
 
 ### Health check
 `python -m knowledge_assistant.platform check` prints a table (Postgres reachable, `vector` extension present, schemas present, Neo4j reachable, embedder loads + dim matches, LLM ping on the `fast` tier unless `--no-llm`). It exits non-zero on any failure.
@@ -75,6 +80,7 @@ class Reranker(Protocol):
 - [ ] `lint-imports` fails when a test file adds a forbidden import (e.g. `retrieval` importing `ui`). Verify once, then revert.
 - [ ] Unit tests cover settings parsing, the retry policy (with fake transport) and the fakes.
 - [ ] `OllamaLLMClient` passes the provider contract suite against the compose `ollama` service.
+- [ ] `OpenAICompatibleLLMClient` passes the provider contract suite against the configured hosted service (Groq).
 - [ ] **Swap drill:** switching `LLM_PROVIDER` to `fake` in `.env` runs the app and the integration suite with zero code changes outside `platform`.
 - [ ] CI workflow is green on the first PR.
 

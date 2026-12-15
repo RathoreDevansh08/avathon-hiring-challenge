@@ -105,6 +105,24 @@ def test_raises_llm_timeout_when_the_next_wait_would_pass_the_deadline() -> None
     assert clock.sleeps == []
 
 
+def test_waits_at_least_the_servers_retry_after() -> None:
+    clock = FakeClock()
+    transport = FakeTransport(LLMTransientError("429", retry_after_s=7.0), "ok", clock=clock)
+
+    assert _retry(transport, clock) == "ok"
+    assert clock.sleeps == [7.0]
+
+
+def test_retry_after_beyond_the_deadline_raises_llm_timeout_without_waiting() -> None:
+    clock = FakeClock()
+    policy = RetryPolicy(max_attempts=3, base_delay_s=0.5, max_delay_s=8.0, deadline_s=10.0)
+    transport = FakeTransport(LLMTransientError("429", retry_after_s=60.0), "ok", clock=clock)
+
+    with pytest.raises(LLMTimeout):
+        _retry(transport, clock, policy)
+    assert clock.sleeps == []
+
+
 def test_backoff_is_full_jitter_under_an_exponential_cap() -> None:
     assert backoff_delay(1, POLICY, rand=lambda: 1.0) == 0.5
     assert backoff_delay(3, POLICY, rand=lambda: 1.0) == 2.0

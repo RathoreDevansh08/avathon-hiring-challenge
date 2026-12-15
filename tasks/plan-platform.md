@@ -76,3 +76,16 @@ output (`Causes` schema, 5 items, ~250 output tokens), temperature 0, 10 runs pe
   invalid JSON: 9/9 completed replies were valid.
 - Contract suite against Ollama: 5/5 passed (2 min 51 s). `platform check` LLM ping: ~1 s.
 - **Both tiers exceed the 30 s p50 threshold** → model-default decision raised at Checkpoint P2.
+
+## T1.8b hosted provider check (2026-12-15)
+
+Groq via `openai_compatible`, models available to the key: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`,
+`qwen/qwen3.8-27b` (the earlier Llama defaults were not offered).
+
+| Model | Short reply | Structured (`max_tokens=50`) | Structured (`max_tokens=300`) |
+|---|---|---|---|
+| `qwen/qwen3.8-27b` | ~110–250 ms | 5/5 | 5/5 |
+| `openai/gpt-oss-120b` | ~800 ms | 0/5 (hidden reasoning exhausts the budget; Groq rejects truncated JSON) | 5/5 |
+
+Decision (user, Checkpoint P2): `qwen/qwen3.8-27b` for both tiers. Contract suite vs Groq: 5/5 in 3 s
+(Ollama on CPU: 2 min 51 s). `platform check` LLM ping: ~260 ms.

@@ -28,7 +28,10 @@ def call_with_retry[R](
     clock: Callable[[], float],
     rand: Callable[[], float],
 ) -> R:
-    """Retry `call` only on LLMTransientError. Any other exception propagates immediately."""
+    """Retry `call` only on LLMTransientError, waiting at least the server's Retry-After.
+
+    Any other exception propagates immediately.
+    """
     started = clock()
     attempt = 1
     while True:
@@ -37,7 +40,7 @@ def call_with_retry[R](
         except LLMTransientError as exc:
             if attempt >= policy.max_attempts:
                 raise
-            delay = backoff_delay(attempt, policy, rand)
+            delay = max(backoff_delay(attempt, policy, rand), exc.retry_after_s or 0.0)
             if clock() - started + delay > policy.deadline_s:
                 raise LLMTimeout(
                     f"gave up after {attempt} attempt(s): "

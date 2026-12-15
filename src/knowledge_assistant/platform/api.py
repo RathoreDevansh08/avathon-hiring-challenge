@@ -5,6 +5,7 @@ from knowledge_assistant.platform.graph import create_neo4j_driver, get_neo4j_dr
 from knowledge_assistant.platform.llm import (
     FakeLLM,
     LLMClient,
+    LLMConfigurationError,
     LLMError,
     LLMOutputInvalid,
     LLMResult,
@@ -20,6 +21,7 @@ from knowledge_assistant.platform.settings import Settings, get_settings
 __all__ = [
     "FakeLLM",
     "LLMClient",
+    "LLMConfigurationError",
     "LLMError",
     "LLMOutputInvalid",
     "LLMResult",
