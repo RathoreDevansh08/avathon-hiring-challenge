@@ -1,0 +1,45 @@
+# Local stack. Reads `.env` from this directory (copy `.env.example`).
+#   docker compose up -d postgres neo4j     start backing services
+#   docker compose down                     stop (data kept in named volumes)
+#   docker compose down -v                  stop and wipe all data
+name: knowledge-assistant
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg16  # >= 0.8 for hnsw.iterative_scan (spec/DATA-MODEL.md §6)
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ka}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ka}
+      POSTGRES_DB: ${POSTGRES_DB:-ka}
+    ports:
+      # Host 5433: a native PostgreSQL commonly occupies 5432 on dev machines.
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 512m
+    ports:
+      - "7474:7474"  # browser
+      - "7687:7687"  # bolt
+    volumes:
+      - neo4jdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p '${NEO4J_PASSWORD}' 'RETURN 1' || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  pgdata:
+  neo4jdata:

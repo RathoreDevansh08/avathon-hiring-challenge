@@ -42,9 +42,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.3: Compose stack: Postgres (pgvector) and Neo4j
 **Description:** `docker-compose.yml` with `postgres` (`pgvector/pgvector:pg16`, host port **5433**) and `neo4j` (`neo4j:5-community`, 7474/7687), named volumes, healthchecks, and credentials from `.env`.
 **Acceptance:**
-- [ ] `docker compose up -d postgres neo4j` → both `healthy` within 60 s (`docker compose ps`).
-- [ ] No clash with the native PG on 5432.
-- [ ] `docker compose down` and then `up` keeps the data. `down -v` wipes it.
+- [x] `docker compose up -d postgres neo4j` → both `healthy` within 60 s (`docker compose ps`).
+- [x] No clash with the native PG on 5432.
+- [x] `docker compose down` and then `up` keeps the data. `down -v` wipes it.
 **Verify:** manual commands above (timed) · **Depends on:** T1.2
 **Files:** `docker-compose.yml`, `.env.example` · **Size:** XS
 
