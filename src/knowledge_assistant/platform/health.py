@@ -8,6 +8,7 @@ from sqlalchemy import Engine, text
 
 from knowledge_assistant.platform.db import get_engine
 from knowledge_assistant.platform.graph import get_neo4j_driver
+from knowledge_assistant.platform.llm import LLMClient, Message, get_llm
 
 Check = Callable[[], str]
 
@@ -46,9 +47,16 @@ def render(results: Sequence[CheckResult]) -> str:
 
 
 def default_checks(
-    *, engine: Engine | None = None, driver: Driver | None = None
+    *,
+    engine: Engine | None = None,
+    driver: Driver | None = None,
+    llm: LLMClient | None = None,
+    include_llm: bool = True,
 ) -> list[tuple[str, Check]]:
-    """Checks for Postgres, pgvector, module schemas and Neo4j. Clients resolve lazily."""
+    """Checks for Postgres, pgvector, module schemas, Neo4j and (optionally) the LLM.
+
+    Clients resolve lazily, so a misconfigured service fails only its own row.
+    """
 
     def postgres() -> str:
         with (engine or get_engine()).connect() as conn:
@@ -80,4 +88,21 @@ def default_checks(
         info = graph.get_server_info()
         return f"Neo4j {info.agent} at {info.address}"
 
-    return [("postgres", postgres), ("pgvector", pgvector), ("schemas", schemas), ("neo4j", neo4j)]
+    def llm_ping() -> str:
+        result = (llm or get_llm()).complete(
+            [Message(role="user", content="Reply with the single word OK.")],
+            tier="fast",
+            temperature=0,
+            max_tokens=5,
+        )
+        return f"{result.model} replied in {result.latency_ms:.0f} ms"
+
+    checks: list[tuple[str, Check]] = [
+        ("postgres", postgres),
+        ("pgvector", pgvector),
+        ("schemas", schemas),
+        ("neo4j", neo4j),
+    ]
+    if include_llm:
+        checks.append(("llm", llm_ping))
+    return checks

@@ -1,3 +1,4 @@
+from knowledge_assistant.platform import FakeLLM
 from knowledge_assistant.platform.health import (
     CheckResult,
     default_checks,
@@ -46,7 +47,25 @@ def test_render_shows_status_name_and_detail_per_row() -> None:
     assert any("FAIL" in line and "neo4j" in line and "down" in line for line in lines)
 
 
-def test_default_checks_cover_postgres_pgvector_schemas_and_neo4j_in_order() -> None:
+def test_default_checks_cover_every_service_in_order() -> None:
     names = [name for name, _ in default_checks()]
 
-    assert names == ["postgres", "pgvector", "schemas", "neo4j"]
+    assert names == ["postgres", "pgvector", "schemas", "neo4j", "llm"]
+
+
+def test_llm_check_can_be_skipped() -> None:
+    names = [name for name, _ in default_checks(include_llm=False)]
+
+    assert "llm" not in names
+
+
+def test_llm_check_pings_the_fast_tier_and_reports_model_and_latency() -> None:
+    llm = FakeLLM(default="OK")
+    checks = dict(default_checks(llm=llm))
+
+    (result,) = run_checks([("llm", checks["llm"])])
+
+    assert result.ok
+    assert "fake-model:fast" in result.detail
+    assert "ms" in result.detail
+    assert llm.calls[0].tier == "fast"

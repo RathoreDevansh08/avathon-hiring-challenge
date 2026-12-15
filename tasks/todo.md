@@ -68,35 +68,35 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Files:** `platform/{graph.py,health.py,__main__.py,api.py}`, `tests/unit/platform/test_health.py` · **Size:** M
 
 ### ✅ Checkpoint P1: Foundation
-- [ ] Gate + integration tests green
-- [ ] `platform check` green on a fresh `docker compose down -v && up`
-- [ ] PR for `chore/platform/tooling` and `feat/platform/infra-db` merged
-- [ ] Human review before the LLM work
+- [x] Gate + integration tests green
+- [x] `platform check` green on a fresh `docker compose down -v && up`
+- [x] PR for `chore/platform/tooling` and `feat/platform/infra-db` merged
+- [x] Human review before the LLM work
 
 ### T1.6: LLMClient interface, FakeLLM, provider registry, contract suite
 **Description:** `llm/base.py` (`LLMClient` protocol, `Message`, `LLMResult[T]`, `Usage`, `Tier`, `LLMError`/`LLMTimeout`/`LLMOutputInvalid`), `llm/fake.py` (`FakeLLM`: scripted responses by prompt substring, records calls, supports `response_model`; `as_langchain` via langchain-core's fake chat model), and the `llm/providers` registry plus `get_llm()`. Contract suite `tests/unit/platform/test_llm_contract.py` parametrized over providers (only `fake` for now).
 **Acceptance:**
-- [ ] `LLM_PROVIDER=fake` → `get_llm()` returns a `FakeLLM`. An unknown provider raises a clear error listing the valid ones.
-- [ ] The contract suite passes for `fake`: text completion, structured output into a Pydantic model, usage populated, `as_langchain` invocable.
-- [ ] mypy strict passes on the generic `LLMResult[T]`.
+- [x] `LLM_PROVIDER=fake` → `get_llm()` returns a `FakeLLM`. An unknown provider raises a clear error listing the valid ones.
+- [x] The contract suite passes for `fake`: text completion, structured output into a Pydantic model, usage populated, `as_langchain` invocable.
+- [x] mypy strict passes on the generic `LLMResult[T]`.
 **Verify:** gate · **Depends on:** T1.5
 **Files:** `platform/llm/{base.py,fake.py,providers/__init__.py}`, `platform/api.py`, `tests/unit/platform/test_llm_contract.py` · **Size:** M
 
 ### T1.7: Retry and timeout policy
 **Description:** `llm/retry.py`: exponential backoff with jitter (3 attempts) on retryable errors (429, 5xx, connection refused) and a hard timeout from `LLM_TIMEOUT_S`. No retry on 4xx validation errors. Implemented as a wrapper that every provider gets through the registry.
 **Acceptance:**
-- [ ] Unit tests with a fake transport: success after 2 failures, giving up after 3, no retry on a non-retryable error, timeout raises `LLMTimeout`. Sleep and clock are injected (no real waiting).
-- [ ] Contract suite gains a "retry path" case that passes for `fake`.
+- [x] Unit tests with a fake transport: success after 2 failures, giving up after 3, no retry on a non-retryable error, timeout raises `LLMTimeout`. Sleep and clock are injected (no real waiting).
+- [x] Contract suite gains a "retry path" case that passes for `fake`.
 **Verify:** gate · **Depends on:** T1.6
 **Files:** `platform/llm/retry.py`, `platform/llm/providers/__init__.py`, `tests/unit/platform/{test_retry.py,test_llm_contract.py}` · **Size:** S
 
 ### T1.8: Ollama provider (compose service, pull-models, health check)
 **Description:** Add the `ollama` service to compose (volume, healthcheck, `gpu` profile). `providers/ollama.py` (`OllamaLLMClient`: HTTP chat API, JSON-schema `format` + Pydantic validation + one repair retry, usage from `prompt_eval_count`/`eval_count`, `as_langchain` via `ChatOllama`). A `pull-models` CLI subcommand, and an LLM ping row in `check`.
 **Acceptance:**
-- [ ] `docker compose up -d ollama && uv run python -m knowledge_assistant.platform pull-models` pulls both tier models. A re-run is a no-op.
-- [ ] Contract suite passes for `ollama` (`pytest -m "integration and requires_ollama"`). Structured output is valid in ≥ 9/10 repeated runs.
-- [ ] `platform check` shows LLM ping with model + latency. `--no-llm` skips it.
-- [ ] **Benchmark recorded** in this file's notes: p50 latency for a ~300-token structured response, both tiers. If > 30 s, raise the model-default question at the checkpoint.
+- [x] `docker compose up -d ollama && uv run python -m knowledge_assistant.platform pull-models` pulls both tier models. A re-run is a no-op.
+- [x] Contract suite passes for `ollama` (`pytest -m "integration and requires_ollama"`). Structured output is valid in ≥ 9/10 repeated runs.
+- [x] `platform check` shows LLM ping with model + latency. `--no-llm` skips it.
+- [x] **Benchmark recorded** in this file's notes: p50 latency for a ~300-token structured response, both tiers. If > 30 s, raise the model-default question at the checkpoint.
 **Verify:** gate + the commands above · **Depends on:** T1.7
 **Files:** `docker-compose.yml`, `platform/llm/providers/{__init__.py,ollama.py}`, `platform/{__main__.py,health.py}`, `tests/integration/platform/test_ollama_contract.py` · **Size:** M
 

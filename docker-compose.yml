@@ -40,6 +40,24 @@ services:
       retries: 20
       start_period: 20s
 
+  ollama:
+    image: ollama/ollama:0.13.5
+    environment:
+      # One model in memory at a time: both tiers together would crowd Postgres/Neo4j out of an
+      # 8 GB Docker VM. Switching tiers costs a reload (seconds), not an OOM.
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: 10m
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollamadata:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
 volumes:
   pgdata:
   neo4jdata:
+  ollamadata:
