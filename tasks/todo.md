@@ -33,9 +33,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.2: Pre-commit hooks and import-linter contracts
 **Description:** `.pre-commit-config.yaml` (ruff, ruff-format, mypy, detect-secrets, eof/whitespace, large files > 2 MB) plus `.secrets.baseline`. Import-linter contracts in `pyproject.toml`: a layers contract mirroring CAPABILITY-MAP (missing modules marked optional), a "no streamlit outside ui" contract, and a "provider SDKs only in `platform.llm.providers`" contract (`include_external_packages = true`).
 **Acceptance:**
-- [ ] `uv run pre-commit run --all-files` passes.
-- [ ] `uv run lint-imports` passes. A temporary forbidden import (e.g. `import ollama` in `platform/settings.py`) makes it fail. Verified, then reverted.
-- [ ] A dummy secret in a staged file is blocked by detect-secrets. Verified, then reverted.
+- [x] `uv run pre-commit run --all-files` passes.
+- [x] `uv run lint-imports` passes. A temporary forbidden import (e.g. `import ollama` in `platform/settings.py`) makes it fail. Verified, then reverted.
+- [x] A dummy secret in a staged file is blocked by detect-secrets. Verified, then reverted.
 **Verify:** gate + the two drills · **Depends on:** T1.1
 **Files:** `.pre-commit-config.yaml`, `.secrets.baseline`, `pyproject.toml` · **Size:** S
 

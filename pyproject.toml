@@ -11,7 +11,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "detect-secrets>=1.5.0",
+    "import-linter>=2.17",
     "mypy>=1.13",
+    "pre-commit>=4.7.0",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "ruff>=0.8",
@@ -47,6 +50,43 @@ python_version = "3.12"
 strict = true
 mypy_path = "src"
 plugins = ["pydantic.mypy"]
+
+# --- import-linter: enforces CAPABILITY-MAP.md dependency direction ----------
+# Layers run top (may import lower) to bottom. `a | b` = siblings that must not import each other.
+# Parenthesised layers are optional so contracts hold before every module exists.
+[tool.importlinter]
+root_package = "knowledge_assistant"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Capability map: modules depend only downwards"
+type = "layers"
+containers = ["knowledge_assistant"]
+layers = [
+    "(ui)",
+    "(sessions) | (evaluation)",
+    "(agent_workflow)",
+    "(retrieval)",
+    "(ingestion)",
+    "(telemetry) | (sample_data) | (identity)",
+    "platform",
+]
+
+[[tool.importlinter.contracts]]
+name = "Streamlit is used only by the ui module"
+type = "forbidden"
+source_modules = ["knowledge_assistant"]
+forbidden_modules = ["streamlit"]
+ignore_imports = ["knowledge_assistant.ui.** -> streamlit"]
+unmatched_ignore_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "LLM provider SDKs are imported only in platform.llm.providers"
+type = "forbidden"
+source_modules = ["knowledge_assistant"]
+forbidden_modules = ["ollama", "langchain_ollama", "anthropic", "openai"]
+ignore_imports = ["knowledge_assistant.platform.llm.providers.** -> *"]
+unmatched_ignore_imports_alerting = "none"
 
 # --- pytest / coverage ------------------------------------------------------
 [tool.pytest.ini_options]
