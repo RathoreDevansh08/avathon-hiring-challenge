@@ -17,16 +17,16 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [x] Specs reflect the approved amendments. The commit follows the DEV-GUIDE format (`docs(spec): …`).
 - [x] Credentials requested from the user before the push. Nothing credential-related is written to disk or git config.
-- [ ] PR merged into `main`.
+- [x] PR merged into `main`.
 **Verify:** `git log --oneline -1`, PR visible on GitHub.
 **Depends on:** none · **Files:** `spec/SPEC-platform.md`, `spec/SPEC.md`, `tasks/*` · **Size:** XS
 
 ### T1.1: Project skeleton, typed settings, quality gate
 **Description:** `uv` project on Python 3.12 with the `knowledge_assistant` package, the `platform` package with `settings.py` (`Settings`, cached `get_settings()`, `SecretStr` secrets), `.env.example`, `.gitignore`, and ruff/mypy/pytest/coverage config in `pyproject.toml` (markers `integration`, `eval`, `requires_ollama`).
 **Acceptance:**
-- [ ] `uv sync` succeeds on a clean clone. `uv run python -c "from knowledge_assistant.platform import get_settings; get_settings()"` works with only `.env.example` copied.
-- [ ] Unit tests: defaults, env override, `SecretStr` not exposed in `repr`, invalid value (e.g. `EMBEDDING_DIM=abc`) raises.
-- [ ] The gate passes (minus lint-imports, which lands in T1.2).
+- [x] `uv sync` succeeds on a clean clone. `uv run python -c "from knowledge_assistant.platform import get_settings; get_settings()"` works with only `.env.example` copied.
+- [x] Unit tests: defaults, env override, `SecretStr` not exposed in `repr`, invalid value (e.g. `EMBEDDING_DIM=abc`) raises.
+- [x] The gate passes (minus lint-imports, which lands in T1.2).
 **Verify:** gate · **Depends on:** T1.0
 **Files:** `pyproject.toml`, `.gitignore`/`.env.example`, `src/knowledge_assistant/{__init__.py,platform/__init__.py,platform/api.py,platform/settings.py}`, `tests/unit/platform/test_settings.py` · **Size:** M
 
