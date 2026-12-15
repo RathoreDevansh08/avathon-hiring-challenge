@@ -27,7 +27,7 @@ class Capital(BaseModel):
     city: str
 
 
-def _completion(content: str, *, model: str = "llama-3.1-8b-instant") -> dict[str, object]:
+def _completion(content: str, *, model: str = "test-fast-model") -> dict[str, object]:
     return {
         "id": "chatcmpl-test",
         "object": "chat.completion",
@@ -48,6 +48,8 @@ def _completion(content: str, *, model: str = "llama-3.1-8b-instant") -> dict[st
 def settings(monkeypatch: pytest.MonkeyPatch) -> Settings:
     monkeypatch.setenv("NEO4J_PASSWORD", "unused")
     monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_MODEL_SMART", "test-smart-model")
+    monkeypatch.setenv("LLM_MODEL_FAST", "test-fast-model")
     return Settings(_env_file=None)
 
 
@@ -83,10 +85,10 @@ def test_text_completion_returns_content_model_and_usage(settings: Settings) -> 
     )
 
     assert result.text == "Hello!"
-    assert result.model == "llama-3.1-8b-instant"
+    assert result.model == "test-fast-model"
     assert (result.usage.input_tokens, result.usage.output_tokens) == (12, 3)
     body = json.loads(seen[0].content)
-    assert body["model"] == "llama-3.1-8b-instant"
+    assert body["model"] == "test-fast-model"
     assert body["temperature"] == 0.2
     assert body["max_tokens"] == 10
     assert "response_format" not in body
@@ -99,7 +101,7 @@ def test_tiers_map_to_the_configured_models(settings: Settings) -> None:
 
     _ask(llm, tier="smart")
 
-    assert json.loads(seen[0].content)["model"] == "llama-3.3-70b-versatile"
+    assert json.loads(seen[0].content)["model"] == "test-smart-model"
 
 
 def test_structured_output_uses_json_mode_with_the_schema_in_a_system_message(

@@ -23,7 +23,7 @@ Provide the shared foundation every other module builds on: a reproducible local
 
 ### Settings (`pydantic-settings`, read from env / `.env`)
 `DATABASE_URL` (default `postgresql+psycopg://ka:ka@localhost:5433/ka`), `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `LLM_PROVIDER` (default `ollama`, so the app runs with no secrets; recommended `openai_compatible`), `LLM_TIMEOUT_S` (default 120).
-Hosted (`openai_compatible`): `LLM_BASE_URL` (default `https://api.groq.com/openai/v1`), `LLM_API_KEY` (`SecretStr`, required for this provider), `LLM_MODEL_SMART` (default `llama-3.3-70b-versatile`), `LLM_MODEL_FAST` (default `llama-3.1-8b-instant`).
+Hosted (`openai_compatible`): `LLM_BASE_URL` (default `https://api.groq.com/openai/v1`), `LLM_API_KEY` (`SecretStr`, required for this provider), `LLM_MODEL_SMART` and `LLM_MODEL_FAST` (both default `qwen/qwen3.8-27b`: ~0.1–0.25 s per reply on Groq and reliable under tight `max_tokens`; reasoning models such as `openai/gpt-oss-120b` spend hidden reasoning tokens from `max_tokens` and truncate JSON at small budgets, so they need extra headroom before being used as a tier).
 Local (`ollama`): `OLLAMA_BASE_URL` (default `http://localhost:11434`), `OLLAMA_MODEL_SMART` (default `qwen2.5:7b-instruct`), `OLLAMA_MODEL_FAST` (default `llama3.2:3b`).
 Other:  `EMBEDDING_MODEL` (default `BAAI/bge-small-en-v1.5`), `EMBEDDING_DIM` (384), `RERANKER_MODEL`, `LANGSMITH_API_KEY` (optional), `LOG_LEVEL`, `TELEMETRY_STORE_PROMPTS` (default `false`).
 Secrets are typed as `SecretStr`. Settings load once through `get_settings()` (cached).

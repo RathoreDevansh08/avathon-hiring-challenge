@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     # Hosted, OpenAI-compatible API (Groq by default)
     llm_base_url: str = "https://api.groq.com/openai/v1"
     llm_api_key: SecretStr | None = None
-    llm_model_smart: str = "llama-3.3-70b-versatile"
-    llm_model_fast: str = "llama-3.1-8b-instant"
+    llm_model_smart: str = "qwen/qwen3.8-27b"
+    llm_model_fast: str = "qwen/qwen3.8-27b"
 
     # Local Ollama (offline fallback)
     ollama_base_url: str = "http://localhost:11434"

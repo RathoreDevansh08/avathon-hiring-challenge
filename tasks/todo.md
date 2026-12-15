@@ -105,7 +105,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [x] Unit tests (mock HTTP transport): text + usage, JSON mode with schema instruction, 429 + `Retry-After` → transient with delay, 5xx/connection → transient, timeout → `LLMTimeout`, 401/403 → configuration error, missing key → clear error.
 - [x] `call_with_retry` waits at least `Retry-After`, and raises `LLMTimeout` if that would pass the deadline.
-- [ ] Contract suite parametrized with `openai_compatible` (`integration` + `requires_llm_api`); passes against Groq once the user adds a key.
+- [x] Contract suite parametrized with `openai_compatible` (`integration` + `requires_llm_api`); passes against Groq once the user adds a key.
 - [x] `.env` prepared with the hosted block; only `LLM_API_KEY` left for the user. Ollama contract + `pull-models` still work via `OLLAMA_MODEL_*`.
 **Verify:** gate; `pytest -m requires_llm_api` after the key is added · **Depends on:** T1.8
 **Files:** `platform/settings.py`, `platform/llm/{errors.py,retry.py,providers/__init__.py,providers/openai_compatible.py,providers/ollama.py}`, tests, `spec/SPEC-platform.md`, `.env.example` · **Size:** M
