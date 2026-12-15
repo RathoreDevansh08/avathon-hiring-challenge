@@ -10,7 +10,7 @@ from uuid import UUID
 
 from sqlalchemy import Connection, text
 
-from knowledge_assistant.sessions.records import QueryRow, SessionRow
+from knowledge_assistant.sessions.records import FileRow, QueryRow, SessionRow
 
 # Statements are complete literals (no string building), so every value is a bound parameter.
 _SELECT_SESSION = """
@@ -28,6 +28,62 @@ SELECT s.id, s.owner_user_id, s.owner_name, s.title, s.visibility::text AS visib
   FROM sessions.search_sessions s
  WHERE s.id = :id
    FOR UPDATE
+"""
+
+# Keyset pages in (updated_at DESC, id DESC) order. A NULL cursor selects the first page; rows
+# inserted later sort before the cursor, so they never shift or duplicate later pages.
+_SELECT_HISTORY_PAGE = """
+SELECT s.id, s.owner_user_id, s.owner_name, s.title, s.visibility::text AS visibility,
+       s.created_at, s.updated_at, s.archived_at,
+       (SELECT count(*) FROM sessions.session_queries q WHERE q.session_id = s.id)::integer
+           AS query_count
+  FROM sessions.search_sessions s
+ WHERE s.owner_user_id = :owner
+   AND s.archived_at IS NULL
+   AND (CAST(:after_ts AS timestamptz) IS NULL
+        OR (s.updated_at, s.id) < (CAST(:after_ts AS timestamptz), CAST(:after_id AS uuid)))
+ ORDER BY s.updated_at DESC, s.id DESC
+ LIMIT :limit
+"""
+
+_SELECT_PUBLIC_PAGE = """
+SELECT s.id, s.owner_user_id, s.owner_name, s.title, s.visibility::text AS visibility,
+       s.created_at, s.updated_at, s.archived_at,
+       (SELECT count(*) FROM sessions.session_queries q WHERE q.session_id = s.id)::integer
+           AS query_count
+  FROM sessions.search_sessions s
+ WHERE s.visibility = 'public'
+   AND s.archived_at IS NULL
+   AND (CAST(:after_ts AS timestamptz) IS NULL
+        OR (s.updated_at, s.id) < (CAST(:after_ts AS timestamptz), CAST(:after_id AS uuid)))
+ ORDER BY s.updated_at DESC, s.id DESC
+ LIMIT :limit
+"""
+
+_SELECT_SESSION_QUERIES = """
+SELECT id, session_id, ord, query, mode, created_at, filters, result_doc_ids, agent_thread_id,
+       answer_text, citation_doc_ids
+  FROM sessions.session_queries
+ WHERE session_id = :sid
+ ORDER BY ord
+"""
+
+_SELECT_SESSION_FILES = """
+SELECT id, session_id, doc_id, filename, uploaded_by, uploaded_at
+  FROM sessions.session_files
+ WHERE session_id = :sid
+ ORDER BY uploaded_at, id
+"""
+
+# Read-only lookup in ingestion's `docs.documents` (DATA-MODEL §6), mirroring the retrieval ACL:
+# visible iff it shares an access item with the viewer, or it is the viewer's own upload in this
+# session. Unknown doc ids (e.g. deleted documents) are simply not returned: fail closed.
+_SELECT_ACCESSIBLE_DOC_IDS = """
+SELECT d.doc_id
+  FROM docs.documents d
+ WHERE d.doc_id = ANY(CAST(:doc_ids AS text[]))
+   AND (d.access_item_ids && CAST(:access_item_ids AS text[])
+        OR (d.owner_user_id::text = :viewer_id AND d.session_id::text = :session_id))
 """
 
 _SELECT_QUERY = """
@@ -177,3 +233,57 @@ def update_answer(
             "citations": citation_doc_ids,
         },
     )
+
+
+def _page(
+    conn: Connection, statement: str, params: dict[str, object], after: tuple[datetime, UUID] | None
+) -> list[SessionRow]:
+    after_ts, after_id = after if after is not None else (None, None)
+    rows = conn.execute(
+        text(statement), {**params, "after_ts": after_ts, "after_id": after_id}
+    ).mappings()
+    return [SessionRow(**row) for row in rows]
+
+
+def history_page(
+    conn: Connection, owner_user_id: UUID, *, after: tuple[datetime, UUID] | None, limit: int
+) -> list[SessionRow]:
+    return _page(conn, _SELECT_HISTORY_PAGE, {"owner": owner_user_id, "limit": limit}, after)
+
+
+def public_page(
+    conn: Connection, *, after: tuple[datetime, UUID] | None, limit: int
+) -> list[SessionRow]:
+    return _page(conn, _SELECT_PUBLIC_PAGE, {"limit": limit}, after)
+
+
+def session_queries(conn: Connection, session_id: UUID) -> list[QueryRow]:
+    rows = conn.execute(text(_SELECT_SESSION_QUERIES), {"sid": session_id}).mappings()
+    return [QueryRow(**row) for row in rows]
+
+
+def session_files(conn: Connection, session_id: UUID) -> list[FileRow]:
+    rows = conn.execute(text(_SELECT_SESSION_FILES), {"sid": session_id}).mappings()
+    return [FileRow(**row) for row in rows]
+
+
+def accessible_doc_ids(
+    conn: Connection,
+    doc_ids: set[str],
+    *,
+    access_item_ids: frozenset[str],
+    viewer_id: UUID,
+    session_id: UUID,
+) -> set[str]:
+    if not doc_ids:
+        return set()
+    rows = conn.execute(
+        text(_SELECT_ACCESSIBLE_DOC_IDS),
+        {
+            "doc_ids": sorted(doc_ids),
+            "access_item_ids": sorted(access_item_ids),
+            "viewer_id": str(viewer_id),
+            "session_id": str(session_id),
+        },
+    ).scalars()
+    return {str(doc_id) for doc_id in rows}

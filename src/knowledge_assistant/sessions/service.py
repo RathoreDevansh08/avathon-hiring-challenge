@@ -11,7 +11,13 @@ from knowledge_assistant.identity import AccessContext
 from knowledge_assistant.retrieval import DocumentResults, SearchRequest
 from knowledge_assistant.sessions import repository as repo
 from knowledge_assistant.sessions import rules
-from knowledge_assistant.sessions.models import SessionNotFound, Visibility
+from knowledge_assistant.sessions.models import (
+    Page,
+    SessionNotFound,
+    SessionSummary,
+    SessionView,
+    Visibility,
+)
 
 Clock = Callable[[], datetime]
 
@@ -114,3 +120,42 @@ class SessionService:
                 now=self._clock(),
                 title_if_unset=rules.derive_title(query.query),
             )
+
+    # --- reading (T8.3) ---------------------------------------------------------------------
+
+    def list_history(
+        self, ctx: AccessContext, *, limit: int = 20, cursor: str | None = None
+    ) -> Page[SessionSummary]:
+        page_size = rules.clamp_limit(limit)
+        after = None if cursor is None else rules.decode_cursor(cursor)
+        with self._engine.connect() as conn:
+            rows = repo.history_page(conn, ctx.user_id, after=after, limit=page_size + 1)
+        items, next_cursor = rules.page_of(rows, page_size)
+        return Page[SessionSummary](items=items, next_cursor=next_cursor)
+
+    def list_public(
+        self, ctx: AccessContext, *, limit: int = 20, cursor: str | None = None
+    ) -> Page[SessionSummary]:
+        # Only titles and counts are listed; content is ACL-filtered when a session is opened.
+        page_size = rules.clamp_limit(limit)
+        after = None if cursor is None else rules.decode_cursor(cursor)
+        with self._engine.connect() as conn:
+            rows = repo.public_page(conn, after=after, limit=page_size + 1)
+        items, next_cursor = rules.page_of(rows, page_size)
+        return Page[SessionSummary](items=items, next_cursor=next_cursor)
+
+    def get_session(self, session_id: UUID, ctx: AccessContext) -> SessionView:
+        with self._engine.connect() as conn:
+            session = repo.get_session(conn, session_id)
+            if session is None or not rules.can_view(session, ctx.user_id):
+                raise SessionNotFound("session not found")
+            queries = repo.session_queries(conn, session_id)
+            files = repo.session_files(conn, session_id)
+            accessible = repo.accessible_doc_ids(
+                conn,
+                rules.referenced_doc_ids(queries),
+                access_item_ids=ctx.access_item_ids,
+                viewer_id=ctx.user_id,
+                session_id=session_id,
+            )
+        return rules.session_view(session, queries, files, accessible, viewer_id=ctx.user_id)

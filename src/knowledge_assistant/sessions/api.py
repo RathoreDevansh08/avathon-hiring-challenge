@@ -91,17 +91,20 @@ def record_answer(session_query_id: UUID, ctx: AccessContext, run: RunView) -> N
 def list_history(
     ctx: AccessContext, *, limit: int = 20, cursor: str | None = None
 ) -> Page[SessionSummary]:
-    raise NotImplementedError("contract stub: implemented by the sessions module")
+    """The caller's own, non-archived sessions, newest activity first (keyset-paginated)."""
+    return _service().list_history(ctx, limit=limit, cursor=cursor)
 
 
 def list_public(
     ctx: AccessContext, *, limit: int = 20, cursor: str | None = None
 ) -> Page[SessionSummary]:
-    raise NotImplementedError("contract stub: implemented by the sessions module")
+    """Public, non-archived sessions of everyone, newest activity first (keyset-paginated)."""
+    return _service().list_public(ctx, limit=limit, cursor=cursor)
 
 
 def get_session(session_id: UUID, ctx: AccessContext) -> SessionView:
-    raise NotImplementedError("contract stub: implemented by the sessions module")
+    """The session as this viewer may see it; private sessions of others are SessionNotFound."""
+    return _service().get_session(session_id, ctx)
 
 
 def popular_searches(*, limit: int = 10, window_days: int = 30) -> list[PopularSearch]:
