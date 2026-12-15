@@ -17,6 +17,7 @@ dependencies = [
     "pydantic-settings>=2.6",
     "sentence-transformers>=3.3",
     "sqlalchemy>=2.0",
+    "streamlit>=1.40",
     "torch>=2.5",
 ]
 

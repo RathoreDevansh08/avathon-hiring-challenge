@@ -138,6 +138,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [ ] `docker compose up --build` → `http://localhost:8501` shows the health table, all green (`--no-llm` behavior if Ollama is absent).
 - [ ] The image runs as non-root. The image size is reported in the PR.
+**Status:** implemented 2026-12-15; image build + `compose up` verification deferred to the end-of-build test pass (user decision).
 **Verify:** manual + `docker compose ps` · **Depends on:** T1.8, T1.10
 **Files:** `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `src/knowledge_assistant/ui/{__init__.py,app.py}` · **Size:** M
 
