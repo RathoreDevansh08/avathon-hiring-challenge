@@ -42,18 +42,18 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.3: Compose stack: Postgres (pgvector) and Neo4j
 **Description:** `docker-compose.yml` with `postgres` (`pgvector/pgvector:pg16`, host port **5433**) and `neo4j` (`neo4j:5-community`, 7474/7687), named volumes, healthchecks, and credentials from `.env`.
 **Acceptance:**
-- [ ] `docker compose up -d postgres neo4j` → both `healthy` within 60 s (`docker compose ps`).
-- [ ] No clash with the native PG on 5432.
-- [ ] `docker compose down` and then `up` keeps the data. `down -v` wipes it.
+- [x] `docker compose up -d postgres neo4j` → both `healthy` within 60 s (`docker compose ps`).
+- [x] No clash with the native PG on 5432.
+- [x] `docker compose down` and then `up` keeps the data. `down -v` wipes it.
 **Verify:** manual commands above (timed) · **Depends on:** T1.2
 **Files:** `docker-compose.yml`, `.env.example` · **Size:** XS
 
 ### T1.4: DB engine factory and Alembic baseline
 **Description:** `platform/db.py` (`get_engine()` with pool settings, `session_scope()` context manager), Alembic config, and revision `0001_platform_baseline` creating the extensions `vector`, `pg_trgm`, `citext` and the schemas `identity, docs, telemetry, sessions, eval, agent` with `IF NOT EXISTS`. Integration test conftest with a DB fixture.
 **Acceptance:**
-- [ ] `uv run alembic upgrade head` succeeds on an empty DB. Running it twice is a no-op. `downgrade base` succeeds.
-- [ ] Integration test asserts the extensions and schemas exist and `session_scope` rolls back on exception.
-- [ ] Naming rule for future migrations documented in `migrations/README`.
+- [x] `uv run alembic upgrade head` succeeds on an empty DB. Running it twice is a no-op. `downgrade base` succeeds.
+- [x] Integration test asserts the extensions and schemas exist and `session_scope` rolls back on exception.
+- [x] Naming rule for future migrations documented in `migrations/README`.
 **Verify:** gate + `uv run pytest -m integration tests/integration/platform`
 **Depends on:** T1.3
 **Files:** `alembic.ini`, `migrations/env.py`, `migrations/versions/0001_platform_baseline.py`, `src/knowledge_assistant/platform/db.py`, `tests/integration/{conftest.py,platform/test_db.py}` · **Size:** M
@@ -61,9 +61,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.5: Health-check CLI (Postgres and Neo4j)
 **Description:** `platform/graph.py` (`get_neo4j_driver()`), `platform/health.py` (a list of named checks, each returning ok/fail + detail), and `__main__.py` with `check [--no-llm]` printing a table. This task adds the PG, pgvector extension, schemas and Neo4j checks.
 **Acceptance:**
-- [ ] With services up: exit 0, all rows green.
-- [ ] With `docker compose stop neo4j`: exit 1 and the Neo4j row shows the error. The other rows still run.
-- [ ] Unit tests for check aggregation/exit code with stub checks.
+- [x] With services up: exit 0, all rows green.
+- [x] With `docker compose stop neo4j`: exit 1 and the Neo4j row shows the error. The other rows still run.
+- [x] Unit tests for check aggregation/exit code with stub checks.
 **Verify:** gate + manual up/stop drill · **Depends on:** T1.4
 **Files:** `platform/{graph.py,health.py,__main__.py,api.py}`, `tests/unit/platform/test_health.py` · **Size:** M
 

@@ -5,8 +5,12 @@ description = "Enterprise Knowledge Assistant: search and agentic RAG over a kno
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.14",
+    "neo4j>=5.26",
+    "psycopg[binary]>=3.2",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
+    "sqlalchemy>=2.0",
 ]
 
 [dependency-groups]
