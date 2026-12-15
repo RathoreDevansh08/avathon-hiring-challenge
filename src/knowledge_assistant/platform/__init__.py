@@ -3,9 +3,19 @@
 from knowledge_assistant.platform.api import (
     Settings,
     create_db_engine,
+    create_neo4j_driver,
     get_engine,
+    get_neo4j_driver,
     get_settings,
     session_scope,
 )
 
-__all__ = ["Settings", "create_db_engine", "get_engine", "get_settings", "session_scope"]
+__all__ = [
+    "Settings",
+    "create_db_engine",
+    "create_neo4j_driver",
+    "get_engine",
+    "get_neo4j_driver",
+    "get_settings",
+    "session_scope",
+]

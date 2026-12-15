@@ -61,9 +61,9 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 ### T1.5: Health-check CLI (Postgres and Neo4j)
 **Description:** `platform/graph.py` (`get_neo4j_driver()`), `platform/health.py` (a list of named checks, each returning ok/fail + detail), and `__main__.py` with `check [--no-llm]` printing a table. This task adds the PG, pgvector extension, schemas and Neo4j checks.
 **Acceptance:**
-- [ ] With services up: exit 0, all rows green.
-- [ ] With `docker compose stop neo4j`: exit 1 and the Neo4j row shows the error. The other rows still run.
-- [ ] Unit tests for check aggregation/exit code with stub checks.
+- [x] With services up: exit 0, all rows green.
+- [x] With `docker compose stop neo4j`: exit 1 and the Neo4j row shows the error. The other rows still run.
+- [x] Unit tests for check aggregation/exit code with stub checks.
 **Verify:** gate + manual up/stop drill · **Depends on:** T1.4
 **Files:** `platform/{graph.py,health.py,__main__.py,api.py}`, `tests/unit/platform/test_health.py` · **Size:** M
 
