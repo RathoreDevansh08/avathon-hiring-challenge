@@ -129,6 +129,7 @@ uv run pytest -m "not integration and not eval" --cov=knowledge_assistant
 **Acceptance:**
 - [ ] Unit: `FakeReranker` ranks an overlapping passage above a disjoint one, deterministically.
 - [ ] Integration: the real cross-encoder ranks the relevant passage first for 3 hand-written query/passage sets.
+**Status:** implemented 2026-12-15; tests written, run deferred to the end-of-build test pass (user decision).
 **Verify:** gate + integration test · **Depends on:** T1.9
 **Files:** `platform/models/reranker.py`, `platform/api.py`, `tests/{unit,integration}/platform/test_reranker.py` · **Size:** S
 
