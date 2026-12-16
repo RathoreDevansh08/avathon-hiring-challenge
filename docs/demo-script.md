@@ -9,12 +9,14 @@ what you should see.
 ```bash
 docker compose up -d postgres neo4j          # backing services
 uv run alembic upgrade head
+export SEED_USER_PASSWORD='<your-demo-password>'   # read from the shell, not from .env
 uv run python -m knowledge_assistant.identity seed --from data/seed
 uv run python -m knowledge_assistant.ingestion run --source data/raw
 uv run streamlit run src/knowledge_assistant/ui/app.py      # http://localhost:8501
 ```
 
-- The demo password for seeded users comes from `.env`. It is never written in the repo.
+- The demo password for seeded users is the `SEED_USER_PASSWORD` you exported before seeding.
+  The seed CLI reads it from the shell environment only; it is never written in the repo.
 - Pick two users from `data/seed/users.yaml`:
   - **User A (full access)**: a Legal & Procurement or Grid Ops member with access to the
     contracts folder (e.g. `priya.nair`).
