@@ -1,4 +1,4 @@
-"""Neo4j projection of the `docs` schema (DATA-MODEL Â§7) and its drift check (Â§10).
+"""Neo4j projection of the `docs` schema (DATA-MODEL Ã‚Â§7) and its drift check (Ã‚Â§10).
 
 Everything written here is computed from Postgres rows by the pure `build_*` functions, so the
 graph can always be rebuilt (`graph_sync`) and verified against PG. Writes are `MERGE`-based
@@ -425,7 +425,7 @@ def _outcomes(
                 "status": item["status"],
                 "due": item.get("due"),
                 "access_item_ids": list(doc.get("access_item_ids") or []),
-                "doc_id": item["doc_id"],
+                "source_doc_id": item["doc_id"],
             },
         )
         p.rel(RelKey("HAS_ACTION", _DOC, _ACTION), item["doc_id"], item["id"])
@@ -444,7 +444,7 @@ def _outcomes(
                 "decided_at": decision.get("decided_at"),
                 "decided_by": decision.get("decided_by_person_id"),
                 "access_item_ids": list(doc.get("access_item_ids") or []),
-                "doc_id": decision["doc_id"],
+                "source_doc_id": decision["doc_id"],
             },
         )
         p.rel(RelKey("DECIDED", _DOC, _DECISION), decision["doc_id"], decision["id"])
@@ -529,7 +529,7 @@ class GraphStore:
     def clear_documents(self, doc_ids: Sequence[str]) -> None:
         """Per-doc replace: drop the docs' outcome nodes and every edge they own.
 
-        Incoming doc-to-doc links from other documents are kept (DATA-MODEL Â§10).
+        Incoming doc-to-doc links from other documents are kept (DATA-MODEL Ã‚Â§10).
         """
         for batch in _batches(list(doc_ids)):
             self.run(
