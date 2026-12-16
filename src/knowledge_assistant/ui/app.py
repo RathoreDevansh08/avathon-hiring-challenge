@@ -1,26 +1,35 @@
-"""Placeholder entry page: shows the platform health checks.
+"""Streamlit entry point (`streamlit run src/knowledge_assistant/ui/app.py`). See spec/SPEC-ui.md.
 
-Scaffold from platform task T1.11 so the container has something to serve; the `ui` module
-(spec/SPEC-ui.md) replaces this with the login and home pages.
+Gate on every rerun: no token -> login page; otherwise resolve the session first and send the
+user back to login when it has expired.
 """
 
 import streamlit as st
 
-from knowledge_assistant.platform.health import default_checks, run_checks
+from knowledge_assistant import identity
+from knowledge_assistant.ui import gate
+from knowledge_assistant.ui.views import home, login
 
-st.set_page_config(page_title="Enterprise Knowledge Assistant", layout="centered")
-st.title("Enterprise Knowledge Assistant")
-st.caption("Platform status. The search and agent UI arrive with the ui module.")
 
-include_llm = st.toggle("Include LLM ping", value=True)
-with st.spinner("Checking services..."):
-    results = run_checks(default_checks(include_llm=include_llm))
+def main() -> None:
+    st.set_page_config(
+        page_title="Enterprise Knowledge Assistant",
+        page_icon=":material/travel_explore:",
+        layout="wide",
+    )
+    if gate.current_token() is None:
+        login.render()
+        return
+    ctx = gate.resolve_context()
+    if ctx is None:
+        if gate.current_token() is None:  # expired: state cleared, show login with the flash
+            login.render()
+        return  # otherwise a safe error was already shown
+    try:
+        home.render(ctx)
+    except identity.SessionExpired:
+        gate.expire()
+        st.rerun()
 
-for result in results:
-    icon = "✅" if result.ok else "❌"
-    st.markdown(f"{icon} **{result.name}** — {result.detail}")
 
-if all(result.ok for result in results):
-    st.success("All services are ready.")
-else:
-    st.error("Some services are not ready. See the failing rows above.")
+main()
