@@ -10,6 +10,7 @@ import pytest
 from knowledge_assistant.identity import AccessContext
 from knowledge_assistant.platform import FakeEmbedder
 from knowledge_assistant.retrieval.filters import CompiledFilters
+from knowledge_assistant.retrieval.graph import GraphTemplates
 from knowledge_assistant.retrieval.models import SearchFilters, SearchRequest
 from knowledge_assistant.retrieval.repository import ChunkRow, ChunkScore, DocRow
 from knowledge_assistant.retrieval.service import RetrievalService, StageTimer
@@ -116,10 +117,28 @@ def events() -> list[RetrievalEvent]:
     return []
 
 
+class GraphRunnerFake:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.responses: list[list[dict[str, Any]]] = []
+
+    def __call__(self, query: str, params: Any) -> list[dict[str, Any]]:
+        self.calls.append((query, dict(params)))
+        return self.responses.pop(0) if self.responses else []
+
+
 @pytest.fixture
-def service(repo: FakeRepo, events: list[RetrievalEvent]) -> RetrievalService:
+def graph_runner() -> GraphRunnerFake:
+    return GraphRunnerFake()
+
+
+@pytest.fixture
+def service(
+    repo: FakeRepo, events: list[RetrievalEvent], graph_runner: GraphRunnerFake
+) -> RetrievalService:
     return RetrievalService(
         repo,  # duck-typed fake repository
+        GraphTemplates(graph_runner),
         FakeEmbedder(384),
         record=events.append,
         trace_id=lambda: UUID(int=7),
@@ -200,3 +219,12 @@ def test_stage_timer_accumulates() -> None:
     with timer.stage("a"):
         pass
     assert timer.stages["a"] == pytest.approx(2.0)
+
+
+def test_graph_query_is_recorded(
+    service: RetrievalService, events: list[RetrievalEvent], graph_runner: GraphRunnerFake
+) -> None:
+    result = service.graph_query("version_chain", {"doc_id": "D1"}, CTX)
+    assert result.template == "version_chain"
+    assert graph_runner.calls[0][1]["acl"] == sorted(CTX.access_item_ids)
+    assert events[-1].mode == "graph:version_chain"

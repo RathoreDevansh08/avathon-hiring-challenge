@@ -9,20 +9,24 @@ import time
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 from uuid import UUID
 
+from neo4j import Driver
 from sqlalchemy import Engine
 
 from knowledge_assistant.identity import AccessContext
 from knowledge_assistant.platform import Embedder
 from knowledge_assistant.retrieval.filters import CompiledFilters, compile_filters
+from knowledge_assistant.retrieval.graph import GraphRunner, GraphTemplates
 from knowledge_assistant.retrieval.models import (
     ChunkHit,
     ChunkResults,
     DocumentHit,
     DocumentResults,
+    GraphResult,
     SearchRequest,
+    TemplateId,
 )
 from knowledge_assistant.retrieval.ranking import (
     Anchored,
@@ -79,6 +83,7 @@ class RetrievalService:
     def __init__(
         self,
         repository: SearchRepository,
+        graph: GraphTemplates,
         embedder: Embedder,
         *,
         record: Recorder,
@@ -86,6 +91,7 @@ class RetrievalService:
         clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self._repo = repository
+        self._graph = graph
         self._embedder = embedder
         self._record = record
         self._trace_id = trace_id
@@ -95,12 +101,19 @@ class RetrievalService:
     def from_connections(
         cls,
         engine: Engine,
+        driver: Driver,
         embedder: Embedder,
         *,
         record: Recorder,
         trace_id: TraceIdSource,
     ) -> "RetrievalService":
-        return cls(SearchRepository(engine), embedder, record=record, trace_id=trace_id)
+        return cls(
+            SearchRepository(engine),
+            GraphTemplates(GraphRunner(driver).run),
+            embedder,
+            record=record,
+            trace_id=trace_id,
+        )
 
     # --- public operations ----------------------------------------------------------------
 
@@ -126,6 +139,23 @@ class RetrievalService:
         latency = timer.total_ms()
         self._emit(req, [h.doc_id for h in hits], [h.score for h in hits], timer, latency)
         return ChunkResults(hits=hits, latency_ms=latency, trace_id=self._trace_id())
+
+    def graph_query(
+        self, template: TemplateId, params: dict[str, Any], ctx: AccessContext
+    ) -> GraphResult:
+        result = self._graph.query(template, params, ctx)
+        self._record(
+            RetrievalEvent(
+                query=template,
+                mode=f"graph:{template}",
+                filters=_jsonable(params),
+                k=len(result.doc_ids),
+                returned_doc_ids=list(result.doc_ids),
+                scores=[round(p.score, 6) for p in result.paths],
+                latency_ms_by_stage={"graph": round(result.latency_ms, 3)},
+            )
+        )
+        return result
 
     # --- pipeline -------------------------------------------------------------------------
 
@@ -258,3 +288,11 @@ def _document_hit(doc: DocRow, hit: Hit, snippet: str) -> DocumentHit:
         score=hit.score,
         match=hit.match(),
     )
+
+
+def _jsonable(params: dict[str, Any]) -> dict[str, Any]:
+    """Telemetry-safe copy of template params (dates as ISO strings)."""
+    out: dict[str, Any] = {}
+    for key, value in params.items():
+        out[key] = value.isoformat() if hasattr(value, "isoformat") else value
+    return out

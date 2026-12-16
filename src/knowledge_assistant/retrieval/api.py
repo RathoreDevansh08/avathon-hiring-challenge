@@ -9,7 +9,7 @@ from datetime import date
 from typing import Any, Literal
 
 from knowledge_assistant.identity import AccessContext
-from knowledge_assistant.platform import get_embedder, get_engine
+from knowledge_assistant.platform import get_embedder, get_engine, get_neo4j_driver
 from knowledge_assistant.retrieval.models import (
     ActionItemView,
     AttrKey,
@@ -87,6 +87,7 @@ def get_service() -> RetrievalService:
             if _service is None:
                 _service = RetrievalService.from_connections(
                     get_engine(),
+                    get_neo4j_driver(),
                     get_embedder(),
                     record=record_retrieval,
                     trace_id=current_trace_id,
@@ -122,8 +123,10 @@ def resolve_mentions(text: str, ctx: AccessContext) -> list[ResolvedRef]:
     raise NotImplementedError("contract stub: implemented by the retrieval module")
 
 
+@traced("retrieval.graph_query")
 def graph_query(template: TemplateId, params: dict[str, Any], ctx: AccessContext) -> GraphResult:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    """Run one fixed DATA-MODEL §9 template. Invalid params raise ValueError."""
+    return get_service().graph_query(template, params, ctx)
 
 
 def list_action_items(
