@@ -12,19 +12,32 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from uuid import UUID
 
+import structlog
 from neo4j import Driver
 from sqlalchemy import Engine
 
 from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.ingestion import search_registry
 from knowledge_assistant.platform import Embedder
 from knowledge_assistant.retrieval.filters import CompiledFilters, compile_filters
-from knowledge_assistant.retrieval.graph import GraphRunner, GraphTemplates
+from knowledge_assistant.retrieval.graph import (
+    DocsByEntityParams,
+    DocsByPersonParams,
+    GraphRunner,
+    GraphTemplates,
+    RelatedDocsParams,
+)
+from knowledge_assistant.retrieval.mentions import MentionResolver, RegistrySearch
 from knowledge_assistant.retrieval.models import (
     ChunkHit,
     ChunkResults,
     DocumentHit,
     DocumentResults,
+    GraphPath,
     GraphResult,
+    ResolvedRef,
+    RetrievalError,
+    SearchFilters,
     SearchRequest,
     TemplateId,
 )
@@ -35,6 +48,7 @@ from knowledge_assistant.retrieval.ranking import (
     assign_scores,
     collect,
     cut,
+    merge_anchor_paths,
     ordered,
 )
 from knowledge_assistant.retrieval.repository import (
@@ -49,6 +63,8 @@ from knowledge_assistant.telemetry import RetrievalEvent
 Recorder = Callable[[RetrievalEvent], None]
 TraceIdSource = Callable[[], UUID | None]
 Unit = Literal["doc", "chunk"]
+
+_log = structlog.get_logger(__name__)
 
 
 class StageTimer:
@@ -88,6 +104,7 @@ class RetrievalService:
         *,
         record: Recorder,
         trace_id: TraceIdSource,
+        registry_search: RegistrySearch = search_registry,
         clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self._repo = repository
@@ -96,6 +113,7 @@ class RetrievalService:
         self._record = record
         self._trace_id = trace_id
         self._clock = clock
+        self._mentions = MentionResolver(registry_search, self._visible_doc_ids)
 
     @classmethod
     def from_connections(
@@ -106,6 +124,7 @@ class RetrievalService:
         *,
         record: Recorder,
         trace_id: TraceIdSource,
+        registry_search: RegistrySearch = search_registry,
     ) -> "RetrievalService":
         return cls(
             SearchRepository(engine),
@@ -113,6 +132,7 @@ class RetrievalService:
             embedder,
             record=record,
             trace_id=trace_id,
+            registry_search=registry_search,
         )
 
     # --- public operations ----------------------------------------------------------------
@@ -139,6 +159,22 @@ class RetrievalService:
         latency = timer.total_ms()
         self._emit(req, [h.doc_id for h in hits], [h.score for h in hits], timer, latency)
         return ChunkResults(hits=hits, latency_ms=latency, trace_id=self._trace_id())
+
+    def resolve_mentions(self, text: str, ctx: AccessContext) -> list[ResolvedRef]:
+        started = self._clock()
+        refs = self._mentions.resolve(text, ctx)
+        latency = (self._clock() - started) * 1000.0
+        self._record(
+            RetrievalEvent(
+                query=text,
+                mode="mentions",
+                k=len(refs),
+                returned_doc_ids=[r.id for r in refs if r.kind == "document"],
+                scores=[r.confidence for r in refs],
+                latency_ms_by_stage={"mentions": round(latency, 3), "total": round(latency, 3)},
+            )
+        )
+        return refs
 
     def graph_query(
         self, template: TemplateId, params: dict[str, Any], ctx: AccessContext
@@ -174,6 +210,9 @@ class RetrievalService:
             with timer.stage("semantic"):
                 semantic = self._repo.semantic_chunks(vector, where, fetch)
         anchored: list[Anchored] = []
+        if req.mode == "hybrid":
+            with timer.stage("graph_anchor"):
+                anchored = self._graph_anchored(req.query, ctx, where, vector)
 
         with timer.stage("fuse"):
             cands: Candidates = collect(fts, semantic, anchored, unit=unit)
@@ -181,6 +220,54 @@ class RetrievalService:
             hits = ordered(cands.hits.values())
         total = len({h.doc_id for h in hits})
         return _Ranked(cut(hits, k=req.k, min_score=req.min_score), where, total, timer)
+
+    def _graph_anchored(
+        self,
+        query: str,
+        ctx: AccessContext,
+        where: CompiledFilters,
+        vector: Sequence[float] | None,
+    ) -> list[Anchored]:
+        """Third ranking signal: docs linked in the graph to the things the query names.
+
+        Anchored docs still pass through SQL with the full compiled filters (ACL first) to pick
+        their best chunk, so the graph can add candidates but never bypass a filter.
+        The signal is optional: a graph failure is logged and the search continues without it.
+        """
+        try:
+            refs = self._mentions.resolve(query, ctx)
+            per_ref = [
+                (ref.label, ref.confidence, paths)
+                for ref in refs
+                if (paths := self._anchor_paths(ref, ctx))
+            ]
+        except RetrievalError as exc:
+            _log.warning("retrieval.graph_anchor_skipped", error=str(exc))
+            return []
+        ranking = merge_anchor_paths(per_ref)
+        if not ranking:
+            return []
+        best = self._repo.best_chunks_for_docs([d for d, _, _ in ranking], where, vector=vector)
+        by_doc = {c.doc_id: c for c in best}
+        return [Anchored(by_doc[d], path, anchor) for d, path, anchor in ranking if d in by_doc]
+
+    def _anchor_paths(self, ref: ResolvedRef, ctx: AccessContext) -> list[GraphPath]:
+        match ref.kind:
+            case "person":
+                return self._graph.docs_by_person(DocsByPersonParams(person_id=ref.id), ctx).paths
+            case "entity":
+                params = DocsByEntityParams(entity_ids=[ref.id])
+                return self._graph.docs_by_entity(params, ctx).paths
+            case "container":
+                return self._graph.docs_in_container(ref.id, ctx).paths
+            case "document":
+                related = self._graph.related_docs(RelatedDocsParams(doc_id=ref.id), ctx).paths
+                return [GraphPath(doc_id=ref.id, path=ref.id, hops=0, score=1.0), *related]
+            case _:
+                return []
+
+    def _visible_doc_ids(self, doc_ids: list[str], ctx: AccessContext) -> set[str]:
+        return self._repo.visible_doc_ids(doc_ids, compile_filters(SearchFilters(), ctx))
 
     def _embed(self, req: SearchRequest, timer: StageTimer) -> list[float] | None:
         if req.mode == "fts":

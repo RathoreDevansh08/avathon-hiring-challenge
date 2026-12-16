@@ -119,8 +119,10 @@ def list_filter_options(ctx: AccessContext) -> FilterOptions:
     raise NotImplementedError("contract stub: implemented by the retrieval module")
 
 
+@traced("retrieval.resolve_mentions")
 def resolve_mentions(text: str, ctx: AccessContext) -> list[ResolvedRef]:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    """Names in `text` -> canonical ids. Document refs are returned only when visible."""
+    return get_service().resolve_mentions(text, ctx)
 
 
 @traced("retrieval.graph_query")

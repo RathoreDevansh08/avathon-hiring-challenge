@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
-from knowledge_assistant.retrieval.models import MatchInfo, SearchMode
+from knowledge_assistant.retrieval.models import GraphPath, MatchInfo, SearchMode
 from knowledge_assistant.retrieval.repository import ChunkScore
 from knowledge_assistant.retrieval.scoring import demote, reciprocal_rank_fusion
 
@@ -153,3 +153,25 @@ def doc_scores(hits: Iterable[Hit]) -> Mapping[str, float]:
         if hit.doc_id not in best or hit.score > best[hit.doc_id]:
             best[hit.doc_id] = hit.score
     return best
+
+
+def merge_anchor_paths(
+    per_ref: Sequence[tuple[str, float, Sequence[GraphPath]]],
+) -> list[tuple[str, str, str]]:
+    """Combine graph-anchored rankings from several resolved mentions into one ranking.
+
+    `per_ref` holds `(anchor label, mention confidence, template paths)`. A doc linked to more
+    named things ranks higher (scores add); it keeps the path of its strongest single link.
+    Returns `(doc_id, path, anchor label)` best first.
+    """
+    total: dict[str, float] = {}
+    strongest: dict[str, tuple[float, str, str]] = {}
+    for label, confidence, paths in per_ref:
+        for gp in paths:
+            contribution = gp.score * confidence
+            total[gp.doc_id] = total.get(gp.doc_id, 0.0) + contribution
+            best = strongest.get(gp.doc_id)
+            if best is None or contribution > best[0]:
+                strongest[gp.doc_id] = (contribution, gp.path, label)
+    order = sorted(total, key=lambda d: (-total[d], d))
+    return [(d, strongest[d][1], strongest[d][2]) for d in order]

@@ -8,7 +8,9 @@ from uuid import UUID
 import pytest
 
 from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.ingestion import RegistryMatch
 from knowledge_assistant.platform import FakeEmbedder
+from knowledge_assistant.retrieval import cypher
 from knowledge_assistant.retrieval.filters import CompiledFilters
 from knowledge_assistant.retrieval.graph import GraphTemplates
 from knowledge_assistant.retrieval.models import SearchFilters, SearchRequest
@@ -132,9 +134,27 @@ def graph_runner() -> GraphRunnerFake:
     return GraphRunnerFake()
 
 
+class Registry:
+    def __init__(self) -> None:
+        self.matches: dict[str, list[RegistryMatch]] = {}
+
+    def __call__(
+        self, name: str, *, kind: str | None = None, limit: int = 5
+    ) -> list[RegistryMatch]:
+        return self.matches.get(name, [])
+
+
+@pytest.fixture
+def registry() -> Registry:
+    return Registry()
+
+
 @pytest.fixture
 def service(
-    repo: FakeRepo, events: list[RetrievalEvent], graph_runner: GraphRunnerFake
+    repo: FakeRepo,
+    events: list[RetrievalEvent],
+    graph_runner: GraphRunnerFake,
+    registry: Registry,
 ) -> RetrievalService:
     return RetrievalService(
         repo,  # duck-typed fake repository
@@ -142,6 +162,7 @@ def service(
         FakeEmbedder(384),
         record=events.append,
         trace_id=lambda: UUID(int=7),
+        registry_search=registry,
         clock=Clock(),
     )
 
@@ -228,3 +249,70 @@ def test_graph_query_is_recorded(
     assert result.template == "version_chain"
     assert graph_runner.calls[0][1]["acl"] == sorted(CTX.access_item_ids)
     assert events[-1].mode == "graph:version_chain"
+
+
+VOLTIX = RegistryMatch(id="org:voltix", kind="entity", type="org", label="Voltix", score=1.0)
+
+
+def _entity_record(doc_id: str) -> dict[str, Any]:
+    return {
+        "doc_id": doc_id,
+        "title": doc_id,
+        "sub_type": "contract",
+        "event_at": None,
+        "rel": "PARTY",
+        "role": "counterparty",
+        "anchor": "Voltix",
+        "confidence": 1.0,
+    }
+
+
+def test_hybrid_adds_a_graph_anchored_ranking_through_the_sql_filters(
+    service: RetrievalService,
+    repo: FakeRepo,
+    registry: Registry,
+    graph_runner: GraphRunnerFake,
+) -> None:
+    registry.matches["Voltix"] = [VOLTIX]
+    graph_runner.responses = [[_entity_record("D9"), _entity_record("HIDDEN")]]
+    repo.hidden = {"HIDDEN"}  # visible in the graph fake, filtered out by SQL
+    out = service.search_documents(SearchRequest(query="renewal terms with Voltix"), CTX)
+    ids = [h.doc_id for h in out.hits]
+    assert "D9" in ids
+    assert "HIDDEN" not in ids
+    d9 = next(h for h in out.hits if h.doc_id == "D9")
+    assert d9.match.graph_anchor == "Voltix"
+    assert d9.match.graph_path == "Voltix <- PARTY <- D9"
+    assert graph_runner.calls[0][0] == cypher.DOCS_BY_ENTITY
+    assert "best" in repo.calls
+
+
+def test_graph_anchor_is_hybrid_only(
+    service: RetrievalService, registry: Registry, graph_runner: GraphRunnerFake
+) -> None:
+    registry.matches["Voltix"] = [VOLTIX]
+    service.search_documents(SearchRequest(query="Voltix", mode="semantic"), CTX)
+    assert graph_runner.calls == []
+
+
+def test_graph_failure_degrades_to_two_signals(
+    service: RetrievalService, registry: Registry, graph_runner: GraphRunnerFake
+) -> None:
+    from knowledge_assistant.retrieval.models import RetrievalError
+
+    def boom(query: str, params: Any) -> list[dict[str, Any]]:
+        raise RetrievalError("graph query failed: ServiceUnavailable")
+
+    registry.matches["Voltix"] = [VOLTIX]
+    service._graph._run = boom  # simulate Neo4j being down
+    out = service.search_documents(SearchRequest(query="Voltix"), CTX)
+    assert out.hits
+
+
+def test_resolve_mentions_is_recorded(
+    service: RetrievalService, registry: Registry, events: list[RetrievalEvent]
+) -> None:
+    registry.matches["Voltix"] = [VOLTIX]
+    refs = service.resolve_mentions("contracts with Voltix", CTX)
+    assert [r.id for r in refs] == ["org:voltix"]
+    assert events[-1].mode == "mentions"
