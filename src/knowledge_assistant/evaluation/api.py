@@ -9,7 +9,7 @@ The functions here use the process-wide engine / LLM. For injected collaborators
 
 from pathlib import Path
 
-from knowledge_assistant.evaluation import runner, wiring
+from knowledge_assistant.evaluation import report, runner, wiring
 from knowledge_assistant.evaluation import suite as suite_loader
 from knowledge_assistant.evaluation.models import (
     GoldenQuery,
@@ -49,7 +49,7 @@ def run_suite(
 
 def write_report(run: RunSummary, out_dir: Path, *, previous: RunSummary | None = None) -> Path:
     """Markdown + CSV report; returns the Markdown path."""
-    raise NotImplementedError("implemented in T9.5")
+    return report.write_report(run, out_dir, previous=previous)
 
 
 def latest_run() -> RunSummary | None:
