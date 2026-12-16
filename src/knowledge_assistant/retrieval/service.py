@@ -9,6 +9,7 @@ import time
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Literal
 from uuid import UUID
 
@@ -30,10 +31,14 @@ from knowledge_assistant.retrieval.graph import (
 )
 from knowledge_assistant.retrieval.mentions import MentionResolver, RegistrySearch
 from knowledge_assistant.retrieval.models import (
+    ActionItemView,
     ChunkHit,
     ChunkResults,
+    DecisionView,
     DocumentHit,
     DocumentResults,
+    FacetValue,
+    FilterOptions,
     GraphPath,
     GraphResult,
     ResolvedRef,
@@ -61,6 +66,7 @@ from knowledge_assistant.retrieval.ranking import (
 from knowledge_assistant.retrieval.repository import (
     ChunkScore,
     DocRow,
+    OutcomeRepository,
     SearchRepository,
     snippet_from_text,
 )
@@ -117,6 +123,7 @@ class RetrievalService:
         embedder: Embedder,
         *,
         reranker: Reranker,
+        outcomes: OutcomeRepository,
         record: Recorder,
         trace_id: TraceIdSource,
         registry_search: RegistrySearch = search_registry,
@@ -124,6 +131,7 @@ class RetrievalService:
     ) -> None:
         self._repo = repository
         self._graph = graph
+        self._outcomes = outcomes
         self._embedder = embedder
         self._reranker = reranker
         self._record = record
@@ -148,6 +156,7 @@ class RetrievalService:
             GraphTemplates(GraphRunner(driver).run),
             embedder,
             reranker=reranker,
+            outcomes=OutcomeRepository(engine),
             record=record,
             trace_id=trace_id,
             registry_search=registry_search,
@@ -177,6 +186,95 @@ class RetrievalService:
         latency = timer.total_ms()
         self._emit(req, [h.doc_id for h in hits], [h.score for h in hits], timer, latency)
         return ChunkResults(hits=hits, latency_ms=latency, trace_id=self._trace_id())
+
+    def list_filter_options(self, ctx: AccessContext) -> FilterOptions:
+        """Facet values with counts over the docs `ctx` can see (ACL inside the SQL)."""
+        started = self._clock()
+        data = self._outcomes.filter_options(compile_filters(SearchFilters(), ctx))
+        facets = {
+            name: [FacetValue(value=v, label=label, count=n) for v, label, n in rows]
+            for name, rows in data.facets.items()
+        }
+        options = FilterOptions(
+            people=facets.get("people", []),
+            formats=facets.get("formats", []),
+            categories=facets.get("categories", []),
+            sub_types=facets.get("sub_types", []),
+            containers=facets.get("containers", []),
+            teams=facets.get("teams", []),
+            topics=facets.get("topics", []),
+            entities=facets.get("entities", []),
+            date_min=data.date_min.date() if data.date_min else None,
+            date_max=data.date_max.date() if data.date_max else None,
+        )
+        self._record_simple("facets", "", [], started)
+        return options
+
+    def list_action_items(
+        self,
+        ctx: AccessContext,
+        *,
+        owner: str | None = None,
+        status: Literal["open", "done"] | None = None,
+        due_from: date | None = None,
+        due_to: date | None = None,
+        entities: list[str] | None = None,
+    ) -> list[ActionItemView]:
+        started = self._clock()
+        rows = self._outcomes.action_items(
+            compile_filters(SearchFilters(), ctx),
+            owner=owner,
+            status=status,
+            due_from=due_from,
+            due_to=due_to,
+            entities=entities or [],
+        )
+        views = [
+            ActionItemView(
+                id=r.id,
+                doc_id=r.doc_id,
+                doc_title=r.doc_title,
+                text=r.text,
+                owner_person_id=r.owner_person_id,
+                owner_name=r.owner_name,
+                due=r.due,
+                status="done" if r.status == "done" else "open",
+            )
+            for r in rows
+        ]
+        self._record_simple("action_items", owner or "", [v.doc_id for v in views], started)
+        return views
+
+    def list_decisions(
+        self,
+        ctx: AccessContext,
+        *,
+        entities: list[str] | None = None,
+        date_from: date | None = None,
+        date_to: date | None = None,
+        containers: list[str] | None = None,
+    ) -> list[DecisionView]:
+        started = self._clock()
+        rows = self._outcomes.decisions(
+            compile_filters(SearchFilters(), ctx),
+            entities=entities or [],
+            date_from=date_from,
+            date_to=date_to,
+            containers=containers or [],
+        )
+        views = [
+            DecisionView(
+                id=r.id,
+                doc_id=r.doc_id,
+                doc_title=r.doc_title,
+                text=r.text,
+                decided_by=r.decided_by,
+                decided_at=r.decided_at,
+            )
+            for r in rows
+        ]
+        self._record_simple("decisions", "", [v.doc_id for v in views], started)
+        return views
 
     def resolve_mentions(self, text: str, ctx: AccessContext) -> list[ResolvedRef]:
         started = self._clock()
@@ -410,7 +508,19 @@ class RetrievalService:
             )
         return out
 
-    # --- telemetry ------------------------------------------------------------------------
+    # --- telemetry ----------------------------------------------------------------
+
+    def _record_simple(self, mode: str, query: str, doc_ids: Sequence[str], started: float) -> None:
+        latency = round((self._clock() - started) * 1000.0, 3)
+        self._record(
+            RetrievalEvent(
+                query=query,
+                mode=mode,
+                k=len(doc_ids),
+                returned_doc_ids=list(doc_ids),
+                latency_ms_by_stage={"sql": latency, "total": latency},
+            )
+        )
 
     def _emit(
         self,

@@ -121,8 +121,9 @@ def retrieve_chunks(req: SearchRequest, ctx: AccessContext) -> ChunkResults:
     return get_service().retrieve_chunks(req, ctx)
 
 
+@traced("retrieval.list_filter_options")
 def list_filter_options(ctx: AccessContext) -> FilterOptions:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    return get_service().list_filter_options(ctx)
 
 
 @traced("retrieval.resolve_mentions")
@@ -137,6 +138,7 @@ def graph_query(template: TemplateId, params: dict[str, Any], ctx: AccessContext
     return get_service().graph_query(template, params, ctx)
 
 
+@traced("retrieval.list_action_items")
 def list_action_items(
     ctx: AccessContext,
     *,
@@ -146,9 +148,12 @@ def list_action_items(
     due_to: date | None = None,
     entities: list[str] | None = None,
 ) -> list[ActionItemView]:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    return get_service().list_action_items(
+        ctx, owner=owner, status=status, due_from=due_from, due_to=due_to, entities=entities
+    )
 
 
+@traced("retrieval.list_decisions")
 def list_decisions(
     ctx: AccessContext,
     *,
@@ -157,4 +162,6 @@ def list_decisions(
     date_to: date | None = None,
     containers: list[str] | None = None,
 ) -> list[DecisionView]:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    return get_service().list_decisions(
+        ctx, entities=entities, date_from=date_from, date_to=date_to, containers=containers
+    )

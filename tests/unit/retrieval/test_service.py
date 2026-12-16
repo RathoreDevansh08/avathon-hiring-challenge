@@ -14,7 +14,14 @@ from knowledge_assistant.retrieval import cypher
 from knowledge_assistant.retrieval.filters import CompiledFilters
 from knowledge_assistant.retrieval.graph import GraphTemplates
 from knowledge_assistant.retrieval.models import SearchFilters, SearchRequest
-from knowledge_assistant.retrieval.repository import ChunkRow, ChunkScore, DocRow
+from knowledge_assistant.retrieval.repository import (
+    ActionItemRow,
+    ChunkRow,
+    ChunkScore,
+    DecisionRow,
+    DocRow,
+    FacetData,
+)
 from knowledge_assistant.retrieval.service import RetrievalService, StageTimer
 from knowledge_assistant.telemetry import RetrievalEvent
 
@@ -147,6 +154,35 @@ class Registry:
         return self.matches.get(name, [])
 
 
+class FakeOutcomes:
+    def __init__(self) -> None:
+        self.wheres: list[CompiledFilters] = []
+        self.kwargs: dict[str, Any] = {}
+
+    def filter_options(self, where: CompiledFilters) -> FacetData:
+        self.wheres.append(where)
+        return FacetData(
+            {"sub_types": [("meeting", "meeting", 3)], "people": [("person:x", "X", 2)]},
+            WHEN,
+            WHEN,
+        )
+
+    def action_items(self, where: CompiledFilters, **kwargs: Any) -> list[ActionItemRow]:
+        self.wheres.append(where)
+        self.kwargs = kwargs
+        return [ActionItemRow("1", "D1", "t", "send draft", "person:x", "X", None, "open")]
+
+    def decisions(self, where: CompiledFilters, **kwargs: Any) -> list[DecisionRow]:
+        self.wheres.append(where)
+        self.kwargs = kwargs
+        return [DecisionRow("7", "D1", "t", "go with Voltix", "Priya Nair", WHEN)]
+
+
+@pytest.fixture
+def outcomes() -> FakeOutcomes:
+    return FakeOutcomes()
+
+
 @pytest.fixture
 def registry() -> Registry:
     return Registry()
@@ -158,12 +194,14 @@ def service(
     events: list[RetrievalEvent],
     graph_runner: GraphRunnerFake,
     registry: Registry,
+    outcomes: FakeOutcomes,
 ) -> RetrievalService:
     return RetrievalService(
         repo,  # duck-typed fake repository
         GraphTemplates(graph_runner),
         FakeEmbedder(384),
         reranker=FakeReranker(),
+        outcomes=outcomes,
         record=events.append,
         trace_id=lambda: UUID(int=7),
         registry_search=registry,
@@ -386,3 +424,29 @@ def test_chunk_mode_supports_expand_rerank_and_demotion(
     )
     assert {h.doc_id for h in out.hits} >= {"D1", "N1"}
     assert all(h.match.rerank is not None for h in out.hits)
+
+
+def test_filter_options_are_acl_scoped_and_recorded(
+    service: RetrievalService, outcomes: FakeOutcomes, events: list[RetrievalEvent]
+) -> None:
+    options = service.list_filter_options(CTX)
+    assert options.sub_types[0].count == 3
+    assert options.people[0].label == "X"
+    assert options.date_min == WHEN.date()
+    assert "access_item_ids" in str(outcomes.wheres[0].doc_clauses[0])
+    assert events[-1].mode == "facets"
+
+
+def test_action_items_and_decisions_map_rows_to_views(
+    service: RetrievalService, outcomes: FakeOutcomes, events: list[RetrievalEvent]
+) -> None:
+    items = service.list_action_items(CTX, owner="person:x", status="open")
+    assert items[0].owner_name == "X"
+    assert items[0].status == "open"
+    assert outcomes.kwargs["owner"] == "person:x"
+    assert outcomes.kwargs["entities"] == []
+    assert events[-1].mode == "action_items"
+    decisions = service.list_decisions(CTX, entities=["org:voltix"])
+    assert decisions[0].decided_by == "Priya Nair"
+    assert outcomes.kwargs["entities"] == ["org:voltix"]
+    assert events[-1].returned_doc_ids == ["D1"]

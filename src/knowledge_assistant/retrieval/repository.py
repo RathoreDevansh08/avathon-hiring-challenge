@@ -7,7 +7,7 @@ so no row ever leaves this module before the ACL is applied. Values are bound pa
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from pgvector.sqlalchemy import Vector
@@ -25,14 +25,18 @@ from sqlalchemy import (
     text,
 )
 
-from knowledge_assistant.retrieval.filters import CompiledFilters
+from knowledge_assistant.retrieval.filters import CompiledFilters, day_bounds
 from knowledge_assistant.retrieval.schema import (
     EMBEDDING_DIM,
+    action_items,
     chunks,
+    decisions,
     doc_links,
     doc_people,
     documents,
+    entities,
     people,
+    topics,
 )
 
 # Constant SQL (no user input): the FTS configuration and the HNSW session settings.
@@ -315,3 +319,209 @@ def snippet_from_text(text_value: str, limit: int = SNIPPET_CHARS) -> str:
         return collapsed
     cut = collapsed[:limit].rsplit(" ", 1)[0]
     return cut + " …"
+
+
+@dataclass(frozen=True)
+class FacetData:
+    facets: dict[str, list[tuple[str, str, int]]]
+    date_min: datetime | None
+    date_max: datetime | None
+
+
+@dataclass(frozen=True)
+class ActionItemRow:
+    id: str
+    doc_id: str
+    doc_title: str
+    text: str
+    owner_person_id: str | None
+    owner_name: str | None
+    due: date | None
+    status: str
+
+
+@dataclass(frozen=True)
+class DecisionRow:
+    id: str
+    doc_id: str
+    doc_title: str
+    text: str
+    decided_by: str | None
+    decided_at: datetime | None
+
+
+OUTCOME_LIMIT = 200
+
+
+class OutcomeRepository:
+    """Facets, action items and decisions: every query joins `documents` under the ACL."""
+
+    def __init__(self, engine: Engine) -> None:
+        self._engine = engine
+
+    def filter_options(self, where: CompiledFilters) -> FacetData:
+        visible = (
+            select(
+                documents.c.doc_id,
+                documents.c.format,
+                documents.c.category,
+                documents.c.sub_type,
+                documents.c.container_id,
+                documents.c.owning_team,
+                documents.c.person_ids,
+                documents.c.topic_ids,
+                documents.c.entity_ids,
+                documents.c.event_at,
+            )
+            .where(where.doc_where())
+            .cte("visible")
+        )
+        column_facets = {
+            "formats": visible.c.format,
+            "categories": visible.c.category,
+            "sub_types": visible.c.sub_type,
+            "containers": visible.c.container_id,
+            "teams": visible.c.owning_team,
+        }
+        array_facets = {
+            "people": (visible.c.person_ids, people.c.person_id, people.c.display_name),
+            "topics": (visible.c.topic_ids, topics.c.topic_id, topics.c.label),
+            "entities": (visible.c.entity_ids, entities.c.entity_id, entities.c.name),
+        }
+        out: dict[str, list[tuple[str, str, int]]] = {}
+        with self._engine.connect() as conn:
+            for name, column in column_facets.items():
+                count = func.count().label("n")
+                stmt = (
+                    select(column.label("value"), count)
+                    .where(column.is_not(None))
+                    .group_by(column)
+                    .order_by(count.desc(), column)
+                )
+                out[name] = [(str(r.value), str(r.value), int(r.n)) for r in conn.execute(stmt)]
+            for name, (array, key, label) in array_facets.items():
+                unnested = select(visible.c.doc_id, func.unnest(array).label("value")).subquery(
+                    "unnested"
+                )
+                count = func.count(func.distinct(unnested.c.doc_id)).label("n")
+                shown = func.coalesce(label, unnested.c.value).label("label")
+                stmt = (
+                    select(unnested.c.value, shown, count)
+                    .select_from(unnested.outerjoin(key.table, key == unnested.c.value))
+                    .group_by(unnested.c.value, label)
+                    .order_by(count.desc(), unnested.c.value)
+                )
+                out[name] = [(str(r.value), str(r.label), int(r.n)) for r in conn.execute(stmt)]
+            bounds = conn.execute(
+                select(func.min(visible.c.event_at), func.max(visible.c.event_at))
+            ).one()
+        return FacetData(out, bounds[0], bounds[1])
+
+    def action_items(
+        self,
+        where: CompiledFilters,
+        *,
+        owner: str | None,
+        status: str | None,
+        due_from: date | None,
+        due_to: date | None,
+        entities: Sequence[str],
+    ) -> list[ActionItemRow]:
+        conditions: list[ColumnElement[bool]] = [where.doc_where()]
+        if owner is not None:
+            conditions.append(action_items.c.owner_person_id == owner)
+        if status is not None:
+            conditions.append(action_items.c.status == status)
+        if due_from is not None:
+            conditions.append(action_items.c.due >= due_from)
+        if due_to is not None:
+            conditions.append(action_items.c.due <= due_to)
+        if entities:
+            conditions.append(documents.c.entity_ids.overlap(sorted(set(entities))))
+        stmt = (
+            select(
+                action_items.c.id,
+                action_items.c.doc_id,
+                documents.c.title,
+                action_items.c.text,
+                action_items.c.owner_person_id,
+                people.c.display_name,
+                action_items.c.due,
+                action_items.c.status,
+            )
+            .select_from(
+                action_items.join(documents, documents.c.doc_id == action_items.c.doc_id).outerjoin(
+                    people, people.c.person_id == action_items.c.owner_person_id
+                )
+            )
+            .where(*conditions)
+            .order_by(action_items.c.due.asc().nulls_last(), action_items.c.id)
+            .limit(OUTCOME_LIMIT)
+        )
+        with self._engine.connect() as conn:
+            rows = conn.execute(stmt).all()
+        return [
+            ActionItemRow(
+                id=str(r.id),
+                doc_id=str(r.doc_id),
+                doc_title=r.title or "",
+                text=r.text or "",
+                owner_person_id=r.owner_person_id,
+                owner_name=r.display_name,
+                due=r.due,
+                status=str(r.status),
+            )
+            for r in rows
+        ]
+
+    def decisions(
+        self,
+        where: CompiledFilters,
+        *,
+        entities: Sequence[str],
+        date_from: date | None,
+        date_to: date | None,
+        containers: Sequence[str],
+    ) -> list[DecisionRow]:
+        conditions: list[ColumnElement[bool]] = [where.doc_where()]
+        start, end = day_bounds(date_from, date_to)
+        if start is not None:
+            conditions.append(decisions.c.decided_at >= start)
+        if end is not None:
+            conditions.append(decisions.c.decided_at < end)
+        if entities:
+            conditions.append(documents.c.entity_ids.overlap(sorted(set(entities))))
+        if containers:
+            conditions.append(documents.c.container_id.in_(sorted(set(containers))))
+        decided_by = func.coalesce(people.c.display_name, decisions.c.decided_by_person_id)
+        stmt = (
+            select(
+                decisions.c.id,
+                decisions.c.doc_id,
+                documents.c.title,
+                decisions.c.text,
+                decided_by.label("decided_by"),
+                decisions.c.decided_at,
+            )
+            .select_from(
+                decisions.join(documents, documents.c.doc_id == decisions.c.doc_id).outerjoin(
+                    people, people.c.person_id == decisions.c.decided_by_person_id
+                )
+            )
+            .where(*conditions)
+            .order_by(decisions.c.decided_at.desc().nulls_last(), decisions.c.id)
+            .limit(OUTCOME_LIMIT)
+        )
+        with self._engine.connect() as conn:
+            rows = conn.execute(stmt).all()
+        return [
+            DecisionRow(
+                id=str(r.id),
+                doc_id=str(r.doc_id),
+                doc_title=r.title or "",
+                text=r.text or "",
+                decided_by=r.decided_by,
+                decided_at=r.decided_at,
+            )
+            for r in rows
+        ]
