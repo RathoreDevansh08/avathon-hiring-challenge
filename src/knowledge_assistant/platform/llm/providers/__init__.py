@@ -18,7 +18,7 @@ ProviderFactory = Callable[[Settings], LLMClient]
 
 def retry_policy_for(settings: Settings) -> RetryPolicy:
     """Every provider shares one policy; LLM_TIMEOUT_S bounds the whole call."""
-    return RetryPolicy(deadline_s=settings.llm_timeout_s)
+    return RetryPolicy(max_attempts=settings.llm_max_attempts, deadline_s=settings.llm_timeout_s)
 
 
 PROVIDERS: dict[str, ProviderFactory] = {
