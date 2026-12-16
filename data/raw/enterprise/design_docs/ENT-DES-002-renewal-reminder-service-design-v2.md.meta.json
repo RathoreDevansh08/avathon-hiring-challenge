@@ -1,0 +1,53 @@
+{
+  "doc_id": "ENT-DES-002",
+  "sub_type": "design_doc",
+  "title": "Renewal Reminder Service Design v2",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/ENT-DES-002",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "author"
+    },
+    {
+      "person": "priya.nair",
+      "role": "reviewer"
+    },
+    {
+      "person": "mei.chen",
+      "role": "reviewer"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-03-17T00:00:00+00:00",
+  "updated_at": "2026-04-14T04:00:00+00:00",
+  "event_at": "2026-04-14T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "2",
+  "supersedes": "ENT-DES-001",
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "approved",
+    "components": [
+      "comp:renewal-scheduler",
+      "sys:contract-registry"
+    ]
+  }
+}

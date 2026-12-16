@@ -1,0 +1,47 @@
+{
+  "doc_id": "KNW-ISS-001",
+  "sub_type": "github_issue",
+  "title": "Nightly retrain fails on DST change",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/forecast-engine/issues/21",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-forecast-engine"
+  },
+  "access_item_ids": [
+    "repo-forecast-engine"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "omar.haddad",
+      "role": "author"
+    },
+    {
+      "person": "mei.chen",
+      "role": "assignee"
+    }
+  ],
+  "created_at": "2026-03-29T03:10:00+00:00",
+  "updated_at": "2026-04-02T11:00:00+00:00",
+  "event_at": "2026-04-02T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/forecast-engine",
+    "number": 21,
+    "state": "closed",
+    "labels": [
+      "bug"
+    ],
+    "milestone": "Atlas M2"
+  }
+}

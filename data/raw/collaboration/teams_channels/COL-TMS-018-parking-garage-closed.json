@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-018",
+  "topic": "Parking garage closed",
+  "messages": [
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-03-09T07:10:00+00:00",
+      "text": "The main access point is currently unavailable due to ongoing maintenance. Staff should expect delays while navigating around the restricted zone. Please use the designated overflow areas to avoid congestion near the primary entrance. This temporary closure ensures safety for all personnel and visitors.",
+      "reply_to": null
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-03-09T07:50:00+00:00",
+      "text": "Alternative routes have been marked with clear signage to guide traffic efficiently. Teams may need to adjust their arrival times slightly to accommodate the new flow. Communication is key during this period, so keep updates current. We appreciate your patience and cooperation as we restore normal operations.",
+      "reply_to": 0
+    }
+  ]
+}

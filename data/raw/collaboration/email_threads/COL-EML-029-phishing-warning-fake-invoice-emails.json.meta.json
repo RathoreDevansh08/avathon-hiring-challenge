@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-029",
+  "sub_type": "email_thread",
+  "title": "Phishing warning: fake invoice emails",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-allhands/COL-EML-029",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-allhands"
+  },
+  "access_item_ids": [
+    "mail-allhands"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "omar.haddad",
+      "role": "sender"
+    },
+    {
+      "person": "priya.nair",
+      "role": "recipient"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-03-04T08:20:00+00:00",
+  "updated_at": "2026-03-04T11:22:00+00:00",
+  "event_at": "2026-03-04T11:20:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Phishing warning: fake invoice emails",
+    "mailbox_group": "mail-allhands",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

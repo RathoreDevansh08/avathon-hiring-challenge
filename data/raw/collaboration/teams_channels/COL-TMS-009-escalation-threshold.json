@@ -1,0 +1,36 @@
+{
+  "team": "Avathon Grid Operations",
+  "channel": "#grid-ops",
+  "thread_id": "COL-TMS-009",
+  "topic": "Escalation threshold",
+  "messages": [
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-03-11T08:20:00+00:00",
+      "text": "We need to clarify the exact moment an outage should be escalated. Currently, the team waits for customer complaints to trigger the next step. This passive approach often delays critical response times. We should define objective thresholds based on system health indicators instead of relying on external feedback to determine when to act.",
+      "reply_to": null
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-03-11T08:33:20+00:00",
+      "text": "Grid Ops must escalate any outage longer than 30 minutes to the on-call duty manager.",
+      "reply_to": 0
+    },
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-03-11T08:46:40+00:00",
+      "text": "reminder that the Outage Handling SOP v2 is now in force.",
+      "reply_to": 0
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-03-11T09:00:00+00:00",
+      "text": "Proposing a clearer escalation path would help standardize our response. If the primary cooling system fails, we should immediately notify the on call lead. This removes ambiguity and ensures consistent handling. Let us agree on a simple checklist that guides operators through the decision process without needing individual judgment calls during high stress periods.",
+      "reply_to": 0
+    }
+  ]
+}

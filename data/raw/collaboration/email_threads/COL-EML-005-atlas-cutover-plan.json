@@ -1,0 +1,19 @@
+{
+  "subject": "Atlas cutover plan",
+  "mailbox": "mail-platform",
+  "thread_id": "th-atlas-cutover",
+  "messages": [
+    {
+      "from": "tomas.lindqvist@avathon.example",
+      "to": [
+        "mei.chen@avathon.example",
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [
+        "rahul.mehta@avathon.example"
+      ],
+      "sent_at": "2026-05-20T16:00:00+00:00",
+      "body": "Hi Mei,\n\nTeam, here is the draft cutover plan for Project Atlas.\n\nThe team is preparing to transition the forecasting workload from the existing legacy service to the new engine. This shift aims to improve accuracy and reduce maintenance overhead. Stakeholders have reviewed the migration plan and confirmed the scope of work required for a smooth handover.\n\nThe plan follows the cutover section of the Atlas Forecast Engine Architecture v2 design (ENT-DES-004).\n\nAction: Mei Chen to dry-run the data backfill by 2026-06-01\n\nBest regards,\nTomas Lindqvist"
+    }
+  ]
+}

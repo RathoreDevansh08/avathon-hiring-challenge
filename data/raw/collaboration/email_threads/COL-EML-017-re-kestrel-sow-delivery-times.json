@@ -1,0 +1,18 @@
+{
+  "subject": "RE: Kestrel SOW - delivery times",
+  "mailbox": "mail-legal",
+  "thread_id": "th-kestrel-sow",
+  "messages": [
+    {
+      "from": "l.moreau@kestrel.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [
+        "lena.vogel@avathon.example"
+      ],
+      "sent_at": "2026-03-03T09:15:00+00:00",
+      "body": "Hi David,\n\nConfirmed, D. Okoye. Kestrel Logistics can also cover Harbor Wind Farm from September if you want to amend the scope.\n\nThe vendor has proposed extending their current logistics arrangement to include an additional facility. This suggestion aims to improve supply chain efficiency and reduce overall transportation costs. We are currently reviewing the operational implications of this expansion to ensure it aligns with our existing infrastructure and strategic goals.\n\nBest regards,\nLuc Moreau"
+    }
+  ]
+}

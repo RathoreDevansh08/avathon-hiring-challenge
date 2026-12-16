@@ -1,0 +1,36 @@
+# ACL access items. Sidecar container ids are these same ids.
+access_items:
+  # email groups
+  - {id: mail-legal, kind: email_group, name: legal@avathon.example, team: legal-procurement}
+  - {id: mail-gridops, kind: email_group, name: gridops@avathon.example, team: grid-ops}
+  - {id: mail-platform, kind: email_group, name: platform@avathon.example, team: platform-eng}
+  - {id: mail-field, kind: email_group, name: field@avathon.example, team: field-service}
+  - {id: mail-allhands, kind: email_group, name: allhands@avathon.example, team: null}
+  # Teams channels
+  - {id: chan-legal, kind: teams_channel, name: "#legal-procurement", team: legal-procurement}
+  - {id: chan-grid-ops, kind: teams_channel, name: "#grid-ops", team: grid-ops}
+  - {id: chan-platform-eng, kind: teams_channel, name: "#platform-eng", team: platform-eng}
+  - {id: chan-field-service, kind: teams_channel, name: "#field-service", team: field-service}
+  - {id: chan-general, kind: teams_channel, name: "#general", team: null}
+  # meeting series
+  - {id: mtg-voltix-renewal, kind: meeting, name: Voltix renewal sync, team: legal-procurement}
+  - {id: mtg-atlas-steering, kind: meeting, name: Atlas steering committee, team: platform-eng}
+  - {id: mtg-gridops-weekly, kind: meeting, name: Grid Ops weekly, team: grid-ops}
+  - {id: mtg-beacon-review, kind: meeting, name: Beacon fortnightly review, team: field-service}
+  - {id: mtg-incident-review, kind: meeting, name: Incident review board, team: grid-ops}
+  # GitHub repositories
+  - {id: repo-forecast-engine, kind: github_repo, name: avathon/forecast-engine, team: platform-eng}
+  - {id: repo-fieldops-app, kind: github_repo, name: avathon/fieldops-app, team: platform-eng}
+  - id: repo-contract-registry
+    kind: github_repo
+    name: avathon/contract-registry
+    team: platform-eng
+  # SharePoint folders
+  - {id: sp-legal-contracts, kind: sharepoint_folder, name: Legal/Contracts, team: legal-procurement}
+  - {id: sp-gridops-reports, kind: sharepoint_folder, name: GridOps/Reports, team: grid-ops}
+  - {id: sp-field-service, kind: sharepoint_folder, name: FieldService/Docs, team: field-service}
+  - {id: sp-platform-docs, kind: sharepoint_folder, name: Platform/Docs, team: platform-eng}
+  # Confluence spaces
+  - {id: cf-platform, kind: confluence_space, name: PLAT, team: platform-eng}
+  - {id: cf-gridops, kind: confluence_space, name: GOPS, team: grid-ops}
+  - {id: cf-field, kind: confluence_space, name: FIELD, team: field-service}

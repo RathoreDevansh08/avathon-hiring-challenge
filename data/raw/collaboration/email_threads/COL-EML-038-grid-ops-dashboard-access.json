@@ -1,0 +1,25 @@
+{
+  "subject": "Grid Ops dashboard access",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-038",
+  "messages": [
+    {
+      "from": "anna.berg@avathon.example",
+      "to": [
+        "kiran.rao@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-08T07:30:00+00:00",
+      "body": "Hi Kiran,\n\nThe initial inquiry requested temporary access to the monitoring interface for routine oversight. The requester noted that current permissions did not allow viewing real time performance data, which was necessary for completing the scheduled operational review and ensuring compliance with internal reporting standards.\n\nBest regards,\nAnna Berg"
+    },
+    {
+      "from": "kiran.rao@avathon.example",
+      "to": [
+        "anna.berg@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-08T10:30:00+00:00",
+      "body": "Thanks. A subsequent reply confirmed that the request was under review by the security team. Additional authentication steps were required before granting the necessary read only credentials. The requester was advised to provide further justification regarding the scope of data needed to expedite the approval process.\n\nKiran Rao"
+    }
+  ]
+}

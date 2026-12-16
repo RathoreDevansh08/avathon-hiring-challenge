@@ -1,0 +1,50 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-010",
+  "topic": "Offline window for work orders",
+  "messages": [
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-06-24T13:20:00+00:00",
+      "text": "how long can I work without signal at the remote sites?",
+      "reply_to": null
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-06-24T13:28:00+00:00",
+      "text": "Several field technicians are asking about offline capabilities for the mobile application. They want to know if data entry remains functional when signal coverage is poor in remote areas. Clarification is needed on how long the app can store records locally before requiring a connection to sync with the central system.",
+      "reply_to": 0
+    },
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-06-24T13:36:00+00:00",
+      "text": "The FieldOps app keeps up to 14 days of work orders available offline.",
+      "reply_to": 0
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-06-24T13:44:00+00:00",
+      "text": "plenty for a normal rotation.",
+      "reply_to": 0
+    },
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-06-24T13:52:00+00:00",
+      "text": "Mei Chen is fixing the remaining sync bugs.",
+      "reply_to": 0
+    },
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-06-24T14:00:00+00:00",
+      "text": "The response should address the expected duration of offline operation and the limits of local data caching. It is important to set clear expectations regarding when a stable connection is necessary for final submissions. This will help plan field visits and reduce frustration during extended periods without network access.",
+      "reply_to": 0
+    }
+  ]
+}

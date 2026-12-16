@@ -1,0 +1,82 @@
+{
+  "doc_id": "COL-MTG-001",
+  "sub_type": "meeting",
+  "title": "Voltix renewal sync #1",
+  "source_system": "teams_meetings",
+  "source_url": "https://teams.example/l/meeting/mtg-voltix-renewal/COL-MTG-001",
+  "format": "md",
+  "container": {
+    "kind": "meeting_series",
+    "id": "mtg-voltix-renewal"
+  },
+  "access_item_ids": [
+    "mtg-voltix-renewal"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "priya.nair",
+      "role": "organizer"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "sofia.russo",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "ext:j.okafor@voltix.example",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "david.okoye",
+      "role": "absentee",
+      "attrs": {
+        "required": true,
+        "attended": false
+      }
+    },
+    {
+      "person": "priya.nair",
+      "role": "presenter"
+    }
+  ],
+  "created_at": "2026-09-02T09:00:00+00:00",
+  "updated_at": "2026-09-08T10:05:00+00:00",
+  "event_at": "2026-09-08T09:00:00+00:00",
+  "thread_id": null,
+  "series_id": "series-voltix-renewal",
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [
+    "ENT-CON-001"
+  ],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "occurrence_no": 1,
+    "duration_min": 45,
+    "location": "Teams",
+    "agenda": [
+      "Current agreement terms",
+      "Service performance",
+      "Next steps"
+    ]
+  }
+}

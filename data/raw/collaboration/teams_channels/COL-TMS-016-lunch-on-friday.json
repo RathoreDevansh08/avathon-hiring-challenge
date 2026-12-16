@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-016",
+  "topic": "Lunch on Friday?",
+  "messages": [
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-01-16T10:50:00+00:00",
+      "text": "The group chat is buzzing with suggestions for where to eat this week. Most people seem keen to try a new spot nearby rather than sticking to the usual favorites. A few voices are pushing for a casual setting where we can actually talk and relax after a long stretch of busy work.",
+      "reply_to": null
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-01-16T11:30:00+00:00",
+      "text": "Someone just posted a few options to narrow down the choices. The general consensus is forming around a place that offers a good mix of vegetarian and meat options. We are hoping to lock in a time soon so the reservation does not slip away. Keep an eye out for the final vote later today.",
+      "reply_to": 0
+    }
+  ]
+}

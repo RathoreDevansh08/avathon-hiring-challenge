@@ -1,0 +1,18 @@
+{
+  "subject": "RE: Urgent: North Ridge inverter trips",
+  "mailbox": "mail-gridops",
+  "thread_id": "th-firmware-321",
+  "messages": [
+    {
+      "from": "r.tanaka@voltix.example",
+      "to": [
+        "rahul.mehta@avathon.example"
+      ],
+      "cc": [
+        "anna.berg@avathon.example"
+      ],
+      "sent_at": "2026-02-03T08:20:00+00:00",
+      "body": "Hi Rahul,\n\nAcknowledged, Rahul. Our technician is dispatched under the critical fault clause.\n\nThe vendor confirmed receipt of the urgent fault report and expressed immediate concern. They acknowledged the critical nature of the issue and committed to prioritizing the response. This initial message set the tone for a rapid escalation process.\n\nVoltix must have a technician on site within 4 hours of a critical inverter fault.\n\nBest regards,\nRen Tanaka"
+    }
+  ]
+}

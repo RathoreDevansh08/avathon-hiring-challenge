@@ -1,0 +1,27 @@
+{
+  "subject": "Brightwater SLA review",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-019",
+  "messages": [
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "s.patel@brightwater.example"
+      ],
+      "cc": [
+        "kiran.rao@avathon.example"
+      ],
+      "sent_at": "2026-01-15T07:00:00+00:00",
+      "body": "Hi Sana,\n\nDear Sana Patel, ahead of the quarterly review:\n\nThe upcoming review aims to assess recent performance against agreed service standards. We will examine response times, resolution quality, and communication frequency. This session provides a forum to discuss any gaps and agree on corrective actions to maintain mutual trust and operational reliability.\n\nAvathon guarantees Brightwater 98.5% monthly availability of the GridSight forecasting service.\n\nAs set out in the Brightwater GridSight service agreement,\n\nBest regards,\nRahul Mehta"
+    },
+    {
+      "from": "s.patel@brightwater.example",
+      "to": [
+        "rahul.mehta@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-01-15T10:00:00+00:00",
+      "body": "Thanks. Participants should prepare notes on outstanding incidents and recurring issues. The goal is to identify root causes and define clear next steps. This collaborative approach ensures both parties remain aligned on expectations and can address systemic challenges before they impact broader service delivery or customer satisfaction levels.\n\nSana Patel"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-015",
+  "sub_type": "teams_thread",
+  "title": "Contract Registry demo",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-platform-eng/COL-TMS-015",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-platform-eng"
+  },
+  "access_item_ids": [
+    "chan-platform-eng"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "participant"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-09-02T14:20:00+00:00",
+  "updated_at": "2026-09-02T15:02:00+00:00",
+  "event_at": "2026-09-02T15:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#platform-eng",
+    "team": "Avathon Platform Engineering",
+    "message_count": 3,
+    "reply_count": 2
+  }
+}

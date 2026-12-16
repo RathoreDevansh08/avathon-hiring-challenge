@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-030",
+  "sub_type": "teams_thread",
+  "title": "Year-end party venue",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-general/COL-TMS-030",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-general"
+  },
+  "access_item_ids": [
+    "chan-general"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "anna.berg",
+      "role": "participant"
+    },
+    {
+      "person": "priya.nair",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-11-10T12:20:00+00:00",
+  "updated_at": "2026-11-10T13:02:00+00:00",
+  "event_at": "2026-11-10T13:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#general",
+    "team": "Avathon",
+    "message_count": 2,
+    "reply_count": 1
+  }
+}

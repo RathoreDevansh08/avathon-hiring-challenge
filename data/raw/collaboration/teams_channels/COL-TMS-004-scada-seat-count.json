@@ -1,0 +1,36 @@
+{
+  "team": "Avathon Legal & Procurement",
+  "channel": "#legal-procurement",
+  "thread_id": "COL-TMS-004",
+  "topic": "SCADA seat count",
+  "messages": [
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-05-06T09:10:00+00:00",
+      "text": "We need to clarify the current licensing terms before expanding our operations team. The existing agreement does not clearly state the total number of active operator seats permitted under the current tier. This ambiguity is causing confusion during onboarding and could lead to compliance issues if we exceed the allowed usage limits.",
+      "reply_to": null
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-05-06T09:23:20+00:00",
+      "text": "The original GridView SCADA licence covers 40 named operator seats.",
+      "reply_to": 0
+    },
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-05-06T09:36:40+00:00",
+      "text": "looking at the HelioServe GridView SCADA Licence 2025 now.",
+      "reply_to": 0
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-05-06T09:50:00+00:00",
+      "text": "Please review the contract documentation to identify the exact seat allocation. We must ensure our internal records match the vendor's specifications to avoid unexpected renewal costs or service interruptions. Once confirmed, we can proceed with the necessary administrative updates for new staff members joining the control room.",
+      "reply_to": 0
+    }
+  ]
+}

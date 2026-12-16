@@ -1,0 +1,23 @@
+{
+  "repo": "avathon/forecast-engine",
+  "number": 21,
+  "title": "Nightly retrain fails on DST change",
+  "state": "closed",
+  "labels": [
+    "bug"
+  ],
+  "milestone": "Atlas M2",
+  "author": "omar.haddad",
+  "assignees": [
+    "mei.chen"
+  ],
+  "created_at": "2026-03-29T03:10:00+00:00",
+  "closed_at": "2026-04-02T10:00:00+00:00",
+  "body": "This GitHub issue covers a scheduled job failing on a daylight saving change. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.",
+  "comments": [
+    {
+      "author": "mei.chen",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "doc_id": "KNW-PRQ-009",
+  "sub_type": "github_pr",
+  "title": "Teams reminders with deep links",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/contract-registry/pull/19",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-contract-registry"
+  },
+  "access_item_ids": [
+    "repo-contract-registry"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "omar.haddad",
+      "role": "author"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-06-10T10:00:00+00:00",
+  "updated_at": "2026-06-18T12:30:00+00:00",
+  "event_at": "2026-06-18T12:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/contract-registry",
+    "number": 19,
+    "state": "merged",
+    "labels": [
+      "bug"
+    ],
+    "base_branch": "main",
+    "files_changed": [
+      "notify/teams.py"
+    ],
+    "closes_issues": [
+      13
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "doc_id": "KNW-PRQ-001",
+  "sub_type": "github_pr",
+  "title": "Fix DST handling in retrain scheduler",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/forecast-engine/pull/31",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-forecast-engine"
+  },
+  "access_item_ids": [
+    "repo-forecast-engine"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "author"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-03-31T10:00:00+00:00",
+  "updated_at": "2026-04-02T10:30:00+00:00",
+  "event_at": "2026-04-02T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/forecast-engine",
+    "number": 31,
+    "state": "merged",
+    "labels": [
+      "bug"
+    ],
+    "base_branch": "main",
+    "files_changed": [
+      "scheduler/cron.py",
+      "tests/test_cron.py"
+    ],
+    "closes_issues": [
+      21
+    ]
+  }
+}

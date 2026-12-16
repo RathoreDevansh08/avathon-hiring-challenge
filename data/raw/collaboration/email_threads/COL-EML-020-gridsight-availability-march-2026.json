@@ -1,0 +1,27 @@
+{
+  "subject": "GridSight availability - March 2026",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-020",
+  "messages": [
+    {
+      "from": "kiran.rao@avathon.example",
+      "to": [
+        "s.patel@brightwater.example"
+      ],
+      "cc": [
+        "rahul.mehta@avathon.example"
+      ],
+      "sent_at": "2026-04-06T06:30:00+00:00",
+      "body": "Hi Sana,\n\nHi Sana, the March operations report is attached.\n\nThis message provides the latest monthly availability report for your site. The figures reflect total operational time versus scheduled maintenance and unplanned downtime. All data has been verified against our internal monitoring systems to ensure accuracy and consistency with your service level agreement.\n\nGridSight availability for Brightwater in March 2026 was 98.7%.\n\nBest regards,\nKiran Rao"
+    },
+    {
+      "from": "s.patel@brightwater.example",
+      "to": [
+        "kiran.rao@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-06T09:30:00+00:00",
+      "body": "Thanks. Please review the attached summary for any questions or discrepancies. Our support team remains available to discuss the underlying performance trends or clarify any specific operational events captured during the reporting period. We value your partnership and are committed to maintaining high standards of service delivery.\n\nSana Patel"
+    }
+  ]
+}

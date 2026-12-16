@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-020",
+  "topic": "Hackathon teams",
+  "messages": [
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-05-14T15:20:00+00:00",
+      "text": "We are currently organizing the internal hackathon and need to finalize team compositions before the next sync. Please review your available skills and indicate which tracks align best with your current workload. Collaboration across departments is encouraged to foster diverse perspectives and innovative solutions for our upcoming initiatives.",
+      "reply_to": null
+    },
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-05-14T16:00:00+00:00",
+      "text": "Remember that team sizes should remain balanced to ensure everyone gets a meaningful role. Reach out to your proposed teammates directly to confirm their availability and shared interests. This will help us avoid scheduling conflicts and ensure a smooth start to the collaborative effort ahead of the official kickoff.",
+      "reply_to": 0
+    }
+  ]
+}

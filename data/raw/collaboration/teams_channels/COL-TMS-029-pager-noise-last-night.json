@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-029",
+  "topic": "Pager noise last night",
+  "messages": [
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-10-13T07:25:00+00:00",
+      "text": "The overnight shift was particularly chaotic with a steady stream of alerts flooding the channel. Most were low priority, but the constant pinging made it hard to focus on the few critical issues that genuinely needed attention. The team eventually agreed to tighten up the alert thresholds to reduce this background noise in the future.",
+      "reply_to": null
+    },
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-10-13T08:05:00+00:00",
+      "text": "By morning, the backlog had cleared, and the conversation shifted to reviewing the root causes. There was a general consensus that the recent configuration changes had introduced the instability. Plans were made to roll back those settings and monitor the system closely for the next few days to ensure stability.",
+      "reply_to": 0
+    }
+  ]
+}

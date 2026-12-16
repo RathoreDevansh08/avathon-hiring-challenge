@@ -1,0 +1,67 @@
+{
+  "doc_id": "COL-MTG-015",
+  "sub_type": "meeting",
+  "title": "Grid Ops weekly - North Ridge recovery",
+  "source_system": "teams_meetings",
+  "source_url": "https://teams.example/l/meeting/mtg-gridops-weekly/COL-MTG-015",
+  "format": "md",
+  "container": {
+    "kind": "meeting_series",
+    "id": "mtg-gridops-weekly"
+  },
+  "access_item_ids": [
+    "mtg-gridops-weekly"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "organizer"
+    },
+    {
+      "person": "anna.berg",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "kiran.rao",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "kiran.rao",
+      "role": "presenter"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "mentioned"
+    }
+  ],
+  "created_at": "2026-02-03T08:30:00+00:00",
+  "updated_at": "2026-02-09T09:20:00+00:00",
+  "event_at": "2026-02-09T08:30:00+00:00",
+  "thread_id": null,
+  "series_id": "series-gridops-weekly",
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "occurrence_no": 2,
+    "duration_min": 30,
+    "location": "Teams",
+    "agenda": [
+      "North Ridge recovery",
+      "Open actions"
+    ]
+  }
+}

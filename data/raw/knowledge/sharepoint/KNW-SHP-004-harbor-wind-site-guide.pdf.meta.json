@@ -1,0 +1,42 @@
+{
+  "doc_id": "KNW-SHP-004",
+  "sub_type": "sharepoint_doc",
+  "title": "Harbor Wind Site Guide",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-field-service/KNW-SHP-004",
+  "format": "pdf",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-field-service"
+  },
+  "access_item_ids": [
+    "sp-field-service"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "author"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2026-04-01T10:00:00+00:00",
+  "updated_at": "2026-04-15T10:00:00+00:00",
+  "event_at": "2026-04-15T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1.0",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "site": "avathon.sharepoint.example/sites/field-service",
+    "folder_path": "FieldService/Docs"
+  }
+}

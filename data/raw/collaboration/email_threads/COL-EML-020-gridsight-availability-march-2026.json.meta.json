@@ -1,0 +1,50 @@
+{
+  "doc_id": "COL-EML-020",
+  "sub_type": "email_thread",
+  "title": "GridSight availability - March 2026",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-gridops/COL-EML-020",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-gridops"
+  },
+  "access_item_ids": [
+    "mail-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "kiran.rao",
+      "role": "sender"
+    },
+    {
+      "person": "ext:s.patel@brightwater.example",
+      "role": "recipient"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-04-06T06:30:00+00:00",
+  "updated_at": "2026-04-06T09:32:00+00:00",
+  "event_at": "2026-04-06T09:30:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [
+    "ENT-RPT-004"
+  ],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "subject": "GridSight availability - March 2026",
+    "mailbox_group": "mail-gridops",
+    "message_count": 2,
+    "has_attachments": true
+  }
+}

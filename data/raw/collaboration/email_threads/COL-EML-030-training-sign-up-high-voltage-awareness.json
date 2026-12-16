@@ -1,0 +1,25 @@
+{
+  "subject": "Training sign-up: high-voltage awareness",
+  "mailbox": "mail-field",
+  "thread_id": "COL-EML-030",
+  "messages": [
+    {
+      "from": "lena.vogel@avathon.example",
+      "to": [
+        "jonas.weber@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-18T05:10:00+00:00",
+      "body": "Hi Jonas,\n\nThe team is preparing to schedule a mandatory safety refresher for all field technicians. This initiative aims to reinforce best practices and ensure everyone is fully aligned with current operational standards before the next phase of site work begins. Participation is strongly encouraged to maintain a safe working environment.\n\nBest regards,\nLena Vogel"
+    },
+    {
+      "from": "jonas.weber@avathon.example",
+      "to": [
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-18T08:10:00+00:00",
+      "body": "Thanks. Please confirm your availability by the end of the week so we can finalize the roster and arrange necessary equipment. The session will cover essential protocols and emergency response procedures. Your prompt response helps us coordinate the training effectively and avoid any last-minute scheduling conflicts across the different sites.\n\nJonas Weber"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-RPT-009",
+  "sub_type": "report",
+  "title": "Atlas Project Status - Q1 2026",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-platform-docs/ENT-RPT-009",
+  "format": "pdf",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-platform-docs"
+  },
+  "access_item_ids": [
+    "sp-platform-docs"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "author"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-04-03T00:00:00+00:00",
+  "updated_at": "2026-04-06T00:00:00+00:00",
+  "event_at": "2026-03-31T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "report_type": "project_status",
+    "period_start": "2026-01-01",
+    "period_end": "2026-03-31",
+    "kpis": {
+      "budget_spent_pct": 38.0,
+      "milestones_done": 3.0
+    }
+  }
+}

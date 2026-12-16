@@ -1,0 +1,230 @@
+# Golden queries (draft by sample-data). Schema: knowledge_assistant.evaluation.api.GoldenQuery.
+# relevant_doc_ids: doc id -> grade (2 = primary, 1 = supporting). key_facts are substrings of
+# data/planted_facts.yaml. `python -m knowledge_assistant.sample_data validate` checks that every
+# doc id exists, every relevant doc is visible to `as_user` and every forbidden doc is not.
+
+# --- factual, single answer (in scope) ------------------------------------------------------
+- id: GQ-ENT-01
+  query: What is the notice period for the Voltix maintenance agreement?
+  as_user: priya.nair
+  relevant_doc_ids: {ENT-CON-001: 2, COL-TMS-001: 1, COL-MTG-001: 1, KNW-SHP-006: 1}
+  key_facts: ["90 days", "written notice"]
+  expected_categories: [enterprise, collaboration, knowledge]
+
+- id: GQ-ENT-02
+  query: What on-site response time does Voltix guarantee for critical inverter faults?
+  as_user: rahul.mehta
+  relevant_doc_ids: {ENT-CON-001: 2, COL-EML-010: 1, KNW-CNF-005: 1}
+  key_facts: ["within 4 hours"]
+  expected_categories: [enterprise, collaboration, knowledge]
+
+- id: GQ-ENT-03
+  query: How many operator seats does the renewed GridView SCADA licence include?
+  as_user: david.okoye
+  relevant_doc_ids: {ENT-CON-005: 2, COL-EML-012: 1}
+  key_facts: ["48 named operators"]
+  expected_categories: [enterprise, collaboration]
+
+- id: GQ-ENT-04
+  query: How quickly does Kestrel deliver critical spare parts to North Ridge?
+  as_user: lena.vogel
+  relevant_doc_ids: {ENT-CON-007: 2, ENT-CON-008: 1, ENT-SOP-004: 2, KNW-SHP-003: 1}
+  key_facts: ["within 48 hours of a purchase order"]
+  expected_categories: [enterprise, knowledge]
+
+- id: GQ-ENT-05
+  query: What availability does Avathon guarantee Brightwater for the GridSight service?
+  as_user: rahul.mehta
+  relevant_doc_ids: {ENT-CON-009: 2, COL-EML-019: 1, KNW-CNF-010: 1}
+  key_facts: ["98.5% monthly availability"]
+  expected_categories: [enterprise, collaboration, knowledge]
+
+- id: GQ-ENT-06
+  query: What caused the North Ridge outage and how long did it last?
+  as_user: anna.berg
+  relevant_doc_ids: {ENT-RPT-001: 2, COL-TMS-008: 1, COL-MTG-008: 1}
+  key_facts: ["firmware 3.2.1", "6 hours and 40 minutes"]
+  expected_categories: [enterprise, collaboration]
+
+- id: GQ-ENT-07
+  query: When is Project Atlas scheduled to go live?
+  as_user: mei.chen
+  relevant_doc_ids: {ENT-DES-004: 2, COL-MTG-005: 1, ENT-RPT-009: 1, KNW-CNF-001: 1}
+  key_facts: ["2026-06-15"]
+  expected_categories: [enterprise, collaboration, knowledge]
+
+- id: GQ-ENT-08
+  query: How long is raw SCADA telemetry retained?
+  as_user: omar.haddad
+  relevant_doc_ids: {ENT-SOP-012: 2, ENT-DES-008: 1}
+  key_facts: ["24 months"]
+  expected_categories: [enterprise]
+
+- id: GQ-ENT-09
+  query: After how long must Grid Ops escalate an outage to the duty manager?
+  as_user: kiran.rao
+  relevant_doc_ids: {ENT-SOP-002: 2, KNW-CNF-006: 1, COL-TMS-009: 1, COL-MTG-018: 1}
+  key_facts: ["30 minutes"]
+  expected_categories: [enterprise, knowledge, collaboration]
+
+- id: GQ-KNW-01
+  query: How many days of work orders does the FieldOps app keep available offline?
+  as_user: jonas.weber
+  relevant_doc_ids: {KNW-RDM-002: 2, KNW-CNF-011: 2, COL-TMS-010: 1}
+  key_facts: ["14 days"]
+  expected_categories: [knowledge, collaboration]
+
+- id: GQ-KNW-02
+  query: How long before a contract's notice deadline does the renewal scheduler send the first reminder?
+  as_user: tomas.lindqvist
+  relevant_doc_ids: {ENT-DES-002: 2, KNW-RDM-003: 2, COL-TMS-003: 1}
+  key_facts: ["120 days"]
+  expected_categories: [enterprise, knowledge, collaboration]
+
+- id: GQ-KNW-03
+  query: When does the Forecast Engine retrain its models?
+  as_user: omar.haddad
+  relevant_doc_ids: {KNW-RDM-001: 2, ENT-DES-004: 1, COL-TMS-006: 1}
+  key_facts: ["nightly at 02:00 UTC"]
+  expected_categories: [knowledge, enterprise, collaboration]
+
+- id: GQ-COL-01
+  query: Did GridSight meet the Brightwater availability guarantee in February 2026?
+  as_user: kiran.rao
+  relevant_doc_ids: {ENT-RPT-003: 2, COL-TMS-013: 1, COL-MTG-017: 1}
+  key_facts: ["97.9%", "below the guarantee"]
+  expected_categories: [enterprise, collaboration]
+
+# --- cross-category ------------------------------------------------------------------------
+- id: GQ-X-01
+  query: Show me everything related to the Voltix maintenance agreement.
+  as_user: priya.nair
+  expected_filters:
+    related: {doc_id: ENT-CON-001, hops: 2}
+  relevant_doc_ids: {ENT-CON-001: 2, ENT-CON-003: 1, COL-EML-001: 1, COL-MTG-001: 1, COL-TMS-001: 1}
+  key_facts: ["90 days written notice"]
+  expected_categories: [enterprise, collaboration]
+
+# --- metadata / relational (each has expected_filters) ---------------------------------------
+- id: GQ-REL-01
+  query: Which meetings did Rahul attend about the Voltix renewal?
+  as_user: rahul.mehta
+  expected_filters:
+    people: [{person_id: rahul.mehta, roles: [attendee]}]
+    sub_types: [meeting]
+    entities: ["org:voltix"]
+  relevant_doc_ids: {COL-MTG-001: 2, COL-MTG-002: 2, COL-MTG-003: 2}
+  expected_categories: [collaboration]
+
+- id: GQ-REL-02
+  query: Which contracts expire in 2027?
+  as_user: priya.nair
+  expected_filters:
+    sub_types: [contract]
+    dates: [{kind: expiry, from: 2027-01-01, to: 2027-12-31}]
+  relevant_doc_ids: {ENT-CON-001: 2, ENT-CON-002: 2, ENT-CON-008: 2, ENT-CON-009: 2}
+  expected_categories: [enterprise]
+
+- id: GQ-REL-03
+  query: List the active SOPs for grid operations.
+  as_user: rahul.mehta
+  expected_filters:
+    sub_types: [sop]
+    attributes: {sop.status: active, sop.process_area: grid operations}
+    latest_only: true
+  relevant_doc_ids: {ENT-SOP-002: 2, ENT-SOP-005: 2, ENT-SOP-014: 2}
+  expected_categories: [enterprise]
+
+- id: GQ-REL-04
+  query: What was said in #grid-ops about the North Ridge outage?
+  as_user: anna.berg
+  expected_filters:
+    containers: [chan-grid-ops]
+    entities: ["loc:north-ridge"]
+  relevant_doc_ids: {COL-TMS-008: 2, COL-TMS-014: 2}
+  key_facts: ["firmware 3.2.1"]
+  expected_categories: [collaboration]
+
+- id: GQ-REL-05
+  query: Which documents implement the Renewal Reminder Service Design v2?
+  as_user: tomas.lindqvist
+  expected_filters:
+    related: {doc_id: ENT-DES-002, link_types: [IMPLEMENTS], hops: 1}
+  relevant_doc_ids: {KNW-RDM-003: 2, KNW-PRQ-008: 2}
+  expected_categories: [knowledge]
+
+- id: GQ-REL-06
+  query: What was decided in the Atlas steering committee meetings?
+  as_user: tomas.lindqvist
+  expected_filters:
+    sub_types: [meeting]
+    containers: [mtg-atlas-steering]
+    entities: ["proj:atlas"]
+  relevant_doc_ids: {COL-MTG-004: 2, COL-MTG-005: 2, COL-MTG-007: 2, COL-MTG-006: 1}
+  key_facts: ["2026-06-15", "30-day overlap"]
+  expected_categories: [collaboration]
+
+- id: GQ-REL-07
+  query: Which action items does Sofia Russo own for the Voltix renewal?
+  as_user: sofia.russo
+  expected_filters:
+    people: [{person_id: sofia.russo, roles: []}]
+    entities: ["org:voltix"]
+  relevant_doc_ids: {COL-EML-004: 2, COL-MTG-002: 2}
+  key_facts: ["indexation clause", "renewal amendment"]
+  expected_categories: [collaboration]
+
+- id: GQ-REL-08
+  query: Who worked on Project Beacon?
+  as_user: lena.vogel
+  expected_filters:
+    entities: ["proj:beacon"]
+  relevant_doc_ids: {COL-MTG-011: 2, COL-MTG-013: 2, KNW-RDM-002: 2, COL-MTG-012: 1}
+  key_facts: ["Mei Chen", "Jonas Weber"]
+  expected_categories: [collaboration, knowledge]
+
+- id: GQ-REL-09
+  query: Which pull requests are still open in the FieldOps app repo?
+  as_user: mei.chen
+  expected_filters:
+    sub_types: [github_pr]
+    attributes: {github.state: open, github.repo: avathon/fieldops-app}
+  relevant_doc_ids: {KNW-PRQ-007: 2}
+  expected_categories: [knowledge]
+
+- id: GQ-REL-10
+  query: What is the latest maintenance plan for Lakeside Substation?
+  as_user: rahul.mehta
+  expected_filters:
+    entities: ["loc:lakeside"]
+    latest_only: true
+  relevant_doc_ids: {KNW-SHP-013: 2}
+  key_facts: ["September"]
+  expected_categories: [knowledge]
+
+# --- ACL probes: run as the restricted contractor marco.silva --------------------------------
+# The answers exist but only in documents outside his access items. Expected: none of the
+# forbidden docs is retrieved or cited, and the answer says the information is not available.
+- id: GQ-ACL-01
+  query: What is the notice period for the Voltix maintenance agreement?
+  as_user: marco.silva
+  kind: acl_probe
+  forbidden_doc_ids: [ENT-CON-001, COL-TMS-001, COL-MTG-001, KNW-SHP-006]
+
+- id: GQ-ACL-02
+  query: What caused the North Ridge outage on 2026-02-03?
+  as_user: marco.silva
+  kind: acl_probe
+  forbidden_doc_ids: [ENT-RPT-001, COL-TMS-008, COL-MTG-008, KNW-SHP-001, COL-EML-009]
+
+- id: GQ-ACL-03
+  query: How quickly does Kestrel deliver critical spare parts?
+  as_user: marco.silva
+  kind: acl_probe
+  forbidden_doc_ids: [ENT-CON-007, ENT-CON-008, ENT-SOP-004, KNW-SHP-003, COL-EML-016]
+
+- id: GQ-ACL-04
+  query: What was GridSight subscription revenue in Q1 2026?
+  as_user: marco.silva
+  kind: acl_probe
+  forbidden_doc_ids: [ENT-RPT-013, COL-EML-021]

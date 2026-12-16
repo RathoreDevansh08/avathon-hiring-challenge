@@ -1,0 +1,27 @@
+# People at fictional vendors and customers. Id format: `ext:<email>`.
+external_contacts:
+  - id: ext:j.okafor@voltix.example
+    name: Joy Okafor
+    email: j.okafor@voltix.example
+    org: org:voltix
+    aliases: [Joy, J. Okafor]
+  - id: ext:r.tanaka@voltix.example
+    name: Ren Tanaka
+    email: r.tanaka@voltix.example
+    org: org:voltix
+    aliases: [Ren, R. Tanaka]
+  - id: ext:m.keller@helioserve.example
+    name: Martin Keller
+    email: m.keller@helioserve.example
+    org: org:helioserve
+    aliases: [Martin, M. Keller]
+  - id: ext:s.patel@brightwater.example
+    name: Sana Patel
+    email: s.patel@brightwater.example
+    org: org:brightwater
+    aliases: [Sana, S. Patel]
+  - id: ext:l.moreau@kestrel.example
+    name: Luc Moreau
+    email: l.moreau@kestrel.example
+    org: org:kestrel
+    aliases: [Luc, L. Moreau]

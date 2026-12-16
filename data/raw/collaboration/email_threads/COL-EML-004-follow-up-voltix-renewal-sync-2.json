@@ -1,0 +1,26 @@
+{
+  "subject": "Follow-up: Voltix renewal sync #2",
+  "mailbox": "mail-legal",
+  "thread_id": "COL-EML-004",
+  "messages": [
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example",
+        "sofia.russo@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-10-07T05:45:00+00:00",
+      "body": "Hi Rahul,\n\nThe meeting closed with consensus on the core service scope, though several operational details remain unresolved. Both sides agreed that the existing framework provides a solid foundation for the upcoming term, but specific performance metrics need further clarification before final signatures are exchanged.\n\nFollowing up on the Voltix renewal sync #2 meeting (COL-MTG-002), here are the open points.\n\nAction: Rahul Mehta to send the inverter fault statistics for 2026 by 2026-10-14\n\nAction: Sofia to review the indexation clause by 2026-10-21\n\nBest regards,\nPriya Nair"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "priya.nair@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-10-07T08:45:00+00:00",
+      "body": "Thanks. Action items were assigned to both teams to draft revised annexes addressing the open points. A follow up session is planned for next week to review the proposed language and ensure alignment on all technical and commercial obligations before proceeding to contract execution.\n\nRahul Mehta"
+    }
+  ]
+}

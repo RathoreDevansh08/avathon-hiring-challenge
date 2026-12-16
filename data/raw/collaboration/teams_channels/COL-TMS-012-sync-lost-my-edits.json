@@ -1,0 +1,36 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-012",
+  "topic": "Sync lost my edits",
+  "messages": [
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-06-30T16:05:00+00:00",
+      "text": "my checklist edits vanished after the app synced.",
+      "reply_to": null
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-06-30T16:18:20+00:00",
+      "text": "Just finished a full sync cycle on the field terminal, but it looks like several recent adjustments to the turbine maintenance logs have vanished completely. I double-checked the local cache and the cloud backup, yet the changes simply are not present in either location. This is quite worrying given the critical nature of the data involved.",
+      "reply_to": 0
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-06-30T16:31:40+00:00",
+      "text": "known bug, see issue #7 (KNW-ISS-005) in the FieldOps repo.",
+      "reply_to": 0
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-06-30T16:45:00+00:00",
+      "text": "I have tried reverting to the previous version, but that only restored the older entries, not the new updates. Could someone from the support team look into this immediately? We need to figure out where the data went and ensure it does not happen again during the next scheduled maintenance window.",
+      "reply_to": 0
+    }
+  ]
+}

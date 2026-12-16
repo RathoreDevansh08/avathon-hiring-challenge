@@ -1,0 +1,27 @@
+{
+  "subject": "Budget planning 2027 kickoff",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-039",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example",
+        "tomas.lindqvist@avathon.example",
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-09-15T06:00:00+00:00",
+      "body": "Hi Rahul,\n\nThis thread marks the formal start of the upcoming fiscal planning cycle. Team leads are requested to review their current operational assumptions and identify any significant shifts in resource needs. Early alignment is critical to ensure that our strategic goals remain consistent across all departments before detailed allocations are finalized.\n\nBest regards,\nDavid Okoye"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-09-15T09:00:00+00:00",
+      "body": "Thanks. Please prepare concise summaries highlighting potential risks and expected growth areas. Focus on qualitative insights rather than preliminary estimates, as detailed financial modeling will follow in subsequent stages. Your input will help shape a robust framework that supports sustainable operations and long-term stability throughout the coming year.\n\nRahul Mehta"
+    }
+  ]
+}

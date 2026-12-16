@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-EML-030",
+  "sub_type": "email_thread",
+  "title": "Training sign-up: high-voltage awareness",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-field/COL-EML-030",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-field"
+  },
+  "access_item_ids": [
+    "mail-field"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "sender"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-03-18T05:10:00+00:00",
+  "updated_at": "2026-03-18T08:12:00+00:00",
+  "event_at": "2026-03-18T08:10:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Training sign-up: high-voltage awareness",
+    "mailbox_group": "mail-field",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

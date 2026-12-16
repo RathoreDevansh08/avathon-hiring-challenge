@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-027",
+  "topic": "Charity run sign-up",
+  "messages": [
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-08-05T11:50:00+00:00",
+      "text": "A few of us have been talking about joining the local charity run next month. It seems like a great way to support the community and get some exercise together. If you are interested in signing up, let us know by the end of the week so we can coordinate our registration and pick out matching shirts.",
+      "reply_to": null
+    },
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-08-05T12:30:00+00:00",
+      "text": "The event is usually held in the park near the office, so it is quite convenient for most of us. We are not sure exactly how long the route will be, but it should be manageable for everyone. Feel free to bring a partner or friend if you prefer not to run alone. We will share more details once we confirm the logistics.",
+      "reply_to": 0
+    }
+  ]
+}

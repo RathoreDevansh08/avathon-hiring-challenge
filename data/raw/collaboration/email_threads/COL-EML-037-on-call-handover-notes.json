@@ -1,0 +1,25 @@
+{
+  "subject": "On-call handover notes",
+  "mailbox": "mail-platform",
+  "thread_id": "COL-EML-037",
+  "messages": [
+    {
+      "from": "omar.haddad@avathon.example",
+      "to": [
+        "mei.chen@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-06-15T06:05:00+00:00",
+      "body": "Hi Mei,\n\nThis thread covers the transition of duties from the evening shift to the early morning team. The outgoing on-call engineer noted that the turbine array is running normally, though one unit was temporarily flagged for routine maintenance. No immediate issues require escalation, but the team should monitor the grid connection status closely during the handover period.\n\nBest regards,\nOmar Haddad"
+    },
+    {
+      "from": "mei.chen@avathon.example",
+      "to": [
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-06-15T09:05:00+00:00",
+      "body": "Thanks. The incoming engineer confirmed receipt of the shift log and acknowledged the pending maintenance tasks. They will continue to observe the system performance and ensure all communication channels remain active. Any deviations from expected operational parameters should be documented immediately and reported to the supervisory team for further review and coordination.\n\nMei Chen"
+    }
+  ]
+}

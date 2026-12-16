@@ -1,0 +1,42 @@
+{
+  "doc_id": "KNW-SHP-012",
+  "sub_type": "sharepoint_doc",
+  "title": "Lakeside Substation Maintenance Plan v1",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-gridops-reports/KNW-SHP-012",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-gridops-reports"
+  },
+  "access_item_ids": [
+    "sp-gridops-reports"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "anna.berg",
+      "role": "author"
+    },
+    {
+      "person": "anna.berg",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2025-10-27T10:00:00+00:00",
+  "updated_at": "2025-11-10T10:00:00+00:00",
+  "event_at": "2025-11-10T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1.0",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "site": "avathon.sharepoint.example/sites/grid-ops",
+    "folder_path": "GridOps/Reports"
+  }
+}

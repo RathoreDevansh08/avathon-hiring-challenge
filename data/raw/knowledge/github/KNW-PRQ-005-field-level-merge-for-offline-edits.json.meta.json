@@ -1,0 +1,62 @@
+{
+  "doc_id": "KNW-PRQ-005",
+  "sub_type": "github_pr",
+  "title": "Field-level merge for offline edits",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/fieldops-app/pull/15",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-fieldops-app"
+  },
+  "access_item_ids": [
+    "repo-fieldops-app"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "author"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "reviewer"
+    },
+    {
+      "person": "mei.chen",
+      "role": "assignee"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "mentioned"
+    }
+  ],
+  "created_at": "2026-07-10T10:00:00+00:00",
+  "updated_at": "2026-07-16T15:30:00+00:00",
+  "event_at": "2026-07-16T15:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/fieldops-app",
+    "number": 15,
+    "state": "merged",
+    "labels": [
+      "sync"
+    ],
+    "base_branch": "main",
+    "files_changed": [
+      "sync/merge.ts",
+      "sync/merge.test.ts"
+    ],
+    "closes_issues": [
+      7
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "COL-EML-018",
+  "sub_type": "email_thread",
+  "title": "Kestrel amendment 1 signed",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-field/COL-EML-018",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-field"
+  },
+  "access_item_ids": [
+    "mail-field"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "sender"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "recipient"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-08-20T07:00:00+00:00",
+  "updated_at": "2026-08-20T10:02:00+00:00",
+  "event_at": "2026-08-20T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [
+    "ENT-CON-008"
+  ],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Kestrel amendment 1 signed",
+    "mailbox_group": "mail-field",
+    "message_count": 2,
+    "has_attachments": true
+  }
+}

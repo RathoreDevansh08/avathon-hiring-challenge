@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-TMS-001",
+  "sub_type": "teams_thread",
+  "title": "Voltix notice clause",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-legal/COL-TMS-001",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-legal"
+  },
+  "access_item_ids": [
+    "chan-legal"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "priya.nair",
+      "role": "participant"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "participant"
+    },
+    {
+      "person": "david.okoye",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-08-25T15:00:00+00:00",
+  "updated_at": "2026-08-25T15:42:00+00:00",
+  "event_at": "2026-08-25T15:40:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "channel": "#legal-procurement",
+    "team": "Avathon Legal & Procurement",
+    "message_count": 6,
+    "reply_count": 5
+  }
+}

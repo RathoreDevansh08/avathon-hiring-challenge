@@ -1,0 +1,26 @@
+{
+  "subject": "Travel policy update",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-031",
+  "messages": [
+    {
+      "from": "sofia.russo@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example",
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-01T10:00:00+00:00",
+      "body": "Hi Rahul,\n\nThe recent shift in travel guidelines aims to align spending with current operational needs. This update reflects a broader effort to manage costs more effectively while maintaining flexibility for essential site visits. The new framework emphasizes pre-approval processes to ensure transparency and accountability across all regional teams.\n\nBest regards,\nSofia Russo"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "sofia.russo@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-01T13:00:00+00:00",
+      "body": "Thanks. Colleagues are encouraged to review the revised standards before booking upcoming journeys. This change supports a more consistent approach to expense reporting and reduces administrative overhead. The goal is to streamline workflows without compromising the ability of staff to perform their field duties efficiently.\n\nRahul Mehta"
+    }
+  ]
+}

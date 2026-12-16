@@ -1,0 +1,25 @@
+{
+  "subject": "Spare parts stock count",
+  "mailbox": "mail-field",
+  "thread_id": "COL-EML-036",
+  "messages": [
+    {
+      "from": "jonas.weber@avathon.example",
+      "to": [
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-06-03T13:00:00+00:00",
+      "body": "Hi Lena,\n\nThe recent inventory review confirmed that physical stock levels align closely with recorded data. Minor discrepancies were identified in fast-moving items, likely due to timing differences between receiving and system updates. No significant shortages or unrecorded assets were found during the physical verification process across all storage zones.\n\nBest regards,\nJonas Weber"
+    },
+    {
+      "from": "lena.vogel@avathon.example",
+      "to": [
+        "jonas.weber@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-06-03T16:00:00+00:00",
+      "body": "Thanks. Corrective actions have been initiated to address small variances and improve counting accuracy for future cycles. Staff were reminded to update the digital ledger immediately after each transaction. The overall condition of stored goods remains acceptable, with no signs of damage or deterioration requiring immediate disposal or repair intervention.\n\nLena Vogel"
+    }
+  ]
+}

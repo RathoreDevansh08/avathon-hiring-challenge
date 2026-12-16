@@ -1,0 +1,26 @@
+{
+  "subject": "Summer holiday schedule",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-035",
+  "messages": [
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "sofia.russo@avathon.example",
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-05-28T06:00:00+00:00",
+      "body": "Hi Sofia,\n\nThe team lead sent out a reminder asking for updates on upcoming leave. Many staff members opted for extended breaks during the warmest months. This has created a heavier load on those staying behind. We need to ensure adequate coverage to maintain standard operational routines.\n\nBest regards,\nPriya Nair"
+    },
+    {
+      "from": "sofia.russo@avathon.example",
+      "to": [
+        "priya.nair@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-05-28T09:00:00+00:00",
+      "body": "Thanks. A few colleagues have already submitted their dates, while others are still finalising their plans. It is crucial to know exactly who will be available each week. This will help us allocate on-site duties fairly. Keeping a clear overview prevents any unexpected gaps in daily supervision.\n\nSofia Russo"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "doc_id": "COL-TMS-008",
+  "sub_type": "teams_thread",
+  "title": "North Ridge down",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-grid-ops/COL-TMS-008",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-grid-ops"
+  },
+  "access_item_ids": [
+    "chan-grid-ops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "participant"
+    },
+    {
+      "person": "anna.berg",
+      "role": "participant"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "participant"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "mentioned"
+    }
+  ],
+  "created_at": "2026-02-03T11:50:00+00:00",
+  "updated_at": "2026-02-03T12:32:00+00:00",
+  "event_at": "2026-02-03T12:30:00+00:00",
+  "thread_id": "th-teams-north-ridge",
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "channel": "#grid-ops",
+    "team": "Avathon Grid Operations",
+    "message_count": 6,
+    "reply_count": 5
+  }
+}

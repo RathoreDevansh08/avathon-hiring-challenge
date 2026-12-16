@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-028",
+  "topic": "Timesheet reminder",
+  "messages": [
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-09-30T15:20:00+00:00",
+      "text": "Hey team, just a quick nudge to get your weekly hours logged before the weekend. It helps us track resource allocation and keep billing cycles on schedule. Please review your entries for accuracy to avoid any discrepancies during the final approval stage.",
+      "reply_to": null
+    },
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-09-30T16:00:00+00:00",
+      "text": "If you have questions about how to categorize specific tasks or need assistance with the portal, feel free to reach out. We want to ensure everyone is properly compensated for the work completed this week. Thank you for your prompt attention to this administrative task.",
+      "reply_to": 0
+    }
+  ]
+}

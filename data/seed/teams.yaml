@@ -1,0 +1,10 @@
+# Avathon teams (fictional). Ids are the canonical team ids used in sidecars (`owning_team`).
+teams:
+  - id: grid-ops
+    name: Grid Operations
+  - id: platform-eng
+    name: Platform Engineering
+  - id: legal-procurement
+    name: Legal & Procurement
+  - id: field-service
+    name: Field Service

@@ -1,0 +1,28 @@
+{
+  "subject": "Q2 2026 results",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-023",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example",
+        "tomas.lindqvist@avathon.example",
+        "lena.vogel@avathon.example",
+        "priya.nair@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-21T09:00:00+00:00",
+      "body": "Hi Rahul,\n\nHello everyone, the second quarter closed last week.\n\nThe recent correspondence outlines the key performance indicators for the latest financial period. Stakeholders reviewed the overall operational efficiency and market positioning. The tone remained professional, focusing on strategic alignment and long term sustainability goals rather than short term fluctuations in the sector.\n\nQ2 2026 revenue from GridSight subscriptions was EUR 3.4 million.\n\nBest regards,\nDavid Okoye"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-21T12:00:00+00:00",
+      "body": "Thanks. Follow up messages addressed specific areas of interest regarding resource allocation and workforce development. Contributors emphasized the importance of maintaining high standards in safety and compliance. The discussion concluded with a consensus on prioritizing innovation in energy storage solutions to support future growth.\n\nRahul Mehta"
+    }
+  ]
+}

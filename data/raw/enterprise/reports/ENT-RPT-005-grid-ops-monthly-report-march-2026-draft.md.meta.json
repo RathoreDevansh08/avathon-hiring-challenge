@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-RPT-005",
+  "sub_type": "report",
+  "title": "Grid Ops Monthly Report - March 2026 (draft)",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-gridops-reports/ENT-RPT-005",
+  "format": "md",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-gridops-reports"
+  },
+  "access_item_ids": [
+    "sp-gridops-reports"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "kiran.rao",
+      "role": "author"
+    },
+    {
+      "person": "anna.berg",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-04-03T00:00:00+00:00",
+  "updated_at": "2026-04-06T00:00:00+00:00",
+  "event_at": "2026-03-31T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "report_type": "ops_monthly",
+    "period_start": "2026-03-01",
+    "period_end": "2026-03-31",
+    "kpis": {
+      "availability_pct": 98.6,
+      "alarms": 390.0
+    }
+  }
+}

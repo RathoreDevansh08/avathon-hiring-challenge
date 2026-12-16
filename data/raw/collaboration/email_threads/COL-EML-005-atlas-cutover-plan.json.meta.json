@@ -1,0 +1,52 @@
+{
+  "doc_id": "COL-EML-005",
+  "sub_type": "email_thread",
+  "title": "Atlas cutover plan",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-platform/COL-EML-005",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-platform"
+  },
+  "access_item_ids": [
+    "mail-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "sender"
+    },
+    {
+      "person": "mei.chen",
+      "role": "recipient"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "recipient"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-05-20T16:00:00+00:00",
+  "updated_at": "2026-05-20T16:02:00+00:00",
+  "event_at": "2026-05-20T16:00:00+00:00",
+  "thread_id": "th-atlas-cutover",
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Atlas cutover plan",
+    "mailbox_group": "mail-platform",
+    "message_count": 1,
+    "has_attachments": false
+  }
+}

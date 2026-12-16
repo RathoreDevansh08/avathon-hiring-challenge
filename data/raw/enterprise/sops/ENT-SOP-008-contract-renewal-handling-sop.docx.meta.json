@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-SOP-008",
+  "sub_type": "sop",
+  "title": "Contract Renewal Handling SOP",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-legal-contracts/ENT-SOP-008",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-legal-contracts"
+  },
+  "access_item_ids": [
+    "sp-legal-contracts"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "priya.nair",
+      "role": "owner"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "author"
+    },
+    {
+      "person": "priya.nair",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-04-10T08:00:00+00:00",
+  "updated_at": "2026-05-03T08:00:00+00:00",
+  "event_at": "2026-05-01T08:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1.0",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "status": "active",
+    "process_area": "legal",
+    "review_due": "2027-05-01"
+  }
+}

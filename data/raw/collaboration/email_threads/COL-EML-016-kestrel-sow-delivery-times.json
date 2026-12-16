@@ -1,0 +1,18 @@
+{
+  "subject": "Kestrel SOW - delivery times",
+  "mailbox": "mail-legal",
+  "thread_id": "th-kestrel-sow",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "l.moreau@kestrel.example"
+      ],
+      "cc": [
+        "lena.vogel@avathon.example"
+      ],
+      "sent_at": "2026-03-02T11:00:00+00:00",
+      "body": "Hi Luc,\n\nHi Luc Moreau, Lena Vogel asked us to confirm the delivery commitment.\n\nThe initial exchange highlighted a gap between the scheduled shipment windows and our actual receipt capabilities. We requested a clearer outline of the vendor's standard operating procedures for handling delayed or early arrivals. The goal is to align expectations so that both parties understand the consequences of missing an established operational window.\n\nKestrel delivers critical spare parts to North Ridge within 48 hours of a purchase order.\n\nSection 3 of the Kestrel spare parts statement of work is clear on this:\n\nBest regards,\nDavid Okoye"
+    }
+  ]
+}

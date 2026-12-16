@@ -1,0 +1,18 @@
+{
+  "subject": "RE: Atlas cutover plan",
+  "mailbox": "mail-platform",
+  "thread_id": "th-atlas-cutover",
+  "messages": [
+    {
+      "from": "mei.chen@avathon.example",
+      "to": [
+        "tomas.lindqvist@avathon.example"
+      ],
+      "cc": [
+        "omar.haddad@avathon.example"
+      ],
+      "sent_at": "2026-05-21T09:30:00+00:00",
+      "body": "Hi Tomas,\n\nTomas Lindqvist, the backfill needs two nights of read-only access to the Forecast Engine history tables.\n\nThe recent data correction request raised several operational concerns regarding the integrity of existing records. The proposed approach to fill missing intervals could introduce inconsistencies that are difficult to trace later. We need to ensure that any adjustments align with current validation rules before proceeding further.\n\nBest regards,\nMei Chen"
+    }
+  ]
+}

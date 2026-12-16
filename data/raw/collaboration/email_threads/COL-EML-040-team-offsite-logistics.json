@@ -1,0 +1,26 @@
+{
+  "subject": "Team offsite logistics",
+  "mailbox": "mail-platform",
+  "thread_id": "COL-EML-040",
+  "messages": [
+    {
+      "from": "tomas.lindqvist@avathon.example",
+      "to": [
+        "mei.chen@avathon.example",
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-09-22T11:00:00+00:00",
+      "body": "Hi Mei,\n\nThe team is coordinating travel arrangements for the upcoming offsite. Several participants have requested early arrival to prepare for the first day sessions. The logistics team is reviewing available options and will confirm details shortly.\n\nBest regards,\nTomas Lindqvist"
+    },
+    {
+      "from": "mei.chen@avathon.example",
+      "to": [
+        "tomas.lindqvist@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-09-22T14:00:00+00:00",
+      "body": "Thanks. Catering preferences are being collected to ensure dietary needs are met. The venue has been reserved, and access instructions will be shared once final headcounts are confirmed. All updates will be posted in the shared workspace.\n\nMei Chen"
+    }
+  ]
+}

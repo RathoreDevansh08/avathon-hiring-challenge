@@ -1,0 +1,26 @@
+{
+  "subject": "Renewal reminders - next steps",
+  "mailbox": "mail-legal",
+  "thread_id": "COL-EML-022",
+  "messages": [
+    {
+      "from": "sofia.russo@avathon.example",
+      "to": [
+        "priya.nair@avathon.example",
+        "tomas.lindqvist@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-12T11:00:00+00:00",
+      "body": "Hi Priya,\n\nTomas agreed to scope this as Project Cobalt.\n\nThe team discussed the current manual process for tracking contract renewals. We agreed that relying on spreadsheets creates significant risk of oversight. Automating these reminders will help ensure timely follow-ups and reduce administrative burden across the operations department.\n\nFollowing up on our #legal-procurement thread about missed renewal dates (COL-TMS-002):\n\nAction: T. Lindqvist to share a first design draft by 2026-03-31\n\nBest regards,\nSofia Russo"
+    },
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "sofia.russo@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-12T14:00:00+00:00",
+      "body": "Thanks. Next steps involve mapping out the data sources needed for the new system. We will identify key stakeholders who can provide input on workflow requirements. A prototype is planned for review before any further development begins to ensure alignment with existing operational standards.\n\nPriya Nair"
+    }
+  ]
+}

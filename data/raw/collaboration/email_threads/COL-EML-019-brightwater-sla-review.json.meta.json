@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-019",
+  "sub_type": "email_thread",
+  "title": "Brightwater SLA review",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-gridops/COL-EML-019",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-gridops"
+  },
+  "access_item_ids": [
+    "mail-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "sender"
+    },
+    {
+      "person": "ext:s.patel@brightwater.example",
+      "role": "recipient"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-01-15T07:00:00+00:00",
+  "updated_at": "2026-01-15T10:02:00+00:00",
+  "event_at": "2026-01-15T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "subject": "Brightwater SLA review",
+    "mailbox_group": "mail-gridops",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

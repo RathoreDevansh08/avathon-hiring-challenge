@@ -1,0 +1,19 @@
+{
+  "subject": "RE: RE: Urgent: North Ridge inverter trips",
+  "mailbox": "mail-gridops",
+  "thread_id": "th-firmware-321",
+  "messages": [
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "r.tanaka@voltix.example"
+      ],
+      "cc": [
+        "anna.berg@avathon.example",
+        "kiran.rao@avathon.example"
+      ],
+      "sent_at": "2026-02-03T15:10:00+00:00",
+      "body": "Hi Ren,\n\nGeneration is restored. J. Weber confirmed the rollback on site.\n\nThe outage has been fully resolved and all systems are back to normal operation. We appreciate the swift response from the vendor team in diagnosing the root cause. All affected services are now stable, and no further immediate action is required on our end regarding this specific incident.\n\nAction: Ren to deliver the firmware root cause analysis by 2026-02-10\n\nBest regards,\nRahul Mehta"
+    }
+  ]
+}

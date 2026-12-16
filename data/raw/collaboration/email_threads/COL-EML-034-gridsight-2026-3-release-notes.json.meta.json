@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-034",
+  "sub_type": "email_thread",
+  "title": "GridSight 2026.3 release notes",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-platform/COL-EML-034",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-platform"
+  },
+  "access_item_ids": [
+    "mail-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "sender"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "recipient"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-05-05T07:00:00+00:00",
+  "updated_at": "2026-05-05T10:02:00+00:00",
+  "event_at": "2026-05-05T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "GridSight 2026.3 release notes",
+    "mailbox_group": "mail-platform",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

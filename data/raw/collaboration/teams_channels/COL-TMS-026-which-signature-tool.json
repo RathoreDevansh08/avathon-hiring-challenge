@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Legal & Procurement",
+  "channel": "#legal-procurement",
+  "thread_id": "COL-TMS-026",
+  "topic": "Which signature tool?",
+  "messages": [
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-07-15T09:20:00+00:00",
+      "text": "We need to finalize our choice for an electronic signature platform soon. The current manual process is slowing down approvals and creating unnecessary delays in our daily operations. It is time to move toward a more efficient digital workflow that supports our growing team and ensures faster document turnaround without compromising on security or compliance standards.",
+      "reply_to": null
+    },
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-07-15T10:00:00+00:00",
+      "text": "The new tool should integrate smoothly with our existing systems and offer a simple user experience for all staff members. We want to avoid complex setups that require extensive training. Please share your thoughts on the available options so we can reach a consensus quickly and proceed with implementation without further hesitation or confusion among the team.",
+      "reply_to": 0
+    }
+  ]
+}

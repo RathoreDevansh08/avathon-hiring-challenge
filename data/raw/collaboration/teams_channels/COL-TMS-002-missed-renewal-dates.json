@@ -1,0 +1,36 @@
+{
+  "team": "Avathon Legal & Procurement",
+  "channel": "#legal-procurement",
+  "thread_id": "COL-TMS-002",
+  "topic": "Missed renewal dates",
+  "messages": [
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-03-10T10:25:00+00:00",
+      "text": "we nearly missed another renewal date last month.",
+      "reply_to": null
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-03-10T10:38:20+00:00",
+      "text": "we need reminders from a system, not a spreadsheet.",
+      "reply_to": 0
+    },
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-03-10T10:51:40+00:00",
+      "text": "The current tracking method feels increasingly fragile. We keep losing sight of critical renewal windows because the information is scattered across multiple tabs. It is becoming difficult to verify accuracy without manually cross-referencing every single entry. This lack of centralization is creating unnecessary stress for the team every time a deadline approaches.",
+      "reply_to": 0
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-03-10T11:05:00+00:00",
+      "text": "We need a more reliable way to monitor these timelines. Relying on static lists is not sustainable as our portfolio grows. The constant back-and-forth to confirm dates is eating into valuable time that should be spent on actual operations. A streamlined process would help us stay proactive rather than reactive when these important milestones come up.",
+      "reply_to": 0
+    }
+  ]
+}

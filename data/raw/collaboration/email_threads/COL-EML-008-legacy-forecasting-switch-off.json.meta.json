@@ -1,0 +1,56 @@
+{
+  "doc_id": "COL-EML-008",
+  "sub_type": "email_thread",
+  "title": "Legacy forecasting switch-off",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-gridops/COL-EML-008",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-gridops"
+  },
+  "access_item_ids": [
+    "mail-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "sender"
+    },
+    {
+      "person": "anna.berg",
+      "role": "recipient"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "recipient"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "cc"
+    },
+    {
+      "person": "mei.chen",
+      "role": "mentioned"
+    }
+  ],
+  "created_at": "2026-06-24T05:30:00+00:00",
+  "updated_at": "2026-06-24T08:32:00+00:00",
+  "event_at": "2026-06-24T08:30:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Legacy forecasting switch-off",
+    "mailbox_group": "mail-gridops",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

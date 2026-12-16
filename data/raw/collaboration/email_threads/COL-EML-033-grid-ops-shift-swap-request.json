@@ -1,0 +1,25 @@
+{
+  "subject": "Grid Ops shift swap request",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-033",
+  "messages": [
+    {
+      "from": "kiran.rao@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-22T15:30:00+00:00",
+      "body": "Hi Rahul,\n\nThe analyst requested a change to their scheduled weekend duty due to a personal commitment that arose unexpectedly. They proposed swapping their shift with a colleague who has expressed availability for that period. The request aligns with standard operational procedures for managing on-call rotations during non-business hours.\n\nBest regards,\nKiran Rao"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "kiran.rao@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-22T18:30:00+00:00",
+      "body": "Thanks. The supervisor reviewed the proposed schedule adjustment to ensure adequate coverage for monitoring tasks. They confirmed that no critical maintenance windows overlap with the requested change. The final approval was granted once both parties agreed on the new arrangement, ensuring continuity of service without compromising safety protocols.\n\nRahul Mehta"
+    }
+  ]
+}

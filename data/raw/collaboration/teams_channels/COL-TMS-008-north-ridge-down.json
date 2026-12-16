@@ -1,0 +1,50 @@
+{
+  "team": "Avathon Grid Operations",
+  "channel": "#grid-ops",
+  "thread_id": "th-teams-north-ridge",
+  "topic": "North Ridge down",
+  "messages": [
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-02-03T11:50:00+00:00",
+      "text": "North Ridge is fully offline, all inverters tripped.",
+      "reply_to": null
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-02-03T11:58:00+00:00",
+      "text": "GridView shows the trips right after the firmware push.",
+      "reply_to": 0
+    },
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-02-03T12:06:00+00:00",
+      "text": "J. Weber is driving to site to roll back.",
+      "reply_to": 0
+    },
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-02-03T12:14:00+00:00",
+      "text": "We are currently monitoring the live status of the affected equipment while awaiting a clear signal from the field team. Please keep your updates brief and focused on immediate operational impacts. Avoid sharing speculative details until the technical lead confirms the root cause of the interruption.",
+      "reply_to": 0
+    },
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-02-03T12:22:00+00:00",
+      "text": "Inverter firmware 3.2.1 caused the North Ridge outage on 2026-02-03.",
+      "reply_to": 0
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-02-03T12:30:00+00:00",
+      "text": "Once the initial triage is complete, we will coordinate the next steps for restoration. Focus on maintaining communication channels open for critical alerts only. Non urgent discussions should be deferred until the situation stabilizes and standard operating procedures are back in effect.",
+      "reply_to": 0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-TMS-019",
+  "sub_type": "teams_thread",
+  "title": "Coffee machine is fixed",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-general/COL-TMS-019",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-general"
+  },
+  "access_item_ids": [
+    "chan-general"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "omar.haddad",
+      "role": "participant"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "participant"
+    },
+    {
+      "person": "marco.silva",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-04-02T08:35:00+00:00",
+  "updated_at": "2026-04-02T09:17:00+00:00",
+  "event_at": "2026-04-02T09:15:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#general",
+    "team": "Avathon",
+    "message_count": 2,
+    "reply_count": 1
+  }
+}

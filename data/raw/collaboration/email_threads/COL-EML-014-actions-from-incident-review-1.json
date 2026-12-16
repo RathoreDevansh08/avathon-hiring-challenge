@@ -1,0 +1,28 @@
+{
+  "subject": "Actions from incident review #1",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-014",
+  "messages": [
+    {
+      "from": "anna.berg@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example",
+        "kiran.rao@avathon.example"
+      ],
+      "cc": [
+        "omar.haddad@avathon.example"
+      ],
+      "sent_at": "2026-02-06T06:00:00+00:00",
+      "body": "Hi Rahul,\n\nThe team agreed on a clear path forward after the recent operational review. We will focus on improving communication protocols and ensuring all stakeholders are aligned on next steps. This proactive approach aims to prevent similar issues from recurring in the future.\n\nFollowing up on incident review board #1 (COL-MTG-008), the actions are below.\n\nAction: Kiran Rao to add a firmware version panel to GridView SCADA by 2026-02-20\n\nBest regards,\nAnna Berg"
+    },
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "anna.berg@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-02-06T09:00:00+00:00",
+      "body": "Thanks. We also committed to regular follow-up meetings to track progress and address any emerging challenges. By maintaining open dialogue and shared accountability, we can strengthen our internal processes. These changes will support long-term stability and efficiency across all active operations.\n\nRahul Mehta"
+    }
+  ]
+}

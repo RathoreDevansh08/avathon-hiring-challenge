@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-022",
+  "topic": "Laptop refresh",
+  "messages": [
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-04-27T11:20:00+00:00",
+      "text": "The current fleet of devices is nearing the end of its useful life, with several units showing signs of significant wear and performance degradation. Field teams have reported connectivity issues and slow boot times that are impacting daily operations and data collection efficiency across multiple sites.",
+      "reply_to": null
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-04-27T12:00:00+00:00",
+      "text": "We are initiating a phased replacement cycle to ensure continuity without disrupting ongoing monitoring tasks. New hardware will be provisioned with standard security controls and integrated into the existing network infrastructure. Please review the attached guidelines for proper disposal of legacy equipment.",
+      "reply_to": 0
+    }
+  ]
+}

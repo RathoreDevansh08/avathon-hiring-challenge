@@ -1,0 +1,18 @@
+{
+  "subject": "Urgent: North Ridge inverter trips",
+  "mailbox": "mail-gridops",
+  "thread_id": "th-firmware-321",
+  "messages": [
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "r.tanaka@voltix.example"
+      ],
+      "cc": [
+        "anna.berg@avathon.example"
+      ],
+      "sent_at": "2026-02-03T07:55:00+00:00",
+      "body": "Hi Ren,\n\nRen Tanaka, all inverters at North Ridge Solar Park tripped this morning after the overnight Inverter Firmware update. Jonas Weber is on his way to site.\n\nThe on site team reported multiple inverter units tripping offline following a sudden voltage fluctuation on the main grid. This unexpected shutdown has significantly impacted overall energy production and triggered automated alarm protocols. Immediate technical assessment is required to determine the root cause and ensure system stability.\n\nIncident opened on 2026-02-03 at 05:40 UTC.\n\nBest regards,\nRahul Mehta"
+    }
+  ]
+}

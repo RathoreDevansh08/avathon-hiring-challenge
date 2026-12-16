@@ -1,0 +1,50 @@
+{
+  "doc_id": "KNW-CNF-010",
+  "sub_type": "confluence_page",
+  "title": "Brightwater Account Page",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-gridops/KNW-CNF-010",
+  "format": "html",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-gridops"
+  },
+  "access_item_ids": [
+    "cf-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "author"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "contributor"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2025-12-11T10:00:00+00:00",
+  "updated_at": "2026-01-20T10:00:00+00:00",
+  "event_at": "2026-01-20T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "space": "GOPS",
+    "page_path": "/GOPS/Brightwater Account Page",
+    "parent_page_id": null,
+    "labels": [
+      "customer"
+    ]
+  }
+}

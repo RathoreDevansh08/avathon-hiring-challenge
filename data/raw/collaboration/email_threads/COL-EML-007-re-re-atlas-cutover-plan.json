@@ -1,0 +1,19 @@
+{
+  "subject": "RE: RE: Atlas cutover plan",
+  "mailbox": "mail-platform",
+  "thread_id": "th-atlas-cutover",
+  "messages": [
+    {
+      "from": "tomas.lindqvist@avathon.example",
+      "to": [
+        "mei.chen@avathon.example",
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [
+        "rahul.mehta@avathon.example"
+      ],
+      "sent_at": "2026-05-22T11:15:00+00:00",
+      "body": "Hi Mei,\n\nAgreed, Mei. Omar Haddad will reserve the window.\n\nThe team is coordinating to identify a suitable period for the system transition. We need to ensure minimal disruption to daily operations while allowing ample time for testing and validation. Everyone should confirm their availability and potential conflicts with other scheduled tasks to finalize the plan.\n\nDecision: The Atlas backfill runs in the 2026-06-06 to 2026-06-07 maintenance window.\n\nBest regards,\nTomas Lindqvist"
+    }
+  ]
+}

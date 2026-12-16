@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Grid Operations",
+  "channel": "#grid-ops",
+  "thread_id": "COL-TMS-025",
+  "topic": "Night shift snacks",
+  "messages": [
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-06-11T21:30:00+00:00",
+      "text": "The night crew mentioned they will need a restock of the usual mix. Please confirm if the vending area is fully stocked before the next rotation starts. We want to avoid running out of popular items during the quiet hours when the team is on duty.",
+      "reply_to": null
+    },
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-06-11T22:10:00+00:00",
+      "text": "Let us know if any special dietary restrictions apply for the upcoming shift. It helps to have a balanced selection available for everyone. Coordinate with the facilities team to ensure the correct supplies are delivered to the break room on time.",
+      "reply_to": 0
+    }
+  ]
+}

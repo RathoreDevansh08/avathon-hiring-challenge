@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-024",
+  "topic": "Van booking",
+  "messages": [
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-05-19T07:50:00+00:00",
+      "text": "The maintenance team is confirming the logistics for the upcoming site visit. We need to ensure the service vehicle is reserved and ready before the scheduled start time. Please double-check the insurance coverage and driver availability to avoid any last-minute delays in the field.",
+      "reply_to": null
+    },
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-05-19T08:30:00+00:00",
+      "text": "It is important that the van is stocked with the necessary safety gear and basic tools before departure. The dispatch office will handle the fueling arrangements, but the lead technician must verify all equipment is present. Let us know if there are any changes to the itinerary.",
+      "reply_to": 0
+    }
+  ]
+}

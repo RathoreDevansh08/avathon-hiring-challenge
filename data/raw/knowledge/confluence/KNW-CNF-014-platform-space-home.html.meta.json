@@ -1,0 +1,50 @@
+{
+  "doc_id": "KNW-CNF-014",
+  "sub_type": "confluence_page",
+  "title": "Platform Space Home",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/KNW-CNF-014",
+  "format": "html",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "author"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "contributor"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2025-08-22T10:00:00+00:00",
+  "updated_at": "2025-10-01T10:00:00+00:00",
+  "event_at": "2025-10-01T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "space": "PLAT",
+    "page_path": "/PLAT/Platform Space Home",
+    "parent_page_id": null,
+    "labels": [
+      "home"
+    ]
+  }
+}

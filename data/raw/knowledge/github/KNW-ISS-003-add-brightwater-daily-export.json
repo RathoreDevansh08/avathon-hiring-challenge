@@ -1,0 +1,23 @@
+{
+  "repo": "avathon/forecast-engine",
+  "number": 23,
+  "title": "Add Brightwater daily export",
+  "state": "open",
+  "labels": [
+    "enhancement"
+  ],
+  "milestone": null,
+  "author": "kiran.rao",
+  "assignees": [
+    "omar.haddad"
+  ],
+  "created_at": "2026-07-01T11:00:00+00:00",
+  "closed_at": null,
+  "body": "This GitHub issue covers request for a daily customer data export. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.",
+  "comments": [
+    {
+      "author": "omar.haddad",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}
