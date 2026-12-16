@@ -1,0 +1,807 @@
+{
+ "COL-EML-001": {
+  "key": "prose-v1|summarised email thread|opening a renewal conversation with an inverter maintenance vendor",
+  "paragraphs": [
+   "We are preparing to initiate discussions regarding the upcoming service agreement extension with our current inverter maintenance provider. The goal is to ensure continuity of support while exploring potential adjustments to scope and response times. This outreach aims to align expectations before formal negotiations begin.",
+   "Please review the attached draft for tone and clarity before sending. It should emphasize our commitment to reliability and open communication. Once approved, we will schedule a brief introductory call to discuss key performance indicators and any emerging operational needs."
+  ]
+ },
+ "COL-EML-002": {
+  "key": "prose-v1|summarised email thread|a vendor replying to a renewal request and asking about pricing",
+  "paragraphs": [
+   "The vendor confirmed their intent to continue the partnership and acknowledged the renewal request. They expressed appreciation for the ongoing collaboration and highlighted the stability of the current working relationship. This positive tone sets the stage for the upcoming commercial discussions, ensuring both parties remain aligned on their shared operational goals and mutual expectations for the future.",
+   "Regarding the pricing inquiry, the vendor indicated that their standard rate structure remains unchanged. They requested a brief review of the scope to ensure all deliverables are accurately reflected in the final proposal. This approach allows for a transparent negotiation process while maintaining the established service levels and preventing any unexpected adjustments to the overall agreement terms."
+  ]
+ },
+ "COL-EML-003": {
+  "key": "prose-v1|summarised email thread|confirming the outcome of a renewal negotiation with a maintenance vendor",
+  "paragraphs": [
+   "We reached a satisfactory agreement on the extended service terms after several rounds of discussion. The vendor accepted our proposed adjustments to the response time expectations, which was critical for maintaining site reliability during peak operational periods.",
+   "The final terms reflect a balanced approach to cost and service quality. Both parties are satisfied with the resolution, and the updated contract is ready for review and signature. We will proceed with the standard onboarding steps for the new period."
+  ]
+ },
+ "COL-EML-004": {
+  "key": "prose-v1|summarised email thread|recap and open points after a vendor renewal meeting",
+  "paragraphs": [
+   "The meeting closed with consensus on the core service scope, though several operational details remain unresolved. Both sides agreed that the existing framework provides a solid foundation for the upcoming term, but specific performance metrics need further clarification before final signatures are exchanged.",
+   "Action items were assigned to both teams to draft revised annexes addressing the open points. A follow up session is planned for next week to review the proposed language and ensure alignment on all technical and commercial obligations before proceeding to contract execution."
+  ]
+ },
+ "COL-EML-005": {
+  "key": "prose-v1|summarised email thread|planning the cutover from a legacy forecasting service to a new engine",
+  "paragraphs": [
+   "The team is preparing to transition the forecasting workload from the existing legacy service to the new engine. This shift aims to improve accuracy and reduce maintenance overhead. Stakeholders have reviewed the migration plan and confirmed the scope of work required for a smooth handover.",
+   "Validation steps are currently underway to ensure the new system produces consistent results before the final switchover. Any discrepancies identified during this phase will be addressed promptly. The goal is to minimize disruption to downstream operations while maintaining service quality throughout the transition."
+  ]
+ },
+ "COL-EML-006": {
+  "key": "prose-v1|summarised email thread|an engineer replying with concerns about a data backfill",
+  "paragraphs": [
+   "The recent data correction request raised several operational concerns regarding the integrity of existing records. The proposed approach to fill missing intervals could introduce inconsistencies that are difficult to trace later. We need to ensure that any adjustments align with current validation rules before proceeding further.",
+   "Without a clear audit trail, future compliance reviews may flag these changes as anomalies. It is safer to postpone the update until a more robust verification method is established. This will prevent potential downstream issues and maintain confidence in the reported performance metrics across all sites."
+  ]
+ },
+ "COL-EML-007": {
+  "key": "prose-v1|summarised email thread|agreeing a maintenance window for a platform migration",
+  "paragraphs": [
+   "The team is coordinating to identify a suitable period for the system transition. We need to ensure minimal disruption to daily operations while allowing ample time for testing and validation. Everyone should confirm their availability and potential conflicts with other scheduled tasks to finalize the plan.",
+   "Once the window is agreed, we will communicate the details to all stakeholders. This ensures everyone is prepared for the brief downtime required during the migration. Please review the proposed schedule and provide any feedback or concerns before we lock in the final timeline for execution."
+  ]
+ },
+ "COL-EML-008": {
+  "key": "prose-v1|summarised email thread|announcing the retirement date of a legacy forecasting service",
+  "paragraphs": [
+   "We are writing to confirm the upcoming discontinuation of our older weather prediction tool. This service has served the team well for several years but is now being phased out to align with our current operational standards and security requirements. Users should expect a gradual reduction in support as we prepare for the final shutdown.",
+   "The migration to our modern platform is already underway, and most teams have completed the transition. Any remaining dependencies on the legacy system must be addressed promptly to avoid service interruptions. We recommend reviewing all automated workflows and manual reports to ensure full compatibility with the new environment before the retirement date."
+  ]
+ },
+ "COL-EML-009": {
+  "key": "prose-v1|summarised email thread|urgent request to a vendor after inverters tripped at a solar park",
+  "paragraphs": [
+   "The on site team reported multiple inverter units tripping offline following a sudden voltage fluctuation on the main grid. This unexpected shutdown has significantly impacted overall energy production and triggered automated alarm protocols. Immediate technical assessment is required to determine the root cause and ensure system stability.",
+   "We are requesting your urgent support to diagnose the fault codes currently logged across the affected hardware. Please advise on the estimated time for a full recovery and any necessary firmware updates. Our operations team is standing by to coordinate access and provide real time data for your engineers."
+  ]
+ },
+ "COL-EML-010": {
+  "key": "prose-v1|summarised email thread|a vendor acknowledging an urgent fault and promising on-site support",
+  "paragraphs": [
+   "The vendor confirmed receipt of the urgent fault report and expressed immediate concern. They acknowledged the critical nature of the issue and committed to prioritizing the response. This initial message set the tone for a rapid escalation process.",
+   "Following the initial acknowledgement, the vendor outlined their plan for on-site support. They indicated that a qualified technician would be dispatched promptly to resolve the matter. This commitment aimed to restore operational stability as quickly as possible."
+  ]
+ },
+ "COL-EML-011": {
+  "key": "prose-v1|summarised email thread|closing an urgent vendor thread after service was restored",
+  "paragraphs": [
+   "The outage has been fully resolved and all systems are back to normal operation. We appreciate the swift response from the vendor team in diagnosing the root cause. All affected services are now stable, and no further immediate action is required on our end regarding this specific incident.",
+   "Please confirm receipt of this update to close the ticket. We will monitor the system closely over the next few days to ensure stability. If any residual issues arise, we will reopen the case immediately. Thank you for your cooperation and prompt support during this disruption."
+  ]
+ },
+ "COL-EML-012": {
+  "key": "prose-v1|summarised email thread|a software vendor sending a renewed licence for signature",
+  "paragraphs": [
+   "The vendor has issued a renewed licence agreement for our review. This document covers the upcoming term and confirms continued access to the current software suite. Please note that no significant changes were made to the underlying terms or conditions compared to the previous cycle.",
+   "We need to verify the details before sending it back for signature. The legal team has already checked the compliance aspects, but we require final approval from operations. Once signed, the licence will automatically extend without interrupting any active user accounts or scheduled maintenance windows."
+  ]
+ },
+ "COL-EML-013": {
+  "key": "prose-v1|summarised email thread|confirming signature of a software licence",
+  "paragraphs": [
+   "Initial discussions focused on aligning the technical requirements with our current operational workflows. The legal team reviewed the proposed terms to ensure they met internal compliance standards and risk management protocols before proceeding further.",
+   "Final review confirmed that all necessary approvals were in place. Stakeholders agreed that the conditions were acceptable, allowing the document to be moved forward for formal execution and subsequent integration into the procurement records."
+  ]
+ },
+ "COL-EML-014": {
+  "key": "prose-v1|summarised email thread|recap of actions after an incident review",
+  "paragraphs": [
+   "The team agreed on a clear path forward after the recent operational review. We will focus on improving communication protocols and ensuring all stakeholders are aligned on next steps. This proactive approach aims to prevent similar issues from recurring in the future.",
+   "We also committed to regular follow-up meetings to track progress and address any emerging challenges. By maintaining open dialogue and shared accountability, we can strengthen our internal processes. These changes will support long-term stability and efficiency across all active operations."
+  ]
+ },
+ "COL-EML-015": {
+  "key": "prose-v1|summarised email thread|sharing contract audit findings with legal",
+  "paragraphs": [
+   "We are forwarding the latest audit findings for your review. The report highlights several areas where our standard contract templates may not align with current regulatory expectations. Please note that some clauses require immediate attention to ensure we remain compliant with industry standards and avoid potential operational risks.",
+   "Your legal team should focus on the sections detailing liability caps and termination rights. We need your guidance on whether these provisions are sufficient or if they need strengthening. Once you have completed your assessment, we will coordinate with the procurement department to implement any necessary changes across our active agreements."
+  ]
+ },
+ "COL-EML-016": {
+  "key": "prose-v1|summarised email thread|clarifying delivery commitments with a logistics vendor",
+  "paragraphs": [
+   "The initial exchange highlighted a gap between the scheduled shipment windows and our actual receipt capabilities. We requested a clearer outline of the vendor's standard operating procedures for handling delayed or early arrivals. The goal is to align expectations so that both parties understand the consequences of missing an established operational window.",
+   "In response, the logistics partner proposed a revised communication protocol to flag potential disruptions earlier. They emphasized the need for consistent updates during peak periods to avoid last minute adjustments. This ensures that our internal teams can prepare adequately and maintain a steady flow of materials without unnecessary interruptions."
+  ]
+ },
+ "COL-EML-017": {
+  "key": "prose-v1|summarised email thread|a logistics vendor proposing an extension to a second site",
+  "paragraphs": [
+   "The vendor has proposed extending their current logistics arrangement to include an additional facility. This suggestion aims to improve supply chain efficiency and reduce overall transportation costs. We are currently reviewing the operational implications of this expansion to ensure it aligns with our existing infrastructure and strategic goals.",
+   "Initial feedback indicates potential benefits in terms of localized service delivery and reduced lead times. However, we must carefully evaluate the associated risks and resource requirements. A detailed assessment will be conducted to determine the feasibility and long-term viability of this proposed extension before any further commitments are made."
+  ]
+ },
+ "COL-EML-018": {
+  "key": "prose-v1|summarised email thread|telling field service that a logistics amendment is signed",
+  "paragraphs": [
+   "The logistics amendment has been fully executed and is now active. All parties have agreed to the revised delivery windows and site access protocols. This update reflects the latest operational constraints and ensures smoother coordination for upcoming maintenance activities.",
+   "Field service teams should align their scheduling with the new terms immediately. Any previous arrangements are void unless explicitly carried over. Please confirm receipt and adjust your internal planning accordingly to avoid any conflicts or delays in deployment."
+  ]
+ },
+ "COL-EML-019": {
+  "key": "prose-v1|summarised email thread|preparing a quarterly service level review with a customer",
+  "paragraphs": [
+   "The upcoming review aims to assess recent performance against agreed service standards. We will examine response times, resolution quality, and communication frequency. This session provides a forum to discuss any gaps and agree on corrective actions to maintain mutual trust and operational reliability.",
+   "Participants should prepare notes on outstanding incidents and recurring issues. The goal is to identify root causes and define clear next steps. This collaborative approach ensures both parties remain aligned on expectations and can address systemic challenges before they impact broader service delivery or customer satisfaction levels."
+  ]
+ },
+ "COL-EML-020": {
+  "key": "prose-v1|summarised email thread|sending a customer the monthly availability figure",
+  "paragraphs": [
+   "This message provides the latest monthly availability report for your site. The figures reflect total operational time versus scheduled maintenance and unplanned downtime. All data has been verified against our internal monitoring systems to ensure accuracy and consistency with your service level agreement.",
+   "Please review the attached summary for any questions or discrepancies. Our support team remains available to discuss the underlying performance trends or clarify any specific operational events captured during the reporting period. We value your partnership and are committed to maintaining high standards of service delivery."
+  ]
+ },
+ "COL-EML-021": {
+  "key": "prose-v1|summarised email thread|company update on quarterly results",
+  "paragraphs": [
+   "The leadership team has circulated the preliminary overview for the upcoming review cycle. This summary highlights the key operational trends observed across the portfolio. The focus remains on maintaining steady output while addressing minor maintenance delays that affected early reporting periods.",
+   "Stakeholders are encouraged to review the attached notes before the next scheduled call. The discussion will center on strategic adjustments to improve long term performance metrics. Clarification on the revised budget allocations will also be provided to ensure alignment across all departments."
+  ]
+ },
+ "COL-EML-022": {
+  "key": "prose-v1|summarised email thread|next steps on automating contract renewal reminders",
+  "paragraphs": [
+   "The team discussed the current manual process for tracking contract renewals. We agreed that relying on spreadsheets creates significant risk of oversight. Automating these reminders will help ensure timely follow-ups and reduce administrative burden across the operations department.",
+   "Next steps involve mapping out the data sources needed for the new system. We will identify key stakeholders who can provide input on workflow requirements. A prototype is planned for review before any further development begins to ensure alignment with existing operational standards."
+  ]
+ },
+ "COL-EML-023": {
+  "key": "prose-v1|summarised email thread|company update on quarterly results",
+  "paragraphs": [
+   "The recent correspondence outlines the key performance indicators for the latest financial period. Stakeholders reviewed the overall operational efficiency and market positioning. The tone remained professional, focusing on strategic alignment and long term sustainability goals rather than short term fluctuations in the sector.",
+   "Follow up messages addressed specific areas of interest regarding resource allocation and workforce development. Contributors emphasized the importance of maintaining high standards in safety and compliance. The discussion concluded with a consensus on prioritizing innovation in energy storage solutions to support future growth."
+  ]
+ },
+ "COL-EML-024": {
+  "key": "prose-v1|summarised email thread|a technician reporting a turbine stop and repair",
+  "paragraphs": [
+   "The on-site team flagged an unexpected halt during routine monitoring. Initial diagnostics pointed to a mechanical fault in the drivetrain. Safety protocols were triggered immediately, isolating the unit from the grid to prevent further damage. The crew secured the area and began a detailed inspection of the affected components to determine the root cause.",
+   "Preliminary assessments suggest the issue stems from wear in the main bearing assembly. Replacement parts have been requested from the central warehouse. The repair crew will proceed once the components arrive on site. Estimated downtime remains under review, with updates to be shared with operations management as the work progresses."
+  ]
+ },
+ "COL-EML-025": {
+  "key": "prose-v1|summarised email thread|reminding system owners about access reviews",
+  "paragraphs": [
+   "This thread serves as a routine reminder for all system owners to complete their pending access reviews. Timely verification of user permissions is essential to maintain a secure environment and ensure compliance with established internal policies. Please prioritize this task to avoid any potential delays in the broader security audit process.",
+   "Owners are requested to confirm or adjust access rights based on current roles and responsibilities. If any changes are identified, they should be documented and approved promptly. Failure to respond within the designated timeframe may result in automated suspension of non-essential accounts, which could impact daily operational workflows."
+  ]
+ },
+ "COL-EML-026": {
+  "key": "prose-v1|summarised email thread|collecting technician feedback on a mobile app pilot",
+  "paragraphs": [
+   "This thread gathers input from field staff testing the new mobile application. The focus is on usability during site visits, specifically how well the interface handles offline data entry and photo uploads. Early observations suggest some friction when navigating complex forms under varying lighting conditions.",
+   "Responses highlight the need for clearer error messages when connectivity drops. Several users noted that the current layout forces excessive scrolling, which slows down routine inspections. Feedback will inform the next update cycle, prioritizing streamlined workflows and improved load times for critical maintenance tasks."
+  ]
+ },
+ "COL-EML-027": {
+  "key": "prose-v1|summarised email thread|IT reminder that passwords must be rotated",
+  "paragraphs": [
+   "The information technology team has issued a standard reminder regarding the periodic rotation of system access credentials. This routine procedure is designed to maintain the overall security posture of our operational infrastructure and ensure that only authorized personnel retain valid login permissions across all active platforms.",
+   "Staff members are requested to review their individual accounts and update their access details in accordance with the established internal policy. Timely compliance with this requirement helps mitigate potential security risks and supports the organization's broader commitment to maintaining a secure and resilient digital environment for daily business operations."
+  ]
+ },
+ "COL-EML-028": {
+  "key": "prose-v1|summarised email thread|logistics of moving teams to a new office floor",
+  "paragraphs": [
+   "The transition to the new office floor requires careful coordination to minimize disruption to daily operations. Teams will need to relocate their workstations and equipment in phases, ensuring that critical systems remain accessible throughout the process. Communication with all affected staff is essential to clarify timelines and expectations.",
+   "Logistical challenges include managing cable runs, securing appropriate furniture, and verifying network connectivity before each group moves in. A dedicated support team will be available to assist with technical setup and address any immediate issues. Regular updates will be shared to keep everyone informed of progress and next steps."
+  ]
+ },
+ "COL-EML-029": {
+  "key": "prose-v1|summarised email thread|warning staff about a phishing campaign using fake invoices",
+  "paragraphs": [
+   "Recent activity has shown a rise in deceptive messages impersonating our billing department. These communications often contain links to fraudulent payment portals designed to harvest sensitive credentials. Staff should treat any unexpected financial request with immediate suspicion and verify details through established internal channels before responding.",
+   "To protect our systems, please avoid clicking attachments or links in unsolicited messages. If you encounter such communications, forward them to the security team for analysis. This proactive approach helps us identify threats early and ensures that our operational data remains secure against evolving cyber risks."
+  ]
+ },
+ "COL-EML-030": {
+  "key": "prose-v1|summarised email thread|inviting technicians to a safety training course",
+  "paragraphs": [
+   "The team is preparing to schedule a mandatory safety refresher for all field technicians. This initiative aims to reinforce best practices and ensure everyone is fully aligned with current operational standards before the next phase of site work begins. Participation is strongly encouraged to maintain a safe working environment.",
+   "Please confirm your availability by the end of the week so we can finalize the roster and arrange necessary equipment. The session will cover essential protocols and emergency response procedures. Your prompt response helps us coordinate the training effectively and avoid any last-minute scheduling conflicts across the different sites."
+  ]
+ },
+ "COL-EML-031": {
+  "key": "prose-v1|summarised email thread|changes to the company travel and expenses policy",
+  "paragraphs": [
+   "The recent shift in travel guidelines aims to align spending with current operational needs. This update reflects a broader effort to manage costs more effectively while maintaining flexibility for essential site visits. The new framework emphasizes pre-approval processes to ensure transparency and accountability across all regional teams.",
+   "Colleagues are encouraged to review the revised standards before booking upcoming journeys. This change supports a more consistent approach to expense reporting and reduces administrative overhead. The goal is to streamline workflows without compromising the ability of staff to perform their field duties efficiently."
+  ]
+ },
+ "COL-EML-032": {
+  "key": "prose-v1|summarised email thread|an accounts payable query about a vendor invoice",
+  "paragraphs": [
+   "The initial message flagged a discrepancy between the received invoice and the approved purchase order. The sender requested a detailed breakdown of line items to verify that all charges aligned with the agreed scope of work. This step was necessary to ensure accurate coding for financial reporting purposes.",
+   "The recipient responded by attaching a revised statement that clarified the previously ambiguous entries. They noted that certain adjustments had been made due to changes in material costs. The sender confirmed that the updated figures now matched the internal records and closed the query accordingly."
+  ]
+ },
+ "COL-EML-033": {
+  "key": "prose-v1|summarised email thread|an analyst asking to swap a weekend shift",
+  "paragraphs": [
+   "The analyst requested a change to their scheduled weekend duty due to a personal commitment that arose unexpectedly. They proposed swapping their shift with a colleague who has expressed availability for that period. The request aligns with standard operational procedures for managing on-call rotations during non-business hours.",
+   "The supervisor reviewed the proposed schedule adjustment to ensure adequate coverage for monitoring tasks. They confirmed that no critical maintenance windows overlap with the requested change. The final approval was granted once both parties agreed on the new arrangement, ensuring continuity of service without compromising safety protocols."
+  ]
+ },
+ "COL-EML-034": {
+  "key": "prose-v1|summarised email thread|summary of a product release for the platform team",
+  "paragraphs": [
+   "The platform team has finalized the latest release, focusing on improved stability and streamlined user workflows. This update addresses several long-standing issues reported by internal stakeholders, ensuring a smoother experience for all users interacting with the core system components.",
+   "Feedback from early testing indicates positive reception, with particular praise for the enhanced interface clarity. The team will continue monitoring performance metrics closely to identify any emerging challenges. Future iterations will build upon this foundation, prioritizing further efficiency gains and broader feature availability."
+  ]
+ },
+ "COL-EML-035": {
+  "key": "prose-v1|summarised email thread|collecting summer holiday plans to plan cover",
+  "paragraphs": [
+   "The team lead sent out a reminder asking for updates on upcoming leave. Many staff members opted for extended breaks during the warmest months. This has created a heavier load on those staying behind. We need to ensure adequate coverage to maintain standard operational routines.",
+   "A few colleagues have already submitted their dates, while others are still finalising their plans. It is crucial to know exactly who will be available each week. This will help us allocate on-site duties fairly. Keeping a clear overview prevents any unexpected gaps in daily supervision."
+  ]
+ },
+ "COL-EML-036": {
+  "key": "prose-v1|summarised email thread|results of a warehouse stock count",
+  "paragraphs": [
+   "The recent inventory review confirmed that physical stock levels align closely with recorded data. Minor discrepancies were identified in fast-moving items, likely due to timing differences between receiving and system updates. No significant shortages or unrecorded assets were found during the physical verification process across all storage zones.",
+   "Corrective actions have been initiated to address small variances and improve counting accuracy for future cycles. Staff were reminded to update the digital ledger immediately after each transaction. The overall condition of stored goods remains acceptable, with no signs of damage or deterioration requiring immediate disposal or repair intervention."
+  ]
+ },
+ "COL-EML-037": {
+  "key": "prose-v1|summarised email thread|handover notes between on-call engineers",
+  "paragraphs": [
+   "This thread covers the transition of duties from the evening shift to the early morning team. The outgoing on-call engineer noted that the turbine array is running normally, though one unit was temporarily flagged for routine maintenance. No immediate issues require escalation, but the team should monitor the grid connection status closely during the handover period.",
+   "The incoming engineer confirmed receipt of the shift log and acknowledged the pending maintenance tasks. They will continue to observe the system performance and ensure all communication channels remain active. Any deviations from expected operational parameters should be documented immediately and reported to the supervisory team for further review and coordination."
+  ]
+ },
+ "COL-EML-038": {
+  "key": "prose-v1|summarised email thread|request for access to an operations dashboard",
+  "paragraphs": [
+   "The initial inquiry requested temporary access to the monitoring interface for routine oversight. The requester noted that current permissions did not allow viewing real time performance data, which was necessary for completing the scheduled operational review and ensuring compliance with internal reporting standards.",
+   "A subsequent reply confirmed that the request was under review by the security team. Additional authentication steps were required before granting the necessary read only credentials. The requester was advised to provide further justification regarding the scope of data needed to expedite the approval process."
+  ]
+ },
+ "COL-EML-039": {
+  "key": "prose-v1|summarised email thread|kicking off next year's budget planning",
+  "paragraphs": [
+   "This thread marks the formal start of the upcoming fiscal planning cycle. Team leads are requested to review their current operational assumptions and identify any significant shifts in resource needs. Early alignment is critical to ensure that our strategic goals remain consistent across all departments before detailed allocations are finalized.",
+   "Please prepare concise summaries highlighting potential risks and expected growth areas. Focus on qualitative insights rather than preliminary estimates, as detailed financial modeling will follow in subsequent stages. Your input will help shape a robust framework that supports sustainable operations and long-term stability throughout the coming year."
+  ]
+ },
+ "COL-EML-040": {
+  "key": "prose-v1|summarised email thread|logistics for a team offsite",
+  "paragraphs": [
+   "The team is coordinating travel arrangements for the upcoming offsite. Several participants have requested early arrival to prepare for the first day sessions. The logistics team is reviewing available options and will confirm details shortly.",
+   "Catering preferences are being collected to ensure dietary needs are met. The venue has been reserved, and access instructions will be shared once final headcounts are confirmed. All updates will be posted in the shared workspace."
+  ]
+ },
+ "COL-EML-041": {
+  "key": "prose-v1|summarised email thread|refreshing the standard non-disclosure template",
+  "paragraphs": [
+   "The current non-disclosure agreement has become outdated due to evolving operational practices and regulatory shifts. Stakeholders have requested a streamlined version that reduces legal complexity while maintaining robust protection for sensitive technical and commercial data across all active sites.",
+   "This revision aims to simplify the language for easier adoption by field teams and partners. The updated template will align with broader corporate standards, ensuring consistency in how confidential information is handled and reducing the administrative burden associated with onboarding new collaborators."
+  ]
+ },
+ "COL-MTG-001": {
+  "key": "prose-v1|meeting summary|first meeting with a vendor about renewing a maintenance agreement",
+  "paragraphs": [
+   "The session opened with a brief review of the current service scope and any unresolved issues from the previous term. Both parties agreed on the need for clearer communication channels and more predictable response times to prevent future operational disruptions at the site.",
+   "The discussion then shifted toward potential contract extensions, with an emphasis on aligning service levels with upcoming maintenance cycles. A follow-up meeting was scheduled to address specific technical requirements and finalize the proposed terms for the next phase of collaboration."
+  ]
+ },
+ "COL-MTG-002": {
+  "key": "prose-v1|meeting summary|second vendor renewal meeting reviewing a proposal",
+  "paragraphs": [
+   "The session focused on evaluating the current service agreement against emerging operational needs. Participants reviewed the proposed terms with an emphasis on maintaining service continuity while addressing recent performance gaps. The discussion highlighted the importance of aligning contractual obligations with long term strategic objectives for the renewable energy portfolio.",
+   "Key concerns included the scope of maintenance responsibilities and the clarity of escalation procedures. Attendees agreed that further clarification was needed before proceeding to final approval. The next steps involve circulating revised draft language to stakeholders for detailed feedback and potential negotiation sessions to resolve outstanding discrepancies."
+  ]
+ },
+ "COL-MTG-003": {
+  "key": "prose-v1|meeting summary|final vendor renewal meeting agreeing terms",
+  "paragraphs": [
+   "The session focused on aligning expectations for the upcoming service period, with both parties emphasizing the importance of maintaining continuity in technical support and operational oversight. Discussions centered on clarifying deliverables and ensuring that all service levels remain consistent with previously established standards to avoid any disruptions during the transition phase.",
+   "Agreement was reached on the core terms governing the extended arrangement, including clear communication protocols for issue escalation and periodic performance reviews. Both sides confirmed their commitment to a collaborative approach, prioritizing transparency and mutual accountability to ensure the partnership remains effective and responsive to evolving operational needs throughout the term."
+  ]
+ },
+ "COL-MTG-004": {
+  "key": "prose-v1|meeting summary|kick-off of a forecasting migration project",
+  "paragraphs": [
+   "The team convened to align on the strategic shift toward a modernized forecasting platform. This transition aims to enhance predictive accuracy and streamline operational workflows. Initial discussions focused on identifying current bottlenecks and establishing clear objectives for the upcoming implementation phase.",
+   "Participants reviewed the high-level scope and agreed on a phased approach to minimize disruption. Key stakeholders emphasized the importance of data integrity and user adoption during the rollout. Next steps involve defining detailed requirements and scheduling follow-up sessions to finalize the project timeline."
+  ]
+ },
+ "COL-MTG-005": {
+  "key": "prose-v1|meeting summary|progress review of a forecasting migration",
+  "paragraphs": [
+   "The team reviewed the current status of the forecasting system migration. Key focus areas included data integrity checks and model validation steps. Stakeholders discussed the timeline for completing the transition without impacting operational planning. Everyone agreed on the need for clear communication during this phase.",
+   "Next steps involve finalizing the test environment setup and scheduling additional training sessions. The group emphasized the importance of documenting lessons learned for future reference. A follow-up meeting will be arranged to address remaining concerns and ensure alignment across all departments involved in the project."
+  ]
+ },
+ "COL-MTG-006": {
+  "key": "prose-v1|meeting summary|readiness review before a go-live",
+  "paragraphs": [
+   "The team gathered to assess current operational readiness ahead of the upcoming transition. Participants reviewed key dependencies and confirmed that core systems are functioning as expected. Focus areas included verifying data integrity and ensuring all support channels are fully staffed and prepared for the launch.",
+   "Several outstanding items were identified during the discussion, primarily related to minor configuration adjustments. These tasks have been assigned with clear ownership and timelines. The group agreed to maintain regular check-ins to monitor progress and resolve any emerging issues before the official start date."
+  ]
+ },
+ "COL-MTG-007": {
+  "key": "prose-v1|meeting summary|post go-live review of a forecasting migration",
+  "paragraphs": [
+   "The team convened to evaluate the transition period following the switch to the new forecasting platform. Discussions focused on how the migration affected daily operations and the initial user experience. Participants shared observations regarding system stability and the ease of accessing updated data during this critical phase of implementation.",
+   "Feedback highlighted both the smooth elements of the rollout and areas requiring further attention. The group emphasized the importance of monitoring ongoing performance to ensure long-term reliability. Action items were assigned to address minor integration issues and to refine training materials for staff who are still adjusting to the new interface."
+  ]
+ },
+ "COL-MTG-008": {
+  "key": "prose-v1|meeting summary|first review of a solar park outage",
+  "paragraphs": [
+   "The team gathered to discuss the recent service interruption at the solar facility. The primary goal was to understand the sequence of events leading up to the shutdown and identify any contributing factors. Participants reviewed initial telemetry logs and field reports to establish a clear timeline of the incident.",
+   "Discussion focused on the operational impact and immediate response actions taken by on-site staff. The group agreed to prioritize a detailed root cause analysis to prevent similar disruptions in the future. Next steps include coordinating with engineering and preparing a comprehensive incident review document."
+  ]
+ },
+ "COL-MTG-009": {
+  "key": "prose-v1|meeting summary|reviewing the firmware update process",
+  "paragraphs": [
+   "The team gathered to discuss the current workflow for rolling out firmware updates across various field assets. Participants highlighted the need for clearer communication channels between engineering and operations to ensure smooth transitions. The focus remained on reducing manual intervention and improving overall system reliability during these critical maintenance windows.",
+   "Discussion centered on potential bottlenecks in the approval process and the importance of thorough testing before deployment. Several suggestions were made regarding documentation standards and training for on-site staff. The group agreed to establish a more structured review cycle to minimize risks and ensure consistent performance across all managed sites."
+  ]
+ },
+ "COL-MTG-010": {
+  "key": "prose-v1|meeting summary|closing out an incident review",
+  "paragraphs": [
+   "The session focused on finalizing the root cause analysis for the recent operational disruption. Participants reviewed the sequence of events and confirmed the corrective actions already initiated. The discussion emphasized the importance of clear communication channels during critical phases to prevent similar issues from recurring in future operations.",
+   "All outstanding action items have been assigned to responsible teams with defined timelines for completion. The group agreed to monitor progress closely and report any deviations promptly. This closure ensures accountability and reinforces the commitment to continuous improvement in our safety and performance standards."
+  ]
+ },
+ "COL-MTG-011": {
+  "key": "prose-v1|meeting summary|first review of a mobile app pilot",
+  "paragraphs": [
+   "The session opened with a brief overview of the pilot scope, focusing on user adoption across field teams. Initial feedback highlighted several friction points in the interface, particularly regarding offline data synchronization. Participants expressed a mixed view on the current workflow, noting that while the core features functioned as intended, navigation remained cumbersome for daily operational tasks.",
+   "Discussion then shifted toward potential improvements and next steps. The team agreed to prioritize simplifying the onboarding process and refining the dashboard layout to enhance usability. Action items were assigned to address these gaps before the next review cycle. Overall sentiment remained cautiously optimistic, with stakeholders committed to iterating on the design based on direct user input."
+  ]
+ },
+ "COL-MTG-012": {
+  "key": "prose-v1|meeting summary|second review of a mobile app pilot",
+  "paragraphs": [
+   "The team gathered to evaluate the initial performance of the mobile application following its launch. Early feedback indicated mixed results regarding user adoption and interface usability. Participants discussed the primary obstacles encountered during the setup phase and identified several areas where the current design could be improved to better serve end users.",
+   "Key discussion points focused on streamlining the onboarding process and enhancing overall system stability. The group agreed that further testing is required before proceeding with broader deployment. Action items were assigned to address critical bugs and refine the user experience based on the insights collected from this second review cycle."
+  ]
+ },
+ "COL-MTG-013": {
+  "key": "prose-v1|meeting summary|go/no-go for a mobile app rollout",
+  "paragraphs": [
+   "This session assessed whether the mobile application is ready for broader user access. The team reviewed recent testing cycles, focusing on stability, user interface clarity, and data synchronization performance. Several minor issues were noted but deemed manageable without delaying the overall release timeline.",
+   "Stakeholders discussed potential risks related to server capacity and customer support readiness. While concerns were raised about peak load handling, the technical team confirmed that scaling protocols are in place. The group agreed to proceed with the rollout, pending final sign-off on security compliance checks."
+  ]
+ },
+ "COL-MTG-014": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about shift handover and scada alarms",
+  "paragraphs": [
+   "The team reviewed recent handover notes to identify gaps in communication between shifts. Several recurring issues were noted regarding alarm fatigue and delayed responses to minor system fluctuations. Participants agreed that clearer documentation is needed to ensure continuity and reduce the risk of overlooked operational anomalies during transition periods.",
+   "Discussion focused on improving the clarity of scada alarm messages to help operators prioritize actions more effectively. There was consensus that simplifying the interface and reducing noise would improve overall situational awareness. Action items were assigned to refine the alarm configuration and update standard operating procedures accordingly."
+  ]
+ },
+ "COL-MTG-015": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about north ridge recovery",
+  "paragraphs": [
+   "The team gathered to discuss the ongoing recovery efforts following the recent operational setback. Attention focused on restoring normal workflow and ensuring all field personnel followed updated safety protocols. Stakeholders reviewed the current status of equipment and discussed the next steps for full site readiness.",
+   "Participants emphasized the importance of clear communication across all departments to prevent similar issues in the future. The meeting concluded with a shared commitment to maintain high standards of performance and to address any emerging concerns promptly during the upcoming operational period."
+  ]
+ },
+ "COL-MTG-016": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about alarm noise",
+  "paragraphs": [
+   "The team reviewed recent feedback regarding persistent alarm tones in the control room. Operators noted that frequent alerts during routine checks caused distraction and fatigue. Several suggestions were made to adjust volume levels and prioritize critical signals to improve overall workflow efficiency.",
+   "Action items were assigned to update the alert configuration settings. The goal is to reduce non-essential noise while maintaining full visibility of important system events. A follow-up session will evaluate the changes and gather additional input from on-site staff to ensure the adjustments meet operational needs."
+  ]
+ },
+ "COL-MTG-017": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about february kpis",
+  "paragraphs": [
+   "The team reviewed recent operational trends to identify areas requiring immediate attention. Several workflows showed inconsistent performance, prompting a discussion on resource allocation and process standardization across different sites.",
+   "Participants agreed on a plan to streamline communication channels and reduce delays in reporting. The focus will shift toward proactive monitoring to ensure smoother transitions between shifts and improved overall efficiency."
+  ]
+ },
+ "COL-MTG-018": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about outage sop v2",
+  "paragraphs": [
+   "The team reviewed the updated standard operating procedures for managing power outages. Focus was placed on clarifying communication protocols between field technicians and control room staff. Several ambiguities in the previous version were identified and resolved to ensure consistent response times during unexpected grid interruptions.",
+   "Discussion also covered the integration of new diagnostic tools into the existing workflow. Operators expressed concerns about the learning curve associated with these changes. Agreed action items include scheduling targeted training sessions and updating the internal knowledge base to reflect the revised step-by-step instructions for all relevant personnel."
+  ]
+ },
+ "COL-MTG-019": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about lakeside maintenance",
+  "paragraphs": [
+   "The team reviewed recent field reports noting increased wear on shoreline access points. Several crew members flagged recurring issues with equipment handling in variable weather conditions. We discussed the need for clearer communication between on-site supervisors and the central coordination desk to streamline response times.",
+   "Discussions centered on improving preventive maintenance cycles to reduce unexpected downtime. The group agreed that standardizing inspection checklists would help ensure consistency across all shifts. Next steps include drafting updated protocols and scheduling a brief training session for incoming personnel to align on best practices."
+  ]
+ },
+ "COL-MTG-020": {
+  "key": "prose-v1|meeting summary|weekly operations meeting about atlas readiness for grid ops",
+  "paragraphs": [
+   "The team reviewed current progress toward full operational readiness, focusing on alignment between engineering outputs and grid integration requirements. Key discussion points included validation of control logic, coordination with external partners, and confirmation that all internal dependencies are being tracked consistently across workstreams.",
+   "Action items were assigned to close remaining gaps before the next milestone. Participants emphasized the need for tighter communication loops between field teams and central operations to ensure timely feedback. The next check-in will assess closure status and confirm readiness for final sign-off."
+  ]
+ },
+ "COL-TMS-001": {
+  "key": "prose-v1|Teams chat thread|debating a notice clause in a vendor contract",
+  "paragraphs": [
+   "The current draft requires a lengthy advance warning before we can terminate for convenience. Legal feels this creates too much risk if a supplier stops performing to standard. We need to tighten that period so we can act quickly without triggering heavy penalties.",
+   "Counterparties often push back on short notice windows, claiming they require time to wind down operations. We should propose a middle ground that protects our operational flexibility while still giving the vendor a fair chance to transition their staff and resources."
+  ]
+ },
+ "COL-TMS-002": {
+  "key": "prose-v1|Teams chat thread|frustration about renewal dates tracked in spreadsheets",
+  "paragraphs": [
+   "The current tracking method feels increasingly fragile. We keep losing sight of critical renewal windows because the information is scattered across multiple tabs. It is becoming difficult to verify accuracy without manually cross-referencing every single entry. This lack of centralization is creating unnecessary stress for the team every time a deadline approaches.",
+   "We need a more reliable way to monitor these timelines. Relying on static lists is not sustainable as our portfolio grows. The constant back-and-forth to confirm dates is eating into valuable time that should be spent on actual operations. A streamlined process would help us stay proactive rather than reactive when these important milestones come up."
+  ]
+ },
+ "COL-TMS-003": {
+  "key": "prose-v1|Teams chat thread|engineers agreeing the lead time for automated reminders",
+  "paragraphs": [
+   "The team discussed how current manual follow-ups create unnecessary delays in the workflow. Several members noted that inconsistent timing leads to missed deadlines and increased administrative overhead. Agreeing on a standardized automated approach seems like the most practical next step to reduce friction and improve overall operational efficiency.",
+   "We should aim for a balance that gives stakeholders enough time to prepare without feeling rushed. Setting the reminder interval too short might cause panic, while too long could result in forgotten tasks. We need to find a middle ground that feels natural and supports a steady, predictable pace for everyone involved in the process."
+  ]
+ },
+ "COL-TMS-004": {
+  "key": "prose-v1|Teams chat thread|checking how many operator seats a software licence includes",
+  "paragraphs": [
+   "We need to clarify the current licensing terms before expanding our operations team. The existing agreement does not clearly state the total number of active operator seats permitted under the current tier. This ambiguity is causing confusion during onboarding and could lead to compliance issues if we exceed the allowed usage limits.",
+   "Please review the contract documentation to identify the exact seat allocation. We must ensure our internal records match the vendor\u2019s specifications to avoid unexpected renewal costs or service interruptions. Once confirmed, we can proceed with the necessary administrative updates for new staff members joining the control room."
+  ]
+ },
+ "COL-TMS-005": {
+  "key": "prose-v1|Teams chat thread|operators asking for more licensed seats",
+  "paragraphs": [
+   "The field team is requesting additional access to the monitoring platform. Current capacity limits are slowing down routine checks and delaying necessary updates. We need to review the existing allocation to ensure everyone has the tools required for daily operations without bottlenecks.",
+   "Please confirm if the current license tier supports the expanded user base. If not, we should prepare a brief justification for the procurement team. Keeping the workflow smooth is essential for maintaining service levels and meeting our internal performance targets this quarter."
+  ]
+ },
+ "COL-TMS-006": {
+  "key": "prose-v1|Teams chat thread|engineers discussing the model retraining schedule",
+  "paragraphs": [
+   "The team is reviewing the upcoming retraining cycle to ensure alignment with current operational needs. We need to confirm that the data pipelines are stable before initiating the next phase. Early coordination helps prevent unexpected delays in the deployment process.",
+   "Feedback from field operations suggests that the current model performance remains solid. However, we should monitor for any drift indicators before the next scheduled update. Keeping communication open ensures everyone stays informed about the progress and potential adjustments."
+  ]
+ },
+ "COL-TMS-007": {
+  "key": "prose-v1|Teams chat thread|celebrating results of a parallel run",
+  "paragraphs": [
+   "The team gathered to review the final outputs from the recent parallel run. Everyone expressed genuine relief and pride after weeks of intense coordination and troubleshooting. The atmosphere was light and celebratory, with many sharing brief anecdotes about the challenges overcome during the final phase of the exercise.",
+   "We agreed that the successful completion marks a significant milestone for the group. The focus now shifts to documenting lessons learned and preparing for the next stage of the rollout. Several members mentioned how the collaborative effort strengthened internal workflows and improved overall confidence in the system's stability."
+  ]
+ },
+ "COL-TMS-008": {
+  "key": "prose-v1|Teams chat thread|live coordination during a site outage",
+  "paragraphs": [
+   "We are currently monitoring the live status of the affected equipment while awaiting a clear signal from the field team. Please keep your updates brief and focused on immediate operational impacts. Avoid sharing speculative details until the technical lead confirms the root cause of the interruption.",
+   "Once the initial triage is complete, we will coordinate the next steps for restoration. Focus on maintaining communication channels open for critical alerts only. Non urgent discussions should be deferred until the situation stabilizes and standard operating procedures are back in effect."
+  ]
+ },
+ "COL-TMS-009": {
+  "key": "prose-v1|Teams chat thread|discussing when to escalate outages",
+  "paragraphs": [
+   "We need to clarify the exact moment an outage should be escalated. Currently, the team waits for customer complaints to trigger the next step. This passive approach often delays critical response times. We should define objective thresholds based on system health indicators instead of relying on external feedback to determine when to act.",
+   "Proposing a clearer escalation path would help standardize our response. If the primary cooling system fails, we should immediately notify the on call lead. This removes ambiguity and ensures consistent handling. Let us agree on a simple checklist that guides operators through the decision process without needing individual judgment calls during high stress periods."
+  ]
+ },
+ "COL-TMS-010": {
+  "key": "prose-v1|Teams chat thread|technicians asking how long the app works without signal",
+  "paragraphs": [
+   "Several field technicians are asking about offline capabilities for the mobile application. They want to know if data entry remains functional when signal coverage is poor in remote areas. Clarification is needed on how long the app can store records locally before requiring a connection to sync with the central system.",
+   "The response should address the expected duration of offline operation and the limits of local data caching. It is important to set clear expectations regarding when a stable connection is necessary for final submissions. This will help plan field visits and reduce frustration during extended periods without network access."
+  ]
+ },
+ "COL-TMS-011": {
+  "key": "prose-v1|Teams chat thread|announcing when a mobile app reaches all technicians",
+  "paragraphs": [
+   "Rollout of the latest field application update is now complete across all operational zones. Every technician has verified successful installation on their assigned devices. Quality checks confirmed that diagnostic tools sync correctly with central systems before the start of each shift.",
+   "Support teams reported no critical issues during the initial deployment window. User feedback has been positive, highlighting improved navigation and faster data entry. We will monitor system performance over the next few days to ensure stability continues before closing this rollout phase."
+  ]
+ },
+ "COL-TMS-012": {
+  "key": "prose-v1|Teams chat thread|a technician reporting lost edits after syncing",
+  "paragraphs": [
+   "Just finished a full sync cycle on the field terminal, but it looks like several recent adjustments to the turbine maintenance logs have vanished completely. I double-checked the local cache and the cloud backup, yet the changes simply are not present in either location. This is quite worrying given the critical nature of the data involved.",
+   "I have tried reverting to the previous version, but that only restored the older entries, not the new updates. Could someone from the support team look into this immediately? We need to figure out where the data went and ensure it does not happen again during the next scheduled maintenance window."
+  ]
+ },
+ "COL-TMS-013": {
+  "key": "prose-v1|Teams chat thread|operators noticing a missed availability target",
+  "paragraphs": [
+   "The team noticed a gap in the recent availability metrics during the morning review. We are currently investigating the root cause to understand why the system did not meet the expected uptime threshold. Initial checks suggest a temporary issue with the monitoring interface rather than a physical fault.",
+   "We need to coordinate with the maintenance crew to verify the site status. Please ensure that all relevant logs are archived before the next reporting cycle. This will help us document the incident accurately and prevent similar discrepancies in future performance reviews."
+  ]
+ },
+ "COL-TMS-014": {
+  "key": "prose-v1|Teams chat thread|a follow-up message in an incident thread the next morning",
+  "paragraphs": [
+   "Following up on yesterday's outage, the team agrees that the root cause was a configuration drift in the monitoring stack. We need to review the change control process to prevent similar issues. Please confirm if your team has updated their local dashboards to reflect the new alert thresholds.",
+   "The incident report is now ready for internal review. We will schedule a post-mortem session to discuss lessons learned and action items. Focus on improving communication protocols during high-load periods. Let us know if you have any additional insights or concerns before the meeting."
+  ]
+ },
+ "COL-TMS-015": {
+  "key": "prose-v1|Teams chat thread|announcing a demo of a new internal tool",
+  "paragraphs": [
+   "We are excited to share the upcoming demonstration of our new internal utility. This tool is designed to streamline how we handle daily operational tasks and improve overall team efficiency. It has been in development for a while and is now ready for a live preview with interested colleagues.",
+   "Please tune in to see how the interface handles common workflows and what kind of automation is available. We will walk through the main features and answer questions about its potential impact on current processes. Your feedback after the session will help us refine the tool before a broader rollout."
+  ]
+ },
+ "COL-TMS-016": {
+  "key": "prose-v1|Teams chat thread|colleagues planning a team lunch",
+  "paragraphs": [
+   "The group chat is buzzing with suggestions for where to eat this week. Most people seem keen to try a new spot nearby rather than sticking to the usual favorites. A few voices are pushing for a casual setting where we can actually talk and relax after a long stretch of busy work.",
+   "Someone just posted a few options to narrow down the choices. The general consensus is forming around a place that offers a good mix of vegetarian and meat options. We are hoping to lock in a time soon so the reservation does not slip away. Keep an eye out for the final vote later today."
+  ]
+ },
+ "COL-TMS-017": {
+  "key": "prose-v1|Teams chat thread|a birthday celebration in the office kitchen",
+  "paragraphs": [
+   "The kitchen filled with the smell of fresh coffee and frosting as colleagues gathered around the counter. Laughter echoed off the tiled walls, creating a warm atmosphere that felt distinct from the usual operational hum. Small conversations overlapped, highlighting a moment of genuine connection away from the workstations.",
+   "A simple card was passed around, collecting well-wishes without any formal ceremony. The shared moment served as a brief pause in the daily routine, allowing the team to reconnect on a personal level. Such informal interactions often help maintain morale and a sense of community within the group."
+  ]
+ },
+ "COL-TMS-018": {
+  "key": "prose-v1|Teams chat thread|a closed parking garage and alternatives",
+  "paragraphs": [
+   "The main access point is currently unavailable due to ongoing maintenance. Staff should expect delays while navigating around the restricted zone. Please use the designated overflow areas to avoid congestion near the primary entrance. This temporary closure ensures safety for all personnel and visitors.",
+   "Alternative routes have been marked with clear signage to guide traffic efficiently. Teams may need to adjust their arrival times slightly to accommodate the new flow. Communication is key during this period, so keep updates current. We appreciate your patience and cooperation as we restore normal operations."
+  ]
+ },
+ "COL-TMS-019": {
+  "key": "prose-v1|Teams chat thread|a repaired coffee machine",
+  "paragraphs": [
+   "The maintenance team confirmed the coffee machine is back online after a quick fix. It had been clogged for a while, so we are glad it is working again. No one should need to brew in the hallway anymore. Please let us know if you spot any leaks or strange noises during the next few days.",
+   "Thanks for the prompt response on this one. The downtime was short, which is good for everyone. We will keep an eye on the water pressure to avoid similar issues later. If you have any spare filters, please drop them in the supply cabinet for the rest of the group."
+  ]
+ },
+ "COL-TMS-020": {
+  "key": "prose-v1|Teams chat thread|forming teams for an internal hackathon",
+  "paragraphs": [
+   "We are currently organizing the internal hackathon and need to finalize team compositions before the next sync. Please review your available skills and indicate which tracks align best with your current workload. Collaboration across departments is encouraged to foster diverse perspectives and innovative solutions for our upcoming initiatives.",
+   "Remember that team sizes should remain balanced to ensure everyone gets a meaningful role. Reach out to your proposed teammates directly to confirm their availability and shared interests. This will help us avoid scheduling conflicts and ensure a smooth start to the collaborative effort ahead of the official kickoff."
+  ]
+ },
+ "COL-TMS-021": {
+  "key": "prose-v1|Teams chat thread|a flaky continuous integration pipeline",
+  "paragraphs": [
+   "The build environment has been unstable again, causing intermittent failures that do not appear in local testing. We need to investigate whether the issue stems from resource contention or network latency within the isolated container. Please share any recent logs or configuration changes that might correlate with these sporadic crashes, as this is blocking everyone downstream and slowing down our release cadence significantly today.",
+   "We should prioritize stabilizing the pipeline before adding new features to the test suite. It is frustrating to see valid code rejected due to infrastructure flakiness rather than actual bugs. A quick review of the service dependencies and timeout settings might reveal the root cause. Let us coordinate on a fix so we can restore confidence in the automated checks and prevent further delays for the broader engineering team."
+  ]
+ },
+ "COL-TMS-022": {
+  "key": "prose-v1|Teams chat thread|a laptop hardware refresh",
+  "paragraphs": [
+   "The current fleet of devices is nearing the end of its useful life, with several units showing signs of significant wear and performance degradation. Field teams have reported connectivity issues and slow boot times that are impacting daily operations and data collection efficiency across multiple sites.",
+   "We are initiating a phased replacement cycle to ensure continuity without disrupting ongoing monitoring tasks. New hardware will be provisioned with standard security controls and integrated into the existing network infrastructure. Please review the attached guidelines for proper disposal of legacy equipment."
+  ]
+ },
+ "COL-TMS-023": {
+  "key": "prose-v1|Teams chat thread|bad weather affecting site visits",
+  "paragraphs": [
+   "The recent storm has made travel to the field extremely difficult for our technical teams. Several scheduled inspections are now at risk of being delayed due to unsafe road conditions. We are closely monitoring the weather forecasts to determine when it is safe for crews to resume on-site activities without compromising their safety.",
+   "Operations are shifting focus to remote diagnostics while waiting for the weather to clear. Staff are reviewing available data to identify any potential issues that can be addressed virtually. We will provide updated timelines once conditions improve and full access to the site becomes feasible for physical assessments."
+  ]
+ },
+ "COL-TMS-024": {
+  "key": "prose-v1|Teams chat thread|booking a service van",
+  "paragraphs": [
+   "The maintenance team is confirming the logistics for the upcoming site visit. We need to ensure the service vehicle is reserved and ready before the scheduled start time. Please double-check the insurance coverage and driver availability to avoid any last-minute delays in the field.",
+   "It is important that the van is stocked with the necessary safety gear and basic tools before departure. The dispatch office will handle the fueling arrangements, but the lead technician must verify all equipment is present. Let us know if there are any changes to the itinerary."
+  ]
+ },
+ "COL-TMS-025": {
+  "key": "prose-v1|Teams chat thread|snacks for the night shift",
+  "paragraphs": [
+   "The night crew mentioned they will need a restock of the usual mix. Please confirm if the vending area is fully stocked before the next rotation starts. We want to avoid running out of popular items during the quiet hours when the team is on duty.",
+   "Let us know if any special dietary restrictions apply for the upcoming shift. It helps to have a balanced selection available for everyone. Coordinate with the facilities team to ensure the correct supplies are delivered to the break room on time."
+  ]
+ },
+ "COL-TMS-026": {
+  "key": "prose-v1|Teams chat thread|choosing an e-signature tool",
+  "paragraphs": [
+   "We need to finalize our choice for an electronic signature platform soon. The current manual process is slowing down approvals and creating unnecessary delays in our daily operations. It is time to move toward a more efficient digital workflow that supports our growing team and ensures faster document turnaround without compromising on security or compliance standards.",
+   "The new tool should integrate smoothly with our existing systems and offer a simple user experience for all staff members. We want to avoid complex setups that require extensive training. Please share your thoughts on the available options so we can reach a consensus quickly and proceed with implementation without further hesitation or confusion among the team."
+  ]
+ },
+ "COL-TMS-027": {
+  "key": "prose-v1|Teams chat thread|signing up for a charity run",
+  "paragraphs": [
+   "A few of us have been talking about joining the local charity run next month. It seems like a great way to support the community and get some exercise together. If you are interested in signing up, let us know by the end of the week so we can coordinate our registration and pick out matching shirts.",
+   "The event is usually held in the park near the office, so it is quite convenient for most of us. We are not sure exactly how long the route will be, but it should be manageable for everyone. Feel free to bring a partner or friend if you prefer not to run alone. We will share more details once we confirm the logistics."
+  ]
+ },
+ "COL-TMS-028": {
+  "key": "prose-v1|Teams chat thread|a reminder to submit timesheets",
+  "paragraphs": [
+   "Hey team, just a quick nudge to get your weekly hours logged before the weekend. It helps us track resource allocation and keep billing cycles on schedule. Please review your entries for accuracy to avoid any discrepancies during the final approval stage.",
+   "If you have questions about how to categorize specific tasks or need assistance with the portal, feel free to reach out. We want to ensure everyone is properly compensated for the work completed this week. Thank you for your prompt attention to this administrative task."
+  ]
+ },
+ "COL-TMS-029": {
+  "key": "prose-v1|Teams chat thread|noisy on-call pages overnight",
+  "paragraphs": [
+   "The overnight shift was particularly chaotic with a steady stream of alerts flooding the channel. Most were low priority, but the constant pinging made it hard to focus on the few critical issues that genuinely needed attention. The team eventually agreed to tighten up the alert thresholds to reduce this background noise in the future.",
+   "By morning, the backlog had cleared, and the conversation shifted to reviewing the root causes. There was a general consensus that the recent configuration changes had introduced the instability. Plans were made to roll back those settings and monitor the system closely for the next few days to ensure stability."
+  ]
+ },
+ "COL-TMS-030": {
+  "key": "prose-v1|Teams chat thread|choosing a venue for the year-end party",
+  "paragraphs": [
+   "The team is currently weighing several potential locations for the upcoming celebration. Early discussions focused on accessibility for staff working across different shifts and the availability of space for both casual mingling and structured presentations. We need to ensure the chosen site supports our inclusive culture and offers comfortable seating for all attendees.",
+   "Feedback from previous gatherings highlighted the importance of a relaxed atmosphere that encourages genuine connection rather than formal speeches. The shortlist should prioritize venues with flexible layouts and high-quality catering options. We are aiming to finalize the decision soon so we can send out invitations and coordinate logistics without rushing."
+  ]
+ },
+ "ENT-CON-001": {
+  "key": "prose-v1|contract|a maintenance agreement for solar inverters with response-time commitments",
+  "paragraphs": [
+   "This agreement outlines the ongoing support responsibilities for the installed inverter systems. The provider commits to maintaining optimal performance through routine inspections and immediate attention to any reported operational issues. Both parties agree to cooperate fully to ensure uninterrupted energy generation and system reliability.",
+   "Service levels are defined by clear response and resolution targets. The provider will acknowledge all service requests promptly and deploy qualified technicians as needed. These commitments are designed to minimize downtime and protect the overall efficiency of the renewable energy infrastructure."
+  ]
+ },
+ "ENT-CON-002": {
+  "key": "prose-v1|contract|a master services agreement with a vendor",
+  "paragraphs": [
+   "This agreement establishes the general terms under which the service provider will perform technical maintenance and support tasks for the operator. Both parties acknowledge that these conditions form the foundation for all future work orders and define the scope of responsibilities shared during the contracted period.",
+   "The operator agrees to provide reasonable access to facilities and systems when required for scheduled or emergency interventions. The service provider commits to maintaining all necessary certifications and ensuring that all personnel assigned to the account meet the required safety and competency standards."
+  ]
+ },
+ "ENT-CON-003": {
+  "key": "prose-v1|contract|an expired previous maintenance agreement with a vendor",
+  "paragraphs": [
+   "The earlier service arrangement between the parties was established to ensure consistent upkeep of the renewable energy assets. Under those terms, the provider committed to routine inspections and prompt repairs to maintain operational efficiency. Both sides agreed that regular maintenance was essential for meeting performance expectations and minimizing unexpected downtime.",
+   "That agreement has now reached its natural expiration. The current document outlines the updated responsibilities and scope of work for the ongoing partnership. It clarifies how future maintenance activities will be scheduled, reported, and managed to reflect the evolving needs of the facility and current industry standards."
+  ]
+ },
+ "ENT-CON-004": {
+  "key": "prose-v1|contract|a software licence for a SCADA platform",
+  "paragraphs": [
+   "This agreement outlines the terms under which the operator grants a non-exclusive right to access the supervisory control and data acquisition platform. The software supports real-time monitoring of distributed energy assets and enables secure communication with field devices across the network.",
+   "Licensees must adhere to strict confidentiality provisions regarding system architecture and operational protocols. Maintenance updates will be provided periodically to ensure platform stability and compliance with evolving industry standards for renewable energy management."
+  ]
+ },
+ "ENT-CON-005": {
+  "key": "prose-v1|contract|a renewed software licence for a SCADA platform with more seats",
+  "paragraphs": [
+   "This agreement updates the existing software licence to accommodate expanded operational needs. The additional seats support increased team participation in remote monitoring activities, ensuring broader access to critical control functions without compromising system integrity or security standards.",
+   "The renewal reflects ongoing commitment to reliable platform performance and user scalability. By adjusting the seat count, the operator maintains compliance with internal governance policies while enabling smoother collaboration among field and desk personnel across all active sites."
+  ]
+ },
+ "ENT-CON-006": {
+  "key": "prose-v1|contract|a mutual non-disclosure agreement",
+  "paragraphs": [
+   "Both parties acknowledge that confidential information will be shared strictly for the purpose of evaluating a potential business relationship. Each party agrees to maintain the secrecy of such information using reasonable care, ensuring it is not disclosed to unauthorized individuals or used for any other commercial advantage.",
+   "This agreement defines the scope of protected materials, including technical data, financial records, and operational strategies. The receiving party must limit access to employees with a legitimate need to know, binding them to similar obligations. Any breach will trigger immediate legal remedies and appropriate injunctive relief."
+  ]
+ },
+ "ENT-CON-007": {
+  "key": "prose-v1|contract|a statement of work for spare parts logistics",
+  "paragraphs": [
+   "This statement of work outlines the scope for managing spare parts distribution across the operating sites. The focus is on maintaining adequate inventory levels to support routine maintenance and emergency repairs without excessive capital tied up in stock.",
+   "The logistics framework ensures timely delivery of critical components while minimizing storage costs. Coordination between procurement, warehouses, and field teams is essential to reduce downtime and maintain operational continuity throughout the asset lifecycle."
+  ]
+ },
+ "ENT-CON-008": {
+  "key": "prose-v1|contract|an amendment extending a logistics scope",
+  "paragraphs": [
+   "This amendment updates the existing logistics framework to reflect expanded operational needs. The original scope covered basic transport, but current requirements demand broader coordination across multiple sites. These changes ensure that delivery schedules remain consistent with overall project timelines and safety protocols.",
+   "The revised terms outline additional responsibilities for handling materials and coordinating with local teams. Both parties agree to these modifications to support smoother execution and reduce potential delays. This extension remains subject to all other original conditions and governing legal standards."
+  ]
+ },
+ "ENT-CON-009": {
+  "key": "prose-v1|contract|a customer service agreement with an availability guarantee",
+  "paragraphs": [
+   "This agreement defines the operational standards for maintaining renewable energy assets under continuous service. The provider commits to delivering reliable power output while adhering to strict performance metrics. Both parties acknowledge that consistent availability is essential for meeting broader grid stability requirements and regulatory compliance obligations.",
+   "In exchange for the guaranteed uptime, the customer agrees to fair compensation structures that reflect actual delivered energy. Any deviations from the expected performance levels will trigger a review process. This ensures that service quality remains high and that both sides maintain a transparent and mutually beneficial long term partnership."
+  ]
+ },
+ "ENT-CON-010": {
+  "key": "prose-v1|contract|a draft data sharing non-disclosure agreement",
+  "paragraphs": [
+   "This agreement establishes the terms under which confidential information will be exchanged between the parties. The purpose is to facilitate discussions regarding potential collaborative efforts in the renewable energy sector while ensuring that sensitive operational details remain protected from unauthorized disclosure or misuse during the evaluation period.",
+   "Both parties acknowledge the importance of maintaining strict confidentiality standards for all shared materials. Any information designated as confidential must be handled with care and used solely for the intended purpose defined within this scope. Failure to adhere to these guidelines may result in immediate termination of the agreement and potential legal consequences."
+  ]
+ },
+ "ENT-CON-011": {
+  "key": "prose-v1|contract|a terminated non-disclosure agreement",
+  "paragraphs": [
+   "This agreement was entered into to protect sensitive information shared during preliminary discussions. The parties agreed to maintain strict confidentiality regarding technical data and operational details. These terms were designed to ensure that proprietary knowledge remained secure during the evaluation period. Non-compliance would have required immediate notification and appropriate remedial actions to prevent further unauthorized dissemination of confidential materials.",
+   "Following the expiration of the initial term, both parties mutually agreed to terminate the arrangement. All obligations arising from this document are now considered fully discharged. Any remaining copies of confidential materials must be securely destroyed or returned upon request. This termination does not affect any surviving clauses related to ongoing legal responsibilities or previously disclosed information that remains protected under separate agreements."
+  ]
+ },
+ "ENT-CON-012": {
+  "key": "prose-v1|contract|a mutual non-disclosure agreement with a logistics vendor",
+  "paragraphs": [
+   "The parties recognize that sharing confidential information is essential for evaluating potential logistics services. This agreement establishes the framework for protecting sensitive data exchanged during preliminary discussions. Both sides aim to foster a trustworthy relationship while maintaining strict boundaries around proprietary details.",
+   "Confidential information includes operational plans, technical specifications, and business strategies disclosed by either party. Such data must be used solely for the intended purpose of assessing service capabilities. Unauthorized disclosure or misuse would breach this understanding and could result in significant legal consequences for the offending party."
+  ]
+ },
+ "ENT-DES-001": {
+  "key": "prose-v1|design document|first design for automated renewal reminders",
+  "paragraphs": [
+   "This document outlines the initial architecture for an automated system that sends timely reminders to customers before their service agreements expire. The goal is to reduce manual workload and ensure consistent communication, helping the team maintain high retention rates without relying on individual memory or ad hoc processes.",
+   "The proposed solution integrates with existing customer records to identify upcoming deadlines and trigger notifications through preferred channels. It will support configurable lead times and message templates, allowing staff to adjust the tone and frequency of outreach based on customer segment and historical response patterns."
+  ]
+ },
+ "ENT-DES-002": {
+  "key": "prose-v1|design document|design for automated contract renewal reminders",
+  "paragraphs": [
+   "Manual tracking of contractual obligations often leads to missed deadlines and administrative bottlenecks. As the portfolio expands, the need for a reliable, automated system to monitor expiration dates becomes critical. This design outlines a robust framework to ensure timely notifications without human intervention or error.",
+   "The proposed solution integrates seamlessly with existing operational databases to detect upcoming renewal windows. By triggering alerts well before critical milestones, the system allows stakeholders sufficient time to review terms and initiate negotiations. This approach minimizes risk and maintains compliance across all active agreements."
+  ]
+ },
+ "ENT-DES-003": {
+  "key": "prose-v1|design document|first architecture for a forecasting platform",
+  "paragraphs": [
+   "This document outlines the initial architecture for a new forecasting system. It defines the core components, data flows, and integration points required to support reliable predictions across multiple operational sites. The proposed design prioritizes scalability and maintainability to accommodate future expansion without significant rework.",
+   "The platform will ingest raw sensor data and convert it into standardized formats for analysis. A modular structure allows independent updates to individual processing stages. This approach ensures that changes in data sources or algorithms do not disrupt the overall system stability or performance."
+  ]
+ },
+ "ENT-DES-004": {
+  "key": "prose-v1|design document|architecture for a new day-ahead forecasting platform",
+  "paragraphs": [
+   "The proposed architecture aims to centralize data ingestion and preprocessing to support consistent forecasting workflows. This design prioritizes modularity, enabling independent scaling of components while maintaining clear interfaces between data collection, model execution, and output delivery for operational decision support.",
+   "By separating concerns into distinct layers, the system allows for easier maintenance and future expansion. The focus remains on reliability and transparency, ensuring that generated predictions can be traced back to their underlying inputs and assumptions, thus supporting informed planning and resource allocation strategies."
+  ]
+ },
+ "ENT-DES-005": {
+  "key": "prose-v1|design document|design for offline work orders in a mobile app",
+  "paragraphs": [
+   "Field teams often operate in areas with unstable or absent network coverage. This document outlines the technical approach for creating and managing work orders while offline. The goal is to ensure continuous workflow without interrupting daily operations during connectivity gaps.",
+   "The proposed solution relies on local data storage to cache active tasks and user input. Changes made in the field will queue automatically for synchronization. This design prioritizes data integrity and conflict resolution when the device reconnects to the central platform."
+  ]
+ },
+ "ENT-DES-006": {
+  "key": "prose-v1|design document|proposal for push notifications in a mobile app",
+  "paragraphs": [
+   "The current user interface lacks a direct channel for delivering timely operational updates. Users often miss critical alerts regarding site performance or maintenance windows, leading to delayed responses and reduced overall engagement. This gap highlights the need for a more proactive communication strategy that reaches users instantly without requiring them to actively check the application.",
+   "Introducing push notifications will bridge this communication gap by enabling real-time delivery of important messages. This feature allows the platform to inform users about system status changes, upcoming events, and critical alerts efficiently. By implementing this capability, we aim to improve user retention and ensure that essential information reaches the right audience at the most relevant moment."
+  ]
+ },
+ "ENT-DES-007": {
+  "key": "prose-v1|design document|redesign of alarm routing to reduce noise",
+  "paragraphs": [
+   "The current alarm system generates excessive notifications, leading to operator fatigue and missed critical issues. This redesign aims to streamline routing logic, ensuring only essential alerts reach the control room. By filtering out redundant signals, we improve response times and reduce operational stress.",
+   "This document outlines the proposed changes to alarm prioritization and escalation paths. It details how new thresholds will be applied to distinguish between minor fluctuations and severe operational deviations. The goal is to create a more focused alert environment that supports safer and more efficient decision making."
+  ]
+ },
+ "ENT-DES-008": {
+  "key": "prose-v1|design document|a higher-throughput telemetry pipeline",
+  "paragraphs": [
+   "The existing data ingestion routes were not built to handle the increased volume of sensor readings required for real-time monitoring. As the fleet expanded, delays in processing began to affect the accuracy of operational dashboards and automated alerts.",
+   "To resolve these constraints, the architecture team evaluated several approaches for scaling the telemetry backend. The focus shifted toward improving throughput without overhauling the entire infrastructure, ensuring that current systems remained stable during the transition."
+  ]
+ },
+ "ENT-DES-009": {
+  "key": "prose-v1|design document|a rejected proposal for single sign-on",
+  "paragraphs": [
+   "The initial security review highlighted significant gaps in the proposed identity management framework. Concerns centered on insufficient audit trails and the lack of robust session revocation capabilities. These deficiencies posed unacceptable risks to operational continuity and data integrity across our distributed grid assets.",
+   "This document outlines the rationale for rejecting the proposed single sign-on architecture. The evaluation determined that the solution failed to meet essential compliance standards and introduced excessive complexity. A revised approach is required to ensure secure, seamless access management for all internal personnel and partner integrations."
+  ]
+ },
+ "ENT-DES-011": {
+  "key": "prose-v1|design document|integrating a SCADA system over a standard protocol",
+  "paragraphs": [
+   "The current monitoring infrastructure relies on proprietary interfaces that limit flexibility and increase maintenance overhead. To improve operational efficiency, the system will adopt a widely recognized open standard for data exchange. This shift ensures broader compatibility with existing software tools and simplifies future upgrades without extensive reengineering.",
+   "Implementing the new protocol requires careful mapping of legacy signals to standardized data structures. Engineers must verify that all critical operational parameters are correctly translated and remain accessible during normal and abnormal conditions. This groundwork supports reliable performance and facilitates seamless integration across the broader control environment."
+  ]
+ },
+ "ENT-DES-012": {
+  "key": "prose-v1|design document|a rejected proposal for a telemetry data lake",
+  "paragraphs": [
+   "The initial concept aimed to consolidate raw sensor streams into a centralized repository. This approach prioritized immediate volume over long term usability. Stakeholders expressed concerns about the lack of clear data governance. The proposed architecture did not adequately address how historical records would be managed or validated over time.",
+   "Reviewers highlighted significant gaps in the security model for sensitive operational metrics. The design failed to define clear access controls for different user groups. Without robust encryption standards, the system posed unnecessary risks. These deficiencies led to the formal rejection of the proposal during the final evaluation phase."
+  ]
+ },
+ "ENT-DES-013": {
+  "key": "prose-v1|design document|data model for a contract registry",
+  "paragraphs": [
+   "The registry organizes contractual records into distinct layers to ensure clarity and traceability. Each layer captures specific attributes that define the scope, duration, and obligations of the agreement. This structure supports consistent data entry and reduces ambiguity when interpreting terms across different operational contexts.",
+   "Relationships between records are defined through explicit links that map dependencies and hierarchies. These connections allow the system to track how individual clauses interact with broader policy frameworks. Maintaining these links is essential for accurate reporting and for ensuring compliance with internal governance standards."
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "subject": "RE: HelioServe licence renewal 2026-2028",
+  "mailbox": "mail-legal",
+  "thread_id": "th-helio-renewal",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "m.keller@helioserve.example"
+      ],
+      "cc": [
+        "priya.nair@avathon.example"
+      ],
+      "sent_at": "2026-06-12T10:40:00+00:00",
+      "body": "Hi Martin,\n\nThanks Martin Keller, signed copy returned today.\n\nInitial discussions focused on aligning the technical requirements with our current operational workflows. The legal team reviewed the proposed terms to ensure they met internal compliance standards and risk management protocols before proceeding further.\n\nBest regards,\nDavid Okoye"
+    }
+  ]
+}

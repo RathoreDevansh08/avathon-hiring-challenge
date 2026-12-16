@@ -1,0 +1,46 @@
+{
+  "doc_id": "ENT-RPT-015",
+  "sub_type": "report",
+  "title": "Harbor Wind Turbine 7 Incident Report",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-field-service/ENT-RPT-015",
+  "format": "md",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-field-service"
+  },
+  "access_item_ids": [
+    "sp-field-service"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "jonas.weber",
+      "role": "author"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-05-15T00:00:00+00:00",
+  "updated_at": "2026-05-18T00:00:00+00:00",
+  "event_at": "2026-05-12T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "report_type": "incident",
+    "period_start": "2026-05-12",
+    "period_end": "2026-05-12",
+    "kpis": {
+      "downtime_hours": 3.0
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-013",
+  "sub_type": "email_thread",
+  "title": "RE: HelioServe licence renewal 2026-2028",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-legal/COL-EML-013",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-legal"
+  },
+  "access_item_ids": [
+    "mail-legal"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "sender"
+    },
+    {
+      "person": "ext:m.keller@helioserve.example",
+      "role": "recipient"
+    },
+    {
+      "person": "priya.nair",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-06-12T10:40:00+00:00",
+  "updated_at": "2026-06-12T10:42:00+00:00",
+  "event_at": "2026-06-12T10:40:00+00:00",
+  "thread_id": "th-helio-renewal",
+  "series_id": null,
+  "parent_id": "COL-EML-012",
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "subject": "RE: HelioServe licence renewal 2026-2028",
+    "mailbox_group": "mail-legal",
+    "message_count": 1,
+    "has_attachments": false
+  }
+}

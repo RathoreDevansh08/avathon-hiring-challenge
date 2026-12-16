@@ -1,0 +1,45 @@
+{
+  "doc_id": "ENT-DES-014",
+  "sub_type": "design_doc",
+  "title": "FieldOps Photo Upload",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/ENT-DES-014",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "author"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-09-07T00:00:00+00:00",
+  "updated_at": "2026-10-05T04:00:00+00:00",
+  "event_at": "2026-10-05T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "proposed",
+    "components": [
+      "sys:fieldops-app",
+      "comp:offline-sync"
+    ]
+  }
+}

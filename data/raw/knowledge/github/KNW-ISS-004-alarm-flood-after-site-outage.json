@@ -1,0 +1,24 @@
+{
+  "repo": "avathon/forecast-engine",
+  "number": 24,
+  "title": "Alarm flood after site outage",
+  "state": "closed",
+  "labels": [
+    "bug",
+    "alerts"
+  ],
+  "milestone": "Atlas M2",
+  "author": "anna.berg",
+  "assignees": [
+    "omar.haddad"
+  ],
+  "created_at": "2026-02-04T08:00:00+00:00",
+  "closed_at": "2026-03-20T12:00:00+00:00",
+  "body": "R. Mehta asked for a fix before the next storm season; the alert router paged 900 times.\n\nThis GitHub issue covers an alarm flood overwhelming operators. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.",
+  "comments": [
+    {
+      "author": "omar.haddad",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

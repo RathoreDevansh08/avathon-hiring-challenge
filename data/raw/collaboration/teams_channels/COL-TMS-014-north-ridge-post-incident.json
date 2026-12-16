@@ -1,0 +1,29 @@
+{
+  "team": "Avathon Grid Operations",
+  "channel": "#grid-ops",
+  "thread_id": "th-teams-north-ridge",
+  "topic": "North Ridge post-incident",
+  "messages": [
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-02-04T08:20:00+00:00",
+      "text": "all strings at NRSP stable overnight on the old firmware.",
+      "reply_to": null
+    },
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-02-04T08:40:00+00:00",
+      "text": "Following up on yesterday's outage, the team agrees that the root cause was a configuration drift in the monitoring stack. We need to review the change control process to prevent similar issues. Please confirm if your team has updated their local dashboards to reflect the new alert thresholds.",
+      "reply_to": 0
+    },
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-02-04T09:00:00+00:00",
+      "text": "The incident report is now ready for internal review. We will schedule a post-mortem session to discuss lessons learned and action items. Focus on improving communication protocols during high-load periods. Let us know if you have any additional insights or concerns before the meeting.",
+      "reply_to": 0
+    }
+  ]
+}

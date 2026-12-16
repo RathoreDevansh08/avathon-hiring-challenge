@@ -1,0 +1,33 @@
+{
+  "repo": "avathon/fieldops-app",
+  "number": 15,
+  "title": "Field-level merge for offline edits",
+  "state": "merged",
+  "labels": [
+    "sync"
+  ],
+  "author": "mei.chen",
+  "reviewers": [
+    "tomas.lindqvist"
+  ],
+  "assignees": [
+    "mei.chen"
+  ],
+  "base": "main",
+  "files_changed": [
+    "sync/merge.ts",
+    "sync/merge.test.ts"
+  ],
+  "closes": [
+    "#7"
+  ],
+  "created_at": "2026-07-10T10:00:00+00:00",
+  "body": "Closes #7. Verified with J. Weber on a pilot device.\n\nThis GitHub pull request covers fixing lost offline edits. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.\n\nOffline edits in the FieldOps app are merged with a last-writer-wins rule per field.",
+  "reviews": [
+    {
+      "author": "tomas.lindqvist",
+      "state": "approved",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

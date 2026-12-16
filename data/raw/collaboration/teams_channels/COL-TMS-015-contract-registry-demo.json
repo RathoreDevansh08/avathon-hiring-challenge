@@ -1,0 +1,29 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-015",
+  "topic": "Contract Registry demo",
+  "messages": [
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-09-02T14:20:00+00:00",
+      "text": "CReg demo for legal on Thursday.",
+      "reply_to": null
+    },
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-09-02T14:40:00+00:00",
+      "text": "We are excited to share the upcoming demonstration of our new internal utility. This tool is designed to streamline how we handle daily operational tasks and improve overall team efficiency. It has been in development for a while and is now ready for a live preview with interested colleagues.",
+      "reply_to": 0
+    },
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-09-02T15:00:00+00:00",
+      "text": "Please tune in to see how the interface handles common workflows and what kind of automation is available. We will walk through the main features and answer questions about its potential impact on current processes. Your feedback after the session will help us refine the tool before a broader rollout.",
+      "reply_to": 0
+    }
+  ]
+}

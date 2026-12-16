@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-019",
+  "topic": "Coffee machine is fixed",
+  "messages": [
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-04-02T08:35:00+00:00",
+      "text": "The maintenance team confirmed the coffee machine is back online after a quick fix. It had been clogged for a while, so we are glad it is working again. No one should need to brew in the hallway anymore. Please let us know if you spot any leaks or strange noises during the next few days.",
+      "reply_to": null
+    },
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-04-02T09:15:00+00:00",
+      "text": "Thanks for the prompt response on this one. The downtime was short, which is good for everyone. We will keep an eye on the water pressure to avoid similar issues later. If you have any spare filters, please drop them in the supply cabinet for the rest of the group.",
+      "reply_to": 0
+    }
+  ]
+}

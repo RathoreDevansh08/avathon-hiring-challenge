@@ -1,0 +1,25 @@
+{
+  "subject": "Invoice query - March",
+  "mailbox": "mail-legal",
+  "thread_id": "COL-EML-032",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "priya.nair@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-08T12:00:00+00:00",
+      "body": "Hi Priya,\n\nThe initial message flagged a discrepancy between the received invoice and the approved purchase order. The sender requested a detailed breakdown of line items to verify that all charges aligned with the agreed scope of work. This step was necessary to ensure accurate coding for financial reporting purposes.\n\nBest regards,\nDavid Okoye"
+    },
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-08T15:00:00+00:00",
+      "body": "Thanks. The recipient responded by attaching a revised statement that clarified the previously ambiguous entries. They noted that certain adjustments had been made due to changes in material costs. The sender confirmed that the updated figures now matched the internal records and closed the query accordingly.\n\nPriya Nair"
+    }
+  ]
+}

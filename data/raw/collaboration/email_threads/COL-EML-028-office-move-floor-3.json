@@ -1,0 +1,26 @@
+{
+  "subject": "Office move - floor 3",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-028",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "tomas.lindqvist@avathon.example",
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-02-16T06:00:00+00:00",
+      "body": "Hi Tomas,\n\nThe transition to the new office floor requires careful coordination to minimize disruption to daily operations. Teams will need to relocate their workstations and equipment in phases, ensuring that critical systems remain accessible throughout the process. Communication with all affected staff is essential to clarify timelines and expectations.\n\nBest regards,\nDavid Okoye"
+    },
+    {
+      "from": "tomas.lindqvist@avathon.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-02-16T09:00:00+00:00",
+      "body": "Thanks. Logistical challenges include managing cable runs, securing appropriate furniture, and verifying network connectivity before each group moves in. A dedicated support team will be available to assist with technical setup and address any immediate issues. Regular updates will be shared to keep everyone informed of progress and next steps.\n\nTomas Lindqvist"
+    }
+  ]
+}

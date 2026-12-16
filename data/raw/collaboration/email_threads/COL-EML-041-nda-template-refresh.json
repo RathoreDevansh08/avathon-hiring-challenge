@@ -1,0 +1,26 @@
+{
+  "subject": "NDA template refresh",
+  "mailbox": "mail-legal",
+  "thread_id": "COL-EML-041",
+  "messages": [
+    {
+      "from": "sofia.russo@avathon.example",
+      "to": [
+        "priya.nair@avathon.example",
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-10-02T08:00:00+00:00",
+      "body": "Hi Priya,\n\nThe current non-disclosure agreement has become outdated due to evolving operational practices and regulatory shifts. Stakeholders have requested a streamlined version that reduces legal complexity while maintaining robust protection for sensitive technical and commercial data across all active sites.\n\nBest regards,\nSofia Russo"
+    },
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "sofia.russo@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-10-02T11:00:00+00:00",
+      "body": "Thanks. This revision aims to simplify the language for easier adoption by field teams and partners. The updated template will align with broader corporate standards, ensuring consistency in how confidential information is handled and reducing the administrative burden associated with onboarding new collaborators.\n\nPriya Nair"
+    }
+  ]
+}

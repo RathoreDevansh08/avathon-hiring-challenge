@@ -1,0 +1,57 @@
+{
+  "doc_id": "ENT-CON-006",
+  "sub_type": "contract",
+  "title": "HelioServe Mutual NDA",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-legal-contracts/ENT-CON-006",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-legal-contracts"
+  },
+  "access_item_ids": [
+    "sp-legal-contracts"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "sofia.russo",
+      "role": "owner"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "signatory"
+    },
+    {
+      "person": "ext:m.keller@helioserve.example",
+      "role": "signatory"
+    },
+    {
+      "person": "priya.nair",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2025-02-08T00:00:00+00:00",
+  "updated_at": "2025-03-05T00:00:00+00:00",
+  "event_at": "2025-03-10T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "contract_type": "nda",
+    "counterparty": "org:helioserve",
+    "value_amount": null,
+    "currency": null,
+    "effective_date": "2025-03-10",
+    "expiry_date": "2028-03-09",
+    "renewal_notice_days": null,
+    "auto_renew": false,
+    "status": "active"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-023",
+  "topic": "Storm warning tomorrow",
+  "messages": [
+    {
+      "author": "Jonas Weber",
+      "author_id": "jonas.weber",
+      "posted_at": "2026-01-28T16:40:00+00:00",
+      "text": "The recent storm has made travel to the field extremely difficult for our technical teams. Several scheduled inspections are now at risk of being delayed due to unsafe road conditions. We are closely monitoring the weather forecasts to determine when it is safe for crews to resume on-site activities without compromising their safety.",
+      "reply_to": null
+    },
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-01-28T17:20:00+00:00",
+      "text": "Operations are shifting focus to remote diagnostics while waiting for the weather to clear. Staff are reviewing available data to identify any potential issues that can be addressed virtually. We will provide updated timelines once conditions improve and full access to the site becomes feasible for physical assessments.",
+      "reply_to": 0
+    }
+  ]
+}

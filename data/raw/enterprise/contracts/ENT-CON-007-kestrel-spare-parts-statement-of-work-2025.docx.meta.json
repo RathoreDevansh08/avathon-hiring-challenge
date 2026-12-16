@@ -1,0 +1,57 @@
+{
+  "doc_id": "ENT-CON-007",
+  "sub_type": "contract",
+  "title": "Kestrel Spare Parts Statement of Work 2025",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-legal-contracts/ENT-CON-007",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-legal-contracts"
+  },
+  "access_item_ids": [
+    "sp-legal-contracts"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "owner"
+    },
+    {
+      "person": "priya.nair",
+      "role": "signatory"
+    },
+    {
+      "person": "ext:l.moreau@kestrel.example",
+      "role": "signatory"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2025-08-02T00:00:00+00:00",
+  "updated_at": "2025-08-27T00:00:00+00:00",
+  "event_at": "2025-09-01T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "2025.1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "contract_type": "sow",
+    "counterparty": "org:kestrel",
+    "value_amount": 95000,
+    "currency": "EUR",
+    "effective_date": "2025-09-01",
+    "expiry_date": "2026-08-31",
+    "renewal_notice_days": 30,
+    "auto_renew": true,
+    "status": "expired"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "doc_id": "ENT-DES-004",
+  "sub_type": "design_doc",
+  "title": "Atlas Forecast Engine Architecture v2",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/ENT-DES-004",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "author"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "reviewer"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "reviewer"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-02-12T00:00:00+00:00",
+  "updated_at": "2026-03-12T04:00:00+00:00",
+  "event_at": "2026-03-12T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "2",
+  "supersedes": "ENT-DES-003",
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "approved",
+    "components": [
+      "sys:forecast-engine",
+      "comp:telemetry-ingest"
+    ]
+  }
+}

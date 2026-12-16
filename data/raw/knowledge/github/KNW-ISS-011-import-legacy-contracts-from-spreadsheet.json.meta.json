@@ -1,0 +1,47 @@
+{
+  "doc_id": "KNW-ISS-011",
+  "sub_type": "github_issue",
+  "title": "Import legacy contracts from spreadsheet",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/contract-registry/issues/14",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-contract-registry"
+  },
+  "access_item_ids": [
+    "repo-contract-registry"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "author"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "assignee"
+    }
+  ],
+  "created_at": "2026-06-20T10:00:00+00:00",
+  "updated_at": "2026-06-20T11:00:00+00:00",
+  "event_at": "2026-06-20T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/contract-registry",
+    "number": 14,
+    "state": "open",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": null
+  }
+}

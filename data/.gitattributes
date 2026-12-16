@@ -1,0 +1,3 @@
+# Generated corpus: never let line-ending conversion touch binary documents.
+*.pdf binary
+*.docx binary

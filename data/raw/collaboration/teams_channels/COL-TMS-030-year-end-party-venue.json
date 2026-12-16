@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-030",
+  "topic": "Year-end party venue",
+  "messages": [
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-11-10T12:20:00+00:00",
+      "text": "The team is currently weighing several potential locations for the upcoming celebration. Early discussions focused on accessibility for staff working across different shifts and the availability of space for both casual mingling and structured presentations. We need to ensure the chosen site supports our inclusive culture and offers comfortable seating for all attendees.",
+      "reply_to": null
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-11-10T13:00:00+00:00",
+      "text": "Feedback from previous gatherings highlighted the importance of a relaxed atmosphere that encourages genuine connection rather than formal speeches. The shortlist should prioritize venues with flexible layouts and high-quality catering options. We are aiming to finalize the decision soon so we can send out invitations and coordinate logistics without rushing.",
+      "reply_to": 0
+    }
+  ]
+}

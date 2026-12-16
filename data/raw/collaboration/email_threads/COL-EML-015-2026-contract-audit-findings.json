@@ -1,0 +1,26 @@
+{
+  "subject": "2026 contract audit - findings",
+  "mailbox": "mail-legal",
+  "thread_id": "COL-EML-015",
+  "messages": [
+    {
+      "from": "sofia.russo@avathon.example",
+      "to": [
+        "priya.nair@avathon.example",
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-14T12:30:00+00:00",
+      "body": "Hi Priya,\n\nWe are forwarding the latest audit findings for your review. The report highlights several areas where our standard contract templates may not align with current regulatory expectations. Please note that some clauses require immediate attention to ensure we remain compliant with industry standards and avoid potential operational risks.\n\nThe 2026 contract audit found 3 vendor contracts without a recorded notice deadline.\n\nThe 2026 Contract Compliance Audit report has been published.\n\nAction: Priya to record the missing notice deadlines in the Contract Registry by 2026-04-30\n\nBest regards,\nSofia Russo"
+    },
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "sofia.russo@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-04-14T15:30:00+00:00",
+      "body": "Thanks. Your legal team should focus on the sections detailing liability caps and termination rights. We need your guidance on whether these provisions are sufficient or if they need strengthening. Once you have completed your assessment, we will coordinate with the procurement department to implement any necessary changes across our active agreements.\n\nPriya Nair"
+    }
+  ]
+}

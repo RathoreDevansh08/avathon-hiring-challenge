@@ -1,0 +1,26 @@
+{
+  "subject": "Quarterly access review reminder",
+  "mailbox": "mail-platform",
+  "thread_id": "COL-EML-025",
+  "messages": [
+    {
+      "from": "omar.haddad@avathon.example",
+      "to": [
+        "tomas.lindqvist@avathon.example",
+        "mei.chen@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-01T06:00:00+00:00",
+      "body": "Hi Tomas,\n\nThis thread serves as a routine reminder for all system owners to complete their pending access reviews. Timely verification of user permissions is essential to maintain a secure environment and ensure compliance with established internal policies. Please prioritize this task to avoid any potential delays in the broader security audit process.\n\nUser access to production systems is reviewed every quarter by the system owner.\n\nAction: Mei Chen to review FieldOps App admin accounts by 2026-07-15\n\nBest regards,\nOmar Haddad"
+    },
+    {
+      "from": "tomas.lindqvist@avathon.example",
+      "to": [
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-01T09:00:00+00:00",
+      "body": "Thanks. Owners are requested to confirm or adjust access rights based on current roles and responsibilities. If any changes are identified, they should be documented and approved promptly. Failure to respond within the designated timeframe may result in automated suspension of non-essential accounts, which could impact daily operational workflows.\n\nTomas Lindqvist"
+    }
+  ]
+}

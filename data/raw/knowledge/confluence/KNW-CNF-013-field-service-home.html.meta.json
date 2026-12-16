@@ -1,0 +1,50 @@
+{
+  "doc_id": "KNW-CNF-013",
+  "sub_type": "confluence_page",
+  "title": "Field Service Home",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-field/KNW-CNF-013",
+  "format": "html",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-field"
+  },
+  "access_item_ids": [
+    "cf-field"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "author"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "contributor"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2025-11-26T10:00:00+00:00",
+  "updated_at": "2026-01-05T10:00:00+00:00",
+  "event_at": "2026-01-05T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "space": "FIELD",
+    "page_path": "/FIELD/Field Service Home",
+    "parent_page_id": null,
+    "labels": [
+      "home"
+    ]
+  }
+}

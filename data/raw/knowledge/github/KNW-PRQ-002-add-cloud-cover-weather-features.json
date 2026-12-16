@@ -1,0 +1,32 @@
+{
+  "repo": "avathon/forecast-engine",
+  "number": 32,
+  "title": "Add cloud-cover weather features",
+  "state": "merged",
+  "labels": [
+    "forecasting"
+  ],
+  "author": "mei.chen",
+  "reviewers": [
+    "tomas.lindqvist"
+  ],
+  "assignees": [
+    "mei.chen"
+  ],
+  "base": "main",
+  "files_changed": [
+    "features/weather.py"
+  ],
+  "closes": [
+    "#22"
+  ],
+  "created_at": "2026-05-02T09:00:00+00:00",
+  "body": "Closes #22. Thanks Rahul Mehta for the cloudy-day examples.\n\nThis GitHub pull request covers adding weather features to a model. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.",
+  "reviews": [
+    {
+      "author": "tomas.lindqvist",
+      "state": "approved",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

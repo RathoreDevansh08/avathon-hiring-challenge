@@ -1,0 +1,56 @@
+{
+  "doc_id": "COL-EML-023",
+  "sub_type": "email_thread",
+  "title": "Q2 2026 results",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-allhands/COL-EML-023",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-allhands"
+  },
+  "access_item_ids": [
+    "mail-allhands"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "sender"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "recipient"
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "recipient"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "recipient"
+    },
+    {
+      "person": "priya.nair",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-07-21T09:00:00+00:00",
+  "updated_at": "2026-07-21T12:02:00+00:00",
+  "event_at": "2026-07-21T12:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Q2 2026 results",
+    "mailbox_group": "mail-allhands",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

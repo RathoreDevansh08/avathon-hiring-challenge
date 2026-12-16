@@ -1,0 +1,19 @@
+{
+  "subject": "RE: RE: Voltix maintenance agreement - renewal notice",
+  "mailbox": "mail-legal",
+  "thread_id": "th-voltix-renewal",
+  "messages": [
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "j.okafor@voltix.example"
+      ],
+      "cc": [
+        "sofia.russo@avathon.example",
+        "david.okoye@avathon.example"
+      ],
+      "sent_at": "2026-11-04T10:05:00+00:00",
+      "body": "Hi Joy,\n\nHi Joy, confirming the outcome of yesterday's renewal sync.\n\nWe reached a satisfactory agreement on the extended service terms after several rounds of discussion. The vendor accepted our proposed adjustments to the response time expectations, which was critical for maintaining site reliability during peak operational periods.\n\nAvathon will renew the Voltix maintenance agreement for 24 months at the current fee.\n\nDecision: The renewal will be signed by Sofia Russo on behalf of Avathon.\n\nAction: David Okoye to raise the purchase order for the renewed Voltix term by 2026-11-20\n\nBest regards,\nPriya Nair"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-SOP-013",
+  "sub_type": "sop",
+  "title": "Vendor Onboarding SOP",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-legal-contracts/ENT-SOP-013",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-legal-contracts"
+  },
+  "access_item_ids": [
+    "sp-legal-contracts"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "owner"
+    },
+    {
+      "person": "david.okoye",
+      "role": "author"
+    },
+    {
+      "person": "priya.nair",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-09-24T08:00:00+00:00",
+  "updated_at": "2026-10-17T08:00:00+00:00",
+  "event_at": "2026-10-15T08:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "0.3",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "draft",
+    "process_area": "procurement",
+    "review_due": null
+  }
+}

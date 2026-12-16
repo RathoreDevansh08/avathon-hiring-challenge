@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-011",
+  "sub_type": "teams_thread",
+  "title": "FieldOps rollout date",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-field-service/COL-TMS-011",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-field-service"
+  },
+  "access_item_ids": [
+    "chan-field-service"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "participant"
+    },
+    {
+      "person": "marco.silva",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-08-26T09:20:00+00:00",
+  "updated_at": "2026-08-26T10:02:00+00:00",
+  "event_at": "2026-08-26T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#field-service",
+    "team": "Avathon Field Service",
+    "message_count": 4,
+    "reply_count": 3
+  }
+}

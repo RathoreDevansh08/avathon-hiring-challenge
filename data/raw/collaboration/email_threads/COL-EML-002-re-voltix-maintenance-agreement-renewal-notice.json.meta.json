@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-002",
+  "sub_type": "email_thread",
+  "title": "RE: Voltix maintenance agreement - renewal notice",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-legal/COL-EML-002",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-legal"
+  },
+  "access_item_ids": [
+    "mail-legal"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "ext:j.okafor@voltix.example",
+      "role": "sender"
+    },
+    {
+      "person": "priya.nair",
+      "role": "recipient"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-09-03T14:22:00+00:00",
+  "updated_at": "2026-09-03T14:24:00+00:00",
+  "event_at": "2026-09-03T14:22:00+00:00",
+  "thread_id": "th-voltix-renewal",
+  "series_id": null,
+  "parent_id": "COL-EML-001",
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "subject": "RE: Voltix maintenance agreement - renewal notice",
+    "mailbox_group": "mail-legal",
+    "message_count": 1,
+    "has_attachments": false
+  }
+}

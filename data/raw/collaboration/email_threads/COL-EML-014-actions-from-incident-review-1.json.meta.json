@@ -1,0 +1,52 @@
+{
+  "doc_id": "COL-EML-014",
+  "sub_type": "email_thread",
+  "title": "Actions from incident review #1",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-gridops/COL-EML-014",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-gridops"
+  },
+  "access_item_ids": [
+    "mail-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "anna.berg",
+      "role": "sender"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "recipient"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "recipient"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-02-06T06:00:00+00:00",
+  "updated_at": "2026-02-06T09:02:00+00:00",
+  "event_at": "2026-02-06T09:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Actions from incident review #1",
+    "mailbox_group": "mail-gridops",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

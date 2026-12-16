@@ -1,0 +1,47 @@
+{
+  "doc_id": "KNW-ISS-003",
+  "sub_type": "github_issue",
+  "title": "Add Brightwater daily export",
+  "source_system": "github",
+  "source_url": "https://github.example/avathon/forecast-engine/issues/23",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "repo-forecast-engine"
+  },
+  "access_item_ids": [
+    "repo-forecast-engine"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "kiran.rao",
+      "role": "author"
+    },
+    {
+      "person": "omar.haddad",
+      "role": "assignee"
+    }
+  ],
+  "created_at": "2026-07-01T11:00:00+00:00",
+  "updated_at": "2026-07-01T12:00:00+00:00",
+  "event_at": "2026-07-01T11:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "repo": "avathon/forecast-engine",
+    "number": 23,
+    "state": "open",
+    "labels": [
+      "enhancement"
+    ],
+    "milestone": null
+  }
+}

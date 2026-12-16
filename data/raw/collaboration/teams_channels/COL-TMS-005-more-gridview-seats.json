@@ -1,0 +1,50 @@
+{
+  "team": "Avathon Grid Operations",
+  "channel": "#grid-ops",
+  "thread_id": "COL-TMS-005",
+  "topic": "More GridView seats",
+  "messages": [
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-07-02T07:35:00+00:00",
+      "text": "The field team is requesting additional access to the monitoring platform. Current capacity limits are slowing down routine checks and delaying necessary updates. We need to review the existing allocation to ensure everyone has the tools required for daily operations without bottlenecks.",
+      "reply_to": null
+    },
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-07-02T07:43:00+00:00",
+      "text": "The renewed GridView SCADA licence raises the seat count to 48 named operators.",
+      "reply_to": 0
+    },
+    {
+      "author": "Rahul Mehta",
+      "author_id": "rahul.mehta",
+      "posted_at": "2026-07-02T07:51:00+00:00",
+      "text": "the HelioServe GridView SCADA Licence 2026-2028 is signed.",
+      "reply_to": 0
+    },
+    {
+      "author": "Anna Berg",
+      "author_id": "anna.berg",
+      "posted_at": "2026-07-02T07:59:00+00:00",
+      "text": "great, the night shift can finally log in separately.",
+      "reply_to": 0
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-07-02T08:07:00+00:00",
+      "text": "thanks to Martin for the quick turnaround.",
+      "reply_to": 0
+    },
+    {
+      "author": "Kiran Rao",
+      "author_id": "kiran.rao",
+      "posted_at": "2026-07-02T08:15:00+00:00",
+      "text": "Please confirm if the current license tier supports the expanded user base. If not, we should prepare a brief justification for the procurement team. Keeping the workflow smooth is essential for maintaining service levels and meeting our internal performance targets this quarter.",
+      "reply_to": 0
+    }
+  ]
+}

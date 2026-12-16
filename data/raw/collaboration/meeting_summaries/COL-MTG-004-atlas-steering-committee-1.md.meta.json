@@ -1,0 +1,72 @@
+{
+  "doc_id": "COL-MTG-004",
+  "sub_type": "meeting",
+  "title": "Atlas steering committee #1",
+  "source_system": "teams_meetings",
+  "source_url": "https://teams.example/l/meeting/mtg-atlas-steering/COL-MTG-004",
+  "format": "md",
+  "container": {
+    "kind": "meeting_series",
+    "id": "mtg-atlas-steering"
+  },
+  "access_item_ids": [
+    "mtg-atlas-steering"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "organizer"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "mei.chen",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "anna.berg",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "presenter"
+    }
+  ],
+  "created_at": "2026-01-14T14:00:00+00:00",
+  "updated_at": "2026-01-20T15:20:00+00:00",
+  "event_at": "2026-01-20T14:00:00+00:00",
+  "thread_id": null,
+  "series_id": "series-atlas-steering",
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "occurrence_no": 1,
+    "duration_min": 60,
+    "location": "Teams",
+    "agenda": [
+      "Scope",
+      "Budget",
+      "Milestones"
+    ]
+  }
+}

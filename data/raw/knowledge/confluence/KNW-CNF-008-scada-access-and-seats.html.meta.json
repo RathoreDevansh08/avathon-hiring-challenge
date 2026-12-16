@@ -1,0 +1,50 @@
+{
+  "doc_id": "KNW-CNF-008",
+  "sub_type": "confluence_page",
+  "title": "SCADA Access and Seats",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-gridops/KNW-CNF-008",
+  "format": "html",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-gridops"
+  },
+  "access_item_ids": [
+    "cf-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "kiran.rao",
+      "role": "author"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "contributor"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2026-05-24T10:00:00+00:00",
+  "updated_at": "2026-07-03T10:00:00+00:00",
+  "event_at": "2026-07-03T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "space": "GOPS",
+    "page_path": "/GOPS/SCADA Access and Seats",
+    "parent_page_id": null,
+    "labels": [
+      "scada"
+    ]
+  }
+}

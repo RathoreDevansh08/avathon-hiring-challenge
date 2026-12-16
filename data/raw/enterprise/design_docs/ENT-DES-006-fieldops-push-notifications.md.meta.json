@@ -1,0 +1,44 @@
+{
+  "doc_id": "ENT-DES-006",
+  "sub_type": "design_doc",
+  "title": "FieldOps Push Notifications",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/ENT-DES-006",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "mei.chen",
+      "role": "author"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-08-13T00:00:00+00:00",
+  "updated_at": "2026-09-10T04:00:00+00:00",
+  "event_at": "2026-09-10T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "proposed",
+    "components": [
+      "sys:fieldops-app"
+    ]
+  }
+}

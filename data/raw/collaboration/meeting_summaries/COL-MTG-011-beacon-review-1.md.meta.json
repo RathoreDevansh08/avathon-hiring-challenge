@@ -1,0 +1,71 @@
+{
+  "doc_id": "COL-MTG-011",
+  "sub_type": "meeting",
+  "title": "Beacon review #1",
+  "source_system": "teams_meetings",
+  "source_url": "https://teams.example/l/meeting/mtg-beacon-review/COL-MTG-011",
+  "format": "md",
+  "container": {
+    "kind": "meeting_series",
+    "id": "mtg-beacon-review"
+  },
+  "access_item_ids": [
+    "mtg-beacon-review"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "organizer"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "mei.chen",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "tomas.lindqvist",
+      "role": "attendee",
+      "attrs": {
+        "required": true,
+        "attended": true
+      }
+    },
+    {
+      "person": "mei.chen",
+      "role": "presenter"
+    }
+  ],
+  "created_at": "2026-07-01T13:00:00+00:00",
+  "updated_at": "2026-07-07T14:05:00+00:00",
+  "event_at": "2026-07-07T13:00:00+00:00",
+  "thread_id": null,
+  "series_id": "series-beacon-review",
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "occurrence_no": 1,
+    "duration_min": 45,
+    "location": "Teams",
+    "agenda": [
+      "Pilot status",
+      "Offline window"
+    ]
+  }
+}

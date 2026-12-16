@@ -1,0 +1,52 @@
+{
+  "doc_id": "KNW-CNF-002",
+  "sub_type": "confluence_page",
+  "title": "Atlas FAQ",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-platform/KNW-CNF-002",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-platform"
+  },
+  "access_item_ids": [
+    "cf-platform"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "author"
+    },
+    {
+      "person": "mei.chen",
+      "role": "contributor"
+    },
+    {
+      "person": "mei.chen",
+      "role": "last_editor"
+    }
+  ],
+  "created_at": "2026-04-05T10:00:00+00:00",
+  "updated_at": "2026-05-15T10:00:00+00:00",
+  "event_at": "2026-05-15T10:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": "KNW-CNF-001",
+  "version": "1",
+  "supersedes": null,
+  "attachments": [],
+  "references": [
+    "KNW-CNF-001"
+  ],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "space": "PLAT",
+    "page_path": "/PLAT/Atlas FAQ",
+    "parent_page_id": "KNW-CNF-001",
+    "labels": [
+      "atlas"
+    ]
+  }
+}

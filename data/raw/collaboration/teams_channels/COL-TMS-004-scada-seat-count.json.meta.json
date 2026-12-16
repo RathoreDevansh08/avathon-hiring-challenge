@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-004",
+  "sub_type": "teams_thread",
+  "title": "SCADA seat count",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-legal/COL-TMS-004",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-legal"
+  },
+  "access_item_ids": [
+    "chan-legal"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "david.okoye",
+      "role": "participant"
+    },
+    {
+      "person": "priya.nair",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-05-06T09:10:00+00:00",
+  "updated_at": "2026-05-06T09:52:00+00:00",
+  "event_at": "2026-05-06T09:50:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#legal-procurement",
+    "team": "Avathon Legal & Procurement",
+    "message_count": 4,
+    "reply_count": 3
+  }
+}

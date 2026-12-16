@@ -1,0 +1,25 @@
+{
+  "subject": "Beacon pilot feedback round",
+  "mailbox": "mail-field",
+  "thread_id": "COL-EML-026",
+  "messages": [
+    {
+      "from": "lena.vogel@avathon.example",
+      "to": [
+        "jonas.weber@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-30T05:00:00+00:00",
+      "body": "Hi Jonas,\n\nJonas, please collect feedback from the Project Beacon pilot crew this week.\n\nThis thread gathers input from field staff testing the new mobile application. The focus is on usability during site visits, specifically how well the interface handles offline data entry and photo uploads. Early observations suggest some friction when navigating complex forms under varying lighting conditions.\n\nMei will join the feedback call on Friday.\n\nBest regards,\nLena Vogel"
+    },
+    {
+      "from": "jonas.weber@avathon.example",
+      "to": [
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-07-30T08:00:00+00:00",
+      "body": "Thanks. Responses highlight the need for clearer error messages when connectivity drops. Several users noted that the current layout forces excessive scrolling, which slows down routine inspections. Feedback will inform the next update cycle, prioritizing streamlined workflows and improved load times for critical maintenance tasks.\n\nJonas Weber"
+    }
+  ]
+}

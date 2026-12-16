@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-SOP-005",
+  "sub_type": "sop",
+  "title": "Inverter Firmware Rollout SOP",
+  "source_system": "confluence",
+  "source_url": "https://avathon.atlassian.example/wiki/cf-gridops/ENT-SOP-005",
+  "format": "md",
+  "container": {
+    "kind": "confluence_space",
+    "id": "cf-gridops"
+  },
+  "access_item_ids": [
+    "cf-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "anna.berg",
+      "role": "owner"
+    },
+    {
+      "person": "anna.berg",
+      "role": "author"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-02-12T08:00:00+00:00",
+  "updated_at": "2026-03-07T08:00:00+00:00",
+  "event_at": "2026-03-05T08:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1.0",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "active",
+    "process_area": "grid operations",
+    "review_due": "2027-03-05"
+  }
+}

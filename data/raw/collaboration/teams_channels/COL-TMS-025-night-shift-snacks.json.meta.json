@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-025",
+  "sub_type": "teams_thread",
+  "title": "Night shift snacks",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-grid-ops/COL-TMS-025",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-grid-ops"
+  },
+  "access_item_ids": [
+    "chan-grid-ops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "kiran.rao",
+      "role": "participant"
+    },
+    {
+      "person": "anna.berg",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-06-11T21:30:00+00:00",
+  "updated_at": "2026-06-11T22:12:00+00:00",
+  "event_at": "2026-06-11T22:10:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#grid-ops",
+    "team": "Avathon Grid Operations",
+    "message_count": 2,
+    "reply_count": 1
+  }
+}

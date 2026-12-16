@@ -1,0 +1,18 @@
+{
+  "subject": "HelioServe licence renewal 2026-2028",
+  "mailbox": "mail-legal",
+  "thread_id": "th-helio-renewal",
+  "messages": [
+    {
+      "from": "m.keller@helioserve.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [
+        "priya.nair@avathon.example"
+      ],
+      "sent_at": "2026-06-10T13:00:00+00:00",
+      "body": "Hi David,\n\nDear David, please find the renewed HelioServe GmbH licence attached.\n\nThe vendor has issued a renewed licence agreement for our review. This document covers the upcoming term and confirms continued access to the current software suite. Please note that no significant changes were made to the underlying terms or conditions compared to the previous cycle.\n\nThe renewed GridView SCADA licence raises the seat count to 48 named operators.\n\nThe renewed HelioServe licence costs EUR 171,000 per year.\n\nBest regards,\nMartin Keller"
+    }
+  ]
+}

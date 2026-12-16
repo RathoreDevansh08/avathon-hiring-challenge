@@ -1,0 +1,57 @@
+{
+  "doc_id": "ENT-CON-002",
+  "sub_type": "contract",
+  "title": "Voltix Master Services Agreement",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-legal-contracts/ENT-CON-002",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-legal-contracts"
+  },
+  "access_item_ids": [
+    "sp-legal-contracts"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "priya.nair",
+      "role": "owner"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "signatory"
+    },
+    {
+      "person": "ext:j.okafor@voltix.example",
+      "role": "signatory"
+    },
+    {
+      "person": "david.okoye",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2023-12-16T00:00:00+00:00",
+  "updated_at": "2024-01-10T00:00:00+00:00",
+  "event_at": "2024-01-15T00:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "contract_type": "msa",
+    "counterparty": "org:voltix",
+    "value_amount": null,
+    "currency": null,
+    "effective_date": "2024-01-15",
+    "expiry_date": "2027-01-14",
+    "renewal_notice_days": 120,
+    "auto_renew": false,
+    "status": "active"
+  }
+}

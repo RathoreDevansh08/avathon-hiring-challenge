@@ -1,0 +1,50 @@
+{
+  "team": "Avathon Legal & Procurement",
+  "channel": "#legal-procurement",
+  "thread_id": "COL-TMS-001",
+  "topic": "Voltix notice clause",
+  "messages": [
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-08-25T15:00:00+00:00",
+      "text": "before we open talks, can someone confirm the notice terms?",
+      "reply_to": null
+    },
+    {
+      "author": "Sofia Russo",
+      "author_id": "sofia.russo",
+      "posted_at": "2026-08-25T15:08:00+00:00",
+      "text": "The current draft requires a lengthy advance warning before we can terminate for convenience. Legal feels this creates too much risk if a supplier stops performing to standard. We need to tighten that period so we can act quickly without triggering heavy penalties.",
+      "reply_to": 0
+    },
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-08-25T15:16:00+00:00",
+      "text": "The Voltix maintenance agreement renews automatically unless either party gives 90 days written notice before expiry.",
+      "reply_to": 0
+    },
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-08-25T15:24:00+00:00",
+      "text": "checked the Voltix Inverter Maintenance Agreement 2025 (ENT-CON-001).",
+      "reply_to": 0
+    },
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-08-25T15:32:00+00:00",
+      "text": "good, that gives us until the end of the year.",
+      "reply_to": 0
+    },
+    {
+      "author": "David Okoye",
+      "author_id": "david.okoye",
+      "posted_at": "2026-08-25T15:40:00+00:00",
+      "text": "Counterparties often push back on short notice windows, claiming they require time to wind down operations. We should propose a middle ground that protects our operational flexibility while still giving the vendor a fair chance to transition their staff and resources.",
+      "reply_to": 0
+    }
+  ]
+}

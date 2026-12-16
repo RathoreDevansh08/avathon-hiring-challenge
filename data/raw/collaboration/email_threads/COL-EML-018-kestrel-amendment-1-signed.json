@@ -1,0 +1,26 @@
+{
+  "subject": "Kestrel amendment 1 signed",
+  "mailbox": "mail-field",
+  "thread_id": "COL-EML-018",
+  "messages": [
+    {
+      "from": "david.okoye@avathon.example",
+      "to": [
+        "lena.vogel@avathon.example",
+        "jonas.weber@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-08-20T07:00:00+00:00",
+      "body": "Hi Lena,\n\nHi Lena, the Kestrel amendment is signed and attached.\n\nThe logistics amendment has been fully executed and is now active. All parties have agreed to the revised delivery windows and site access protocols. This update reflects the latest operational constraints and ensures smoother coordination for upcoming maintenance activities.\n\nAmendment 1 adds next-day delivery to Harbor Wind Farm for critical spare parts.\n\nBest regards,\nDavid Okoye"
+    },
+    {
+      "from": "lena.vogel@avathon.example",
+      "to": [
+        "david.okoye@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-08-20T10:00:00+00:00",
+      "body": "Thanks. Field service teams should align their scheduling with the new terms immediately. Any previous arrangements are void unless explicitly carried over. Please confirm receipt and adjust your internal planning accordingly to avoid any conflicts or delays in deployment.\n\nLena Vogel"
+    }
+  ]
+}

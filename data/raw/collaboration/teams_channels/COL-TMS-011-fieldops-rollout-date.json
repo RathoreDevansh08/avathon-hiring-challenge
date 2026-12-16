@@ -1,0 +1,36 @@
+{
+  "team": "Avathon Field Service",
+  "channel": "#field-service",
+  "thread_id": "COL-TMS-011",
+  "topic": "FieldOps rollout date",
+  "messages": [
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-08-26T09:20:00+00:00",
+      "text": "the pilot went well, so we are rolling out FieldKit on the new app.",
+      "reply_to": null
+    },
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-08-26T09:33:20+00:00",
+      "text": "Rollout of the latest field application update is now complete across all operational zones. Every technician has verified successful installation on their assigned devices. Quality checks confirmed that diagnostic tools sync correctly with central systems before the start of each shift.",
+      "reply_to": 0
+    },
+    {
+      "author": "Lena Vogel",
+      "author_id": "lena.vogel",
+      "posted_at": "2026-08-26T09:46:40+00:00",
+      "text": "The FieldOps app rolls out to all field technicians on 2026-10-01.",
+      "reply_to": 0
+    },
+    {
+      "author": "Marco Silva",
+      "author_id": "marco.silva",
+      "posted_at": "2026-08-26T10:00:00+00:00",
+      "text": "Support teams reported no critical issues during the initial deployment window. User feedback has been positive, highlighting improved navigation and faster data entry. We will monitor system performance over the next few days to ensure stability continues before closing this rollout phase.",
+      "reply_to": 0
+    }
+  ]
+}

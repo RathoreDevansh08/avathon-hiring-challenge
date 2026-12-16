@@ -1,0 +1,24 @@
+{
+  "repo": "avathon/fieldops-app",
+  "number": 7,
+  "title": "Offline sync loses edits",
+  "state": "closed",
+  "labels": [
+    "bug",
+    "sync"
+  ],
+  "milestone": "Beacon pilot",
+  "author": "jonas.weber",
+  "assignees": [
+    "mei.chen"
+  ],
+  "created_at": "2026-06-29T10:00:00+00:00",
+  "closed_at": "2026-07-16T15:00:00+00:00",
+  "body": "Lena reports the pilot crew at HWF is affected by the Offline Sync bug.\n\nThis GitHub issue covers edits lost when a mobile app syncs. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.",
+  "comments": [
+    {
+      "author": "mei.chen",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

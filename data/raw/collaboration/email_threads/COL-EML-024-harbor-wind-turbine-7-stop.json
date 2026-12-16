@@ -1,0 +1,25 @@
+{
+  "subject": "Harbor Wind turbine 7 stop",
+  "mailbox": "mail-field",
+  "thread_id": "COL-EML-024",
+  "messages": [
+    {
+      "from": "jonas.weber@avathon.example",
+      "to": [
+        "lena.vogel@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-05-12T14:40:00+00:00",
+      "body": "Hi Lena,\n\nL. Vogel, short report from Harbor Wind today.\n\nThe on-site team flagged an unexpected halt during routine monitoring. Initial diagnostics pointed to a mechanical fault in the drivetrain. Safety protocols were triggered immediately, isolating the unit from the grid to prevent further damage. The crew secured the area and began a detailed inspection of the affected components to determine the root cause.\n\nA blade pitch sensor fault stopped turbine 7 at Harbor Wind Farm for 3 hours on 2026-05-12.\n\nBest regards,\nJonas Weber"
+    },
+    {
+      "from": "lena.vogel@avathon.example",
+      "to": [
+        "jonas.weber@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-05-12T17:40:00+00:00",
+      "body": "Thanks. Preliminary assessments suggest the issue stems from wear in the main bearing assembly. Replacement parts have been requested from the central warehouse. The repair crew will proceed once the components arrive on site. Estimated downtime remains under review, with updates to be shared with operations management as the work progresses.\n\nLena Vogel"
+    }
+  ]
+}

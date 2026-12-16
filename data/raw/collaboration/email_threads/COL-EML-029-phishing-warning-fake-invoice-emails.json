@@ -1,0 +1,26 @@
+{
+  "subject": "Phishing warning: fake invoice emails",
+  "mailbox": "mail-allhands",
+  "thread_id": "COL-EML-029",
+  "messages": [
+    {
+      "from": "omar.haddad@avathon.example",
+      "to": [
+        "priya.nair@avathon.example",
+        "rahul.mehta@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-04T08:20:00+00:00",
+      "body": "Hi Priya,\n\nRecent activity has shown a rise in deceptive messages impersonating our billing department. These communications often contain links to fraudulent payment portals designed to harvest sensitive credentials. Staff should treat any unexpected financial request with immediate suspicion and verify details through established internal channels before responding.\n\nBest regards,\nOmar Haddad"
+    },
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "omar.haddad@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-03-04T11:20:00+00:00",
+      "body": "Thanks. To protect our systems, please avoid clicking attachments or links in unsolicited messages. If you encounter such communications, forward them to the security team for analysis. This proactive approach helps us identify threats early and ensures that our operational data remains secure against evolving cyber risks.\n\nPriya Nair"
+    }
+  ]
+}

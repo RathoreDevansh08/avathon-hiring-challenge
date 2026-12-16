@@ -1,0 +1,48 @@
+{
+  "doc_id": "COL-EML-035",
+  "sub_type": "email_thread",
+  "title": "Summer holiday schedule",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-allhands/COL-EML-035",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-allhands"
+  },
+  "access_item_ids": [
+    "mail-allhands"
+  ],
+  "owning_team": "legal-procurement",
+  "people": [
+    {
+      "person": "priya.nair",
+      "role": "sender"
+    },
+    {
+      "person": "sofia.russo",
+      "role": "recipient"
+    },
+    {
+      "person": "david.okoye",
+      "role": "recipient"
+    }
+  ],
+  "created_at": "2026-05-28T06:00:00+00:00",
+  "updated_at": "2026-05-28T09:02:00+00:00",
+  "event_at": "2026-05-28T09:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "subject": "Summer holiday schedule",
+    "mailbox_group": "mail-allhands",
+    "message_count": 2,
+    "has_attachments": false
+  }
+}

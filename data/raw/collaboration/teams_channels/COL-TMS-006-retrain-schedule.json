@@ -1,0 +1,43 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-006",
+  "topic": "Retrain schedule",
+  "messages": [
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-03-25T12:50:00+00:00",
+      "text": "when does the FCE retrain again?",
+      "reply_to": null
+    },
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-03-25T13:00:00+00:00",
+      "text": "The team is reviewing the upcoming retraining cycle to ensure alignment with current operational needs. We need to confirm that the data pipelines are stable before initiating the next phase. Early coordination helps prevent unexpected delays in the deployment process.",
+      "reply_to": 0
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-03-25T13:10:00+00:00",
+      "text": "The Forecast Engine retrains its models nightly at 02:00 UTC.",
+      "reply_to": 0
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-03-25T13:20:00+00:00",
+      "text": "and it finishes well before the day-ahead deadline.",
+      "reply_to": 0
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-03-25T13:30:00+00:00",
+      "text": "Feedback from field operations suggests that the current model performance remains solid. However, we should monitor for any drift indicators before the next scheduled update. Keeping communication open ensures everyone stays informed about the progress and potential adjustments.",
+      "reply_to": 0
+    }
+  ]
+}

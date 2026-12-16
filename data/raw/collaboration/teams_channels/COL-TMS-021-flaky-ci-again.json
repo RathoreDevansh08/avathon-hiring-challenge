@@ -1,0 +1,22 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-021",
+  "topic": "Flaky CI again",
+  "messages": [
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-02-24T10:00:00+00:00",
+      "text": "The build environment has been unstable again, causing intermittent failures that do not appear in local testing. We need to investigate whether the issue stems from resource contention or network latency within the isolated container. Please share any recent logs or configuration changes that might correlate with these sporadic crashes, as this is blocking everyone downstream and slowing down our release cadence significantly today.",
+      "reply_to": null
+    },
+    {
+      "author": "Omar Haddad",
+      "author_id": "omar.haddad",
+      "posted_at": "2026-02-24T10:40:00+00:00",
+      "text": "We should prioritize stabilizing the pipeline before adding new features to the test suite. It is frustrating to see valid code rejected due to infrastructure flakiness rather than actual bugs. A quick review of the service dependencies and timeout settings might reveal the root cause. Let us coordinate on a fix so we can restore confidence in the automated checks and prevent further delays for the broader engineering team.",
+      "reply_to": 0
+    }
+  ]
+}

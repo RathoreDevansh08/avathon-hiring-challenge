@@ -1,0 +1,56 @@
+{
+  "doc_id": "COL-EML-011",
+  "sub_type": "email_thread",
+  "title": "RE: RE: Urgent: North Ridge inverter trips",
+  "source_system": "outlook",
+  "source_url": "https://outlook.office.example/mail/mail-gridops/COL-EML-011",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "mail-gridops"
+  },
+  "access_item_ids": [
+    "mail-gridops"
+  ],
+  "owning_team": "grid-ops",
+  "people": [
+    {
+      "person": "rahul.mehta",
+      "role": "sender"
+    },
+    {
+      "person": "ext:r.tanaka@voltix.example",
+      "role": "recipient"
+    },
+    {
+      "person": "anna.berg",
+      "role": "cc"
+    },
+    {
+      "person": "kiran.rao",
+      "role": "cc"
+    },
+    {
+      "person": "jonas.weber",
+      "role": "mentioned"
+    }
+  ],
+  "created_at": "2026-02-03T15:10:00+00:00",
+  "updated_at": "2026-02-03T15:12:00+00:00",
+  "event_at": "2026-02-03T15:10:00+00:00",
+  "thread_id": "th-firmware-321",
+  "series_id": null,
+  "parent_id": "COL-EML-010",
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "confidential",
+  "attributes": {
+    "subject": "RE: RE: Urgent: North Ridge inverter trips",
+    "mailbox_group": "mail-gridops",
+    "message_count": 1,
+    "has_attachments": false
+  }
+}

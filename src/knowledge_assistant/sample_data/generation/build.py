@@ -138,12 +138,22 @@ class GenerationResult:
     files: list[Path] = field(default_factory=list)
 
 
-def generate(data_root: Path, llm_factory: Callable[[], LLMClient] | None) -> GenerationResult:
+def generate(
+    data_root: Path,
+    llm_factory: Callable[[], LLMClient] | None,
+    *,
+    llm_interval_s: float = 0.0,
+) -> GenerationResult:
     seed = load_seed(data_root / SEED_DIR)
     names = NameRegistry.from_seed(seed)
     access_kind = {item.id: item.kind for item in seed.access_items}
     banned = [form for form in names.all_surface_forms()]
-    prose = ProseSource(data_root / PROSE_CACHE, ProseSanitizer(banned), llm_factory)
+    prose = ProseSource(
+        data_root / PROSE_CACHE,
+        ProseSanitizer(banned),
+        llm_factory,
+        min_interval_s=llm_interval_s,
+    )
     renderer = PlaceholderRenderer(names)
     plans = all_plans()
     by_id = {p.doc_id: p for p in plans}

@@ -1,0 +1,47 @@
+{
+  "doc_id": "ENT-SOP-011",
+  "sub_type": "sop",
+  "title": "Field Safety PPE SOP",
+  "source_system": "sharepoint",
+  "source_url": "https://avathon.sharepoint.example/doc/sp-field-service/ENT-SOP-011",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "sp-field-service"
+  },
+  "access_item_ids": [
+    "sp-field-service"
+  ],
+  "owning_team": "field-service",
+  "people": [
+    {
+      "person": "lena.vogel",
+      "role": "owner"
+    },
+    {
+      "person": "lena.vogel",
+      "role": "author"
+    },
+    {
+      "person": "rahul.mehta",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2025-01-11T08:00:00+00:00",
+  "updated_at": "2025-02-03T08:00:00+00:00",
+  "event_at": "2025-02-01T08:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": "1.0",
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "status": "active",
+    "process_area": "field service",
+    "review_due": "2026-02-01"
+  }
+}

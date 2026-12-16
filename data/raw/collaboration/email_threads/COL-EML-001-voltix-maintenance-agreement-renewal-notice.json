@@ -1,0 +1,18 @@
+{
+  "subject": "Voltix maintenance agreement - renewal notice",
+  "mailbox": "mail-legal",
+  "thread_id": "th-voltix-renewal",
+  "messages": [
+    {
+      "from": "priya.nair@avathon.example",
+      "to": [
+        "j.okafor@voltix.example"
+      ],
+      "cc": [
+        "sofia.russo@avathon.example"
+      ],
+      "sent_at": "2026-09-01T09:10:00+00:00",
+      "body": "Hi Joy,\n\nHi Joy Okafor, we would like to open the renewal discussion for the Voltix Ltd inverter maintenance agreement. The signed agreement is attached for reference.\n\nWe are preparing to initiate discussions regarding the upcoming service agreement extension with our current inverter maintenance provider. The goal is to ensure continuity of support while exploring potential adjustments to scope and response times. This outreach aims to align expectations before formal negotiations begin.\n\nThe notice deadline for the Voltix maintenance agreement is 2026-12-31.\n\nOur internal renewal deadline is 2026-12-31.\n\nBest regards,\nPriya Nair"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ cannot contradict a planted fact or add mentions the extraction ground truth doe
 
 import json
 import re
+import time
 import unicodedata
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -84,12 +85,17 @@ class ProseSource:
         llm_factory: Callable[[], LLMClient] | None,
         *,
         tier: Tier = "fast",
+        min_interval_s: float = 0.0,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._cache_path = cache_path
         self._sanitizer = sanitizer
         self._llm_factory = llm_factory
         self._llm: LLMClient | None = None
         self._llm_disabled = llm_factory is None
+        self._min_interval_s = min_interval_s
+        self._sleep = sleep
+        self._llm_calls = 0
         self._tier = tier
         self._cache: dict[str, dict[str, object]] = {}
         if cache_path.is_file():
@@ -103,8 +109,9 @@ class ProseSource:
             source = [str(p) for p in raw] if isinstance(raw, list) else []
         else:
             source = self._generate(kind, brief)
-            self._cache[doc_id] = {"key": key, "paragraphs": source}
-            self._save()
+            if source:  # failures are not cached, so the next run retries them
+                self._cache[doc_id] = {"key": key, "paragraphs": source}
+                self._save()
         cleaned = [p for p in (self._sanitizer.clean(s) for s in source) if len(p) > 40]
         fallback = fallback_paragraphs(kind, brief)
         while len(cleaned) < 2:
@@ -115,6 +122,9 @@ class ProseSource:
         llm = self._client()
         if llm is None:
             return []
+        if self._llm_calls and self._min_interval_s:
+            self._sleep(self._min_interval_s)  # pace calls to stay under the provider rate limit
+        self._llm_calls += 1
         messages = [
             Message(role="system", content=SYSTEM_PROMPT),
             Message(role="user", content=USER_PROMPT.format(kind=kind, brief=brief)),
@@ -147,5 +157,6 @@ class ProseSource:
     def _save(self) -> None:
         self._cache_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self._cache_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self._cache, indent=1, sort_keys=True), encoding="utf-8")
+        payload = json.dumps(self._cache, indent=1, sort_keys=True) + "\n"
+        tmp.write_text(payload, encoding="utf-8")
         tmp.replace(self._cache_path)

@@ -1,0 +1,44 @@
+{
+  "doc_id": "COL-TMS-022",
+  "sub_type": "teams_thread",
+  "title": "Laptop refresh",
+  "source_system": "teams",
+  "source_url": "https://teams.example/l/message/chan-platform-eng/COL-TMS-022",
+  "format": "json",
+  "container": {
+    "kind": "channel",
+    "id": "chan-platform-eng"
+  },
+  "access_item_ids": [
+    "chan-platform-eng"
+  ],
+  "owning_team": "platform-eng",
+  "people": [
+    {
+      "person": "tomas.lindqvist",
+      "role": "participant"
+    },
+    {
+      "person": "mei.chen",
+      "role": "participant"
+    }
+  ],
+  "created_at": "2026-04-27T11:20:00+00:00",
+  "updated_at": "2026-04-27T12:02:00+00:00",
+  "event_at": "2026-04-27T12:00:00+00:00",
+  "thread_id": null,
+  "series_id": null,
+  "parent_id": null,
+  "version": null,
+  "supersedes": null,
+  "attachments": [],
+  "references": [],
+  "language": "en",
+  "sensitivity": "internal",
+  "attributes": {
+    "channel": "#platform-eng",
+    "team": "Avathon Platform Engineering",
+    "message_count": 2,
+    "reply_count": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "repo": "avathon/forecast-engine",
+  "number": 33,
+  "title": "Deduplicate alarms in alert router",
+  "state": "merged",
+  "labels": [
+    "alerts"
+  ],
+  "author": "omar.haddad",
+  "reviewers": [
+    "mei.chen",
+    "anna.berg"
+  ],
+  "assignees": [],
+  "base": "main",
+  "files_changed": [
+    "alert_router/dedup.py",
+    "alert_router/README.md"
+  ],
+  "closes": [
+    "#24"
+  ],
+  "created_at": "2026-03-10T11:00:00+00:00",
+  "body": "Closes #24.\n\nThis GitHub pull request covers implementing alarm deduplication. It records the current position so that colleagues who were not involved can follow the reasoning and pick up the open points.\n\nImplements the Alert Router Redesign.",
+  "reviews": [
+    {
+      "author": "mei.chen",
+      "state": "approved",
+      "body": "Questions or corrections should go to the document owner. The content is reviewed regularly and updated when the underlying situation changes."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "team": "Avathon Platform Engineering",
+  "channel": "#platform-eng",
+  "thread_id": "COL-TMS-003",
+  "topic": "Renewal scheduler lead time",
+  "messages": [
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-04-16T09:40:00+00:00",
+      "text": "The team discussed how current manual follow-ups create unnecessary delays in the workflow. Several members noted that inconsistent timing leads to missed deadlines and increased administrative overhead. Agreeing on a standardized automated approach seems like the most practical next step to reduce friction and improve overall operational efficiency.",
+      "reply_to": null
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-04-16T09:50:00+00:00",
+      "text": "The renewal scheduler sends the first reminder 120 days before a contract's notice deadline.",
+      "reply_to": 0
+    },
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-04-16T10:00:00+00:00",
+      "text": "per the Renewal Reminder Service Design v2,",
+      "reply_to": 0
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-04-16T10:10:00+00:00",
+      "text": "makes sense, legal asked for a long runway.",
+      "reply_to": 0
+    },
+    {
+      "author": "Tomas Lindqvist",
+      "author_id": "tomas.lindqvist",
+      "posted_at": "2026-04-16T10:20:00+00:00",
+      "text": "We should aim for a balance that gives stakeholders enough time to prepare without feeling rushed. Setting the reminder interval too short might cause panic, while too long could result in forgotten tasks. We need to find a middle ground that feels natural and supports a steady, predictable pace for everyone involved in the process.",
+      "reply_to": 0
+    }
+  ]
+}

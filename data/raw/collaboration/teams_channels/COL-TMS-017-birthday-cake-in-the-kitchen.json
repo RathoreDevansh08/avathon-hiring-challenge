@@ -1,0 +1,22 @@
+{
+  "team": "Avathon",
+  "channel": "#general",
+  "thread_id": "COL-TMS-017",
+  "topic": "Birthday cake in the kitchen",
+  "messages": [
+    {
+      "author": "Priya Nair",
+      "author_id": "priya.nair",
+      "posted_at": "2026-02-11T13:20:00+00:00",
+      "text": "The kitchen filled with the smell of fresh coffee and frosting as colleagues gathered around the counter. Laughter echoed off the tiled walls, creating a warm atmosphere that felt distinct from the usual operational hum. Small conversations overlapped, highlighting a moment of genuine connection away from the workstations.",
+      "reply_to": null
+    },
+    {
+      "author": "Mei Chen",
+      "author_id": "mei.chen",
+      "posted_at": "2026-02-11T14:00:00+00:00",
+      "text": "A simple card was passed around, collecting well-wishes without any formal ceremony. The shared moment served as a brief pause in the daily routine, allowing the team to reconnect on a personal level. Such informal interactions often help maintain morale and a sense of community within the group.",
+      "reply_to": 0
+    }
+  ]
+}

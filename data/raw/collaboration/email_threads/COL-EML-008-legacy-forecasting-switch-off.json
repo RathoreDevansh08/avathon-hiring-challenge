@@ -1,0 +1,28 @@
+{
+  "subject": "Legacy forecasting switch-off",
+  "mailbox": "mail-gridops",
+  "thread_id": "COL-EML-008",
+  "messages": [
+    {
+      "from": "rahul.mehta@avathon.example",
+      "to": [
+        "anna.berg@avathon.example",
+        "kiran.rao@avathon.example"
+      ],
+      "cc": [
+        "tomas.lindqvist@avathon.example"
+      ],
+      "sent_at": "2026-06-24T05:30:00+00:00",
+      "body": "Hi Anna,\n\nWe are writing to confirm the upcoming discontinuation of our older weather prediction tool. This service has served the team well for several years but is now being phased out to align with our current operational standards and security requirements. Users should expect a gradual reduction in support as we prepare for the final shutdown.\n\nThe legacy forecasting service will be switched off on 2026-07-15.\n\nFollowing up on Atlas steering committee #4 (COL-MTG-007):\n\nPlease move any remaining dashboards to Avathon GridSight before then.\n\nM. Chen can help migrate saved views.\n\nBest regards,\nRahul Mehta"
+    },
+    {
+      "from": "anna.berg@avathon.example",
+      "to": [
+        "rahul.mehta@avathon.example"
+      ],
+      "cc": [],
+      "sent_at": "2026-06-24T08:30:00+00:00",
+      "body": "Thanks. The migration to our modern platform is already underway, and most teams have completed the transition. Any remaining dependencies on the legacy system must be addressed promptly to avoid service interruptions. We recommend reviewing all automated workflows and manual reports to ensure full compatibility with the new environment before the retirement date.\n\nAnna Berg"
+    }
+  ]
+}
