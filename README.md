@@ -708,8 +708,14 @@ per-hop limits and a 2 s timeout:
 
 ### Example subgraph (real corpus ids)
 
-The Voltix renewal around contract `ENT-CON-001`, from the sidecars and `data/planted_links.yaml`.
-Solid edges come from system metadata. The dashed edge is mention-derived (found by extraction).
+The Voltix renewal around contract `ENT-CON-001`, drawn from the live Neo4j graph after ingesting
+the sample corpus. Every edge shown exists in the database. For readability the picture leaves out
+`MENTIONS_*` edges, most `SIMILAR_TO` edges and some attendances.
+
+![Knowledge graph around the Voltix contract ENT-CON-001](docs/images/knowledge-graph.png)
+
+The same neighbourhood as a diagram, from the sidecars and `data/planted_links.yaml`. Solid edges
+come from system metadata. The dashed edge is mention-derived (found by extraction).
 
 ```mermaid
 flowchart LR
