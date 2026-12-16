@@ -18,9 +18,10 @@ from sqlalchemy import Engine
 
 from knowledge_assistant.identity import AccessContext
 from knowledge_assistant.ingestion import search_registry
-from knowledge_assistant.platform import Embedder
+from knowledge_assistant.platform import Embedder, Reranker
 from knowledge_assistant.retrieval.filters import CompiledFilters, compile_filters
 from knowledge_assistant.retrieval.graph import (
+    ALL_LINK_TYPES,
     DocsByEntityParams,
     DocsByPersonParams,
     GraphRunner,
@@ -45,11 +46,17 @@ from knowledge_assistant.retrieval.ranking import (
     Anchored,
     Candidates,
     Hit,
+    Reach,
+    add_neighbours,
+    apply_demotion,
     assign_scores,
     collect,
     cut,
+    doc_scores,
     merge_anchor_paths,
+    neighbour_scores,
     ordered,
+    superseded_docs,
 )
 from knowledge_assistant.retrieval.repository import (
     ChunkScore,
@@ -57,7 +64,14 @@ from knowledge_assistant.retrieval.repository import (
     SearchRepository,
     snippet_from_text,
 )
-from knowledge_assistant.retrieval.scoring import overfetch
+from knowledge_assistant.retrieval.scoring import (
+    EXPANSION_MAX_HOPS,
+    EXPANSION_SEEDS,
+    format_path,
+    overfetch,
+    ranked,
+    rerank_pool_size,
+)
 from knowledge_assistant.telemetry import RetrievalEvent
 
 Recorder = Callable[[RetrievalEvent], None]
@@ -102,6 +116,7 @@ class RetrievalService:
         graph: GraphTemplates,
         embedder: Embedder,
         *,
+        reranker: Reranker,
         record: Recorder,
         trace_id: TraceIdSource,
         registry_search: RegistrySearch = search_registry,
@@ -110,6 +125,7 @@ class RetrievalService:
         self._repo = repository
         self._graph = graph
         self._embedder = embedder
+        self._reranker = reranker
         self._record = record
         self._trace_id = trace_id
         self._clock = clock
@@ -121,6 +137,7 @@ class RetrievalService:
         engine: Engine,
         driver: Driver,
         embedder: Embedder,
+        reranker: Reranker,
         *,
         record: Recorder,
         trace_id: TraceIdSource,
@@ -130,6 +147,7 @@ class RetrievalService:
             SearchRepository(engine),
             GraphTemplates(GraphRunner(driver).run),
             embedder,
+            reranker=reranker,
             record=record,
             trace_id=trace_id,
             registry_search=registry_search,
@@ -217,7 +235,15 @@ class RetrievalService:
         with timer.stage("fuse"):
             cands: Candidates = collect(fts, semantic, anchored, unit=unit)
             assign_scores(cands, req.mode)
-            hits = ordered(cands.hits.values())
+        if req.graph_expand:
+            with timer.stage("expand"):
+                self._expand(cands, ctx, where, vector, unit=unit)
+        hits = ordered(cands.hits.values())
+        if req.rerank:
+            with timer.stage("rerank"):
+                hits = self._rerank(req.query, hits, where, req.k)
+        with timer.stage("demote"):
+            hits = self._demote(hits, where)
         total = len({h.doc_id for h in hits})
         return _Ranked(cut(hits, k=req.k, min_score=req.min_score), where, total, timer)
 
@@ -277,7 +303,61 @@ class RetrievalService:
 
     @staticmethod
     def _fetch_size(req: SearchRequest) -> int:
+        if req.rerank:
+            return max(overfetch(req.k), rerank_pool_size(req.k))
         return overfetch(req.k)
+
+    def _expand(
+        self,
+        cands: Candidates,
+        ctx: AccessContext,
+        where: CompiledFilters,
+        vector: Sequence[float] | None,
+        *,
+        unit: Unit,
+    ) -> None:
+        """Top-5 seed docs -> neighbours within 2 hops (doc links + shared topics/entities).
+
+        The walk ACL-checks every doc on every path; neighbours then pass the same SQL filters
+        as the seeds before they can join the candidates.
+        """
+        seed_scores = dict(doc_scores(cands.hits.values()))
+        seeds = ranked(seed_scores)[:EXPANSION_SEEDS]
+        if not seeds:
+            return
+        try:
+            reached = self._graph.walk(
+                seeds, ctx, hops=EXPANSION_MAX_HOPS, link_types=ALL_LINK_TYPES, shared=True
+            )
+        except RetrievalError as exc:
+            _log.warning("retrieval.graph_expand_skipped", error=str(exc))
+            return
+        reaches = [
+            Reach(doc_id, p.nodes[0], p.hops, p.weight, format_path(p.nodes, p.rels))
+            for doc_id, (p, _sub_type) in reached.items()
+        ]
+        scores = neighbour_scores(seed_scores, reaches)
+        new_docs = [d for d in scores if d not in seed_scores]
+        chunks = self._repo.best_chunks_for_docs(new_docs, where, vector=vector)
+        add_neighbours(cands, scores, chunks, unit=unit)
+
+    def _rerank(self, query: str, hits: list[Hit], where: CompiledFilters, k: int) -> list[Hit]:
+        """Cross-encoder over the top max(3k, 30) chunks; final order = reranker score."""
+        pool = hits[: rerank_pool_size(k)]
+        rows = self._repo.chunk_rows([h.chunk_id for h in pool if h.chunk_id], where)
+        scored = [h for h in pool if h.chunk_id is not None and h.chunk_id in rows]
+        texts = [rows[h.chunk_id].text for h in scored if h.chunk_id is not None]
+        for hit, score in zip(scored, self._reranker.score(query, texts), strict=True):
+            hit.rerank = score
+            hit.score = score
+        return ordered(scored)
+
+    def _demote(self, hits: list[Hit], where: CompiledFilters) -> list[Hit]:
+        """(new)-[:SUPERSEDES]->(old) with both candidates: the old doc's hits x0.5."""
+        doc_ids = {h.doc_id for h in hits}
+        pairs = self._repo.supersedes_pairs(sorted(doc_ids), where)
+        apply_demotion(hits, superseded_docs(pairs, doc_ids))
+        return ordered(hits)
 
     # --- hydration ------------------------------------------------------------------------
 

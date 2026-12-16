@@ -9,7 +9,7 @@ import pytest
 
 from knowledge_assistant.identity import AccessContext
 from knowledge_assistant.ingestion import RegistryMatch
-from knowledge_assistant.platform import FakeEmbedder
+from knowledge_assistant.platform import FakeEmbedder, FakeReranker
 from knowledge_assistant.retrieval import cypher
 from knowledge_assistant.retrieval.filters import CompiledFilters
 from knowledge_assistant.retrieval.graph import GraphTemplates
@@ -56,6 +56,7 @@ class FakeRepo:
         self.wheres: list[CompiledFilters] = []
         self.supersedes: list[tuple[str, str]] = []
         self.hidden: set[str] = set()
+        self.texts: dict[str, str] = {}
 
     def fts_chunks(self, query: str, where: CompiledFilters, limit: int) -> list[ChunkScore]:
         self.calls.append(f"fts:{limit}")
@@ -84,7 +85,9 @@ class FakeRepo:
     def chunk_rows(self, chunk_ids: Sequence[str], where: CompiledFilters) -> dict[str, ChunkRow]:
         owner = {c.chunk_id: c.doc_id for c in [*self.fts, *self.sem]}
         return {
-            c: ChunkRow(c, owner.get(c, c[2:]), f"text of {c}", "s", 0, 10, ["p"], WHEN)
+            c: ChunkRow(
+                c, owner.get(c, c[2:]), self.texts.get(c, f"text of {c}"), "s", 0, 10, ["p"], WHEN
+            )
             for c in chunk_ids
         }
 
@@ -160,6 +163,7 @@ def service(
         repo,  # duck-typed fake repository
         GraphTemplates(graph_runner),
         FakeEmbedder(384),
+        reranker=FakeReranker(),
         record=events.append,
         trace_id=lambda: UUID(int=7),
         registry_search=registry,
@@ -316,3 +320,69 @@ def test_resolve_mentions_is_recorded(
     refs = service.resolve_mentions("contracts with Voltix", CTX)
     assert [r.id for r in refs] == ["org:voltix"]
     assert events[-1].mode == "mentions"
+
+
+def _link(src: str, dst: str, rel: str = "DISCUSSES") -> dict[str, Any]:
+    return {"src": src, "rel": rel, "forward": False, "dst": dst, "sub_type": "teams_thread"}
+
+
+def test_graph_expansion_adds_filtered_neighbours_with_decayed_scores(
+    service: RetrievalService, repo: FakeRepo, graph_runner: GraphRunnerFake
+) -> None:
+    # hop 1: links, shared; hop 2: links, shared
+    graph_runner.responses = [[_link("D1", "N1"), _link("D1", "NHIDDEN")], [], [], []]
+    repo.hidden = {"NHIDDEN"}
+    out = service.search_documents(
+        SearchRequest(query="voltix", mode="fts", k=10, graph_expand=True), CTX
+    )
+    by_id = {h.doc_id: h for h in out.hits}
+    assert "NHIDDEN" not in by_id
+    assert by_id["N1"].score == pytest.approx(0.9 * 0.5 * 0.9)
+    assert by_id["N1"].match.graph_path == "D1 <- DISCUSSES <- N1"
+    seeds = graph_runner.calls[0][1]["frontier"]
+    assert seeds == ["D1", "D2"]  # top-5 seeds (only two candidates here)
+    assert graph_runner.calls[1][1]["max_degree"] == 50
+
+
+def test_graph_expansion_failure_keeps_the_seed_results(
+    service: RetrievalService, graph_runner: GraphRunnerFake
+) -> None:
+    from knowledge_assistant.retrieval.models import RetrievalError
+
+    def boom(query: str, params: Any) -> list[dict[str, Any]]:
+        raise RetrievalError("graph query failed: TransientError")
+
+    service._graph._run = boom
+    out = service.search_documents(
+        SearchRequest(query="voltix", mode="fts", graph_expand=True), CTX
+    )
+    assert [h.doc_id for h in out.hits] == ["D1", "D2"]
+
+
+def test_rerank_orders_by_cross_encoder_score(service: RetrievalService, repo: FakeRepo) -> None:
+    repo.texts = {"c1": "nothing relevant", "c3": "voltix renewal notice"}
+    out = service.search_documents(
+        SearchRequest(query="voltix renewal", mode="fts", k=5, rerank=True), CTX
+    )
+    assert [h.doc_id for h in out.hits] == ["D2", "D1"]
+    assert out.hits[0].match.rerank == 1.0
+    assert "fts:30" in repo.calls  # pool = max(3k, 30) with k=5
+
+
+def test_superseded_doc_is_demoted(service: RetrievalService, repo: FakeRepo) -> None:
+    repo.fts = [ChunkScore("c1", "OLD", 0.9), ChunkScore("c3", "NEW", 0.6)]
+    repo.supersedes = [("NEW", "OLD")]
+    out = service.search_documents(SearchRequest(query="sop", mode="fts"), CTX)
+    assert [h.doc_id for h in out.hits] == ["NEW", "OLD"]
+    assert out.hits[1].score == pytest.approx(0.45)
+
+
+def test_chunk_mode_supports_expand_rerank_and_demotion(
+    service: RetrievalService, repo: FakeRepo, graph_runner: GraphRunnerFake
+) -> None:
+    graph_runner.responses = [[_link("D1", "N1")], [], [], []]
+    out = service.retrieve_chunks(
+        SearchRequest(query="voltix", mode="fts", graph_expand=True, rerank=True), CTX
+    )
+    assert {h.doc_id for h in out.hits} >= {"D1", "N1"}
+    assert all(h.match.rerank is not None for h in out.hits)

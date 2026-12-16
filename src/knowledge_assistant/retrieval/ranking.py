@@ -10,7 +10,7 @@ from typing import Literal
 
 from knowledge_assistant.retrieval.models import GraphPath, MatchInfo, SearchMode
 from knowledge_assistant.retrieval.repository import ChunkScore
-from knowledge_assistant.retrieval.scoring import demote, reciprocal_rank_fusion
+from knowledge_assistant.retrieval.scoring import demote, expansion_score, reciprocal_rank_fusion
 
 Unit = Literal["doc", "chunk"]
 
@@ -175,3 +175,47 @@ def merge_anchor_paths(
                 strongest[gp.doc_id] = (contribution, gp.path, label)
     order = sorted(total, key=lambda d: (-total[d], d))
     return [(d, strongest[d][1], strongest[d][2]) for d in order]
+
+
+@dataclass(frozen=True)
+class Reach:
+    """A doc reached by graph expansion from `seed` over `hops` doc hops."""
+
+    doc_id: str
+    seed: str
+    hops: int
+    weight: float
+    path: str
+
+
+def neighbour_scores(
+    seed_scores: Mapping[str, float], reached: Iterable[Reach]
+) -> dict[str, tuple[float, str]]:
+    """Neighbour score = seed score x 0.5^hops x edge weight; best path per neighbour."""
+    out: dict[str, tuple[float, str]] = {}
+    for r in reached:
+        if r.seed not in seed_scores:
+            continue
+        score = expansion_score(seed_scores[r.seed], r.hops, r.weight)
+        if r.doc_id not in out or score > out[r.doc_id][0]:
+            out[r.doc_id] = (score, r.path)
+    return out
+
+
+def add_neighbours(
+    cands: Candidates,
+    scores: Mapping[str, tuple[float, str]],
+    chunks: Iterable[ChunkScore],
+    *,
+    unit: Unit,
+) -> None:
+    """Add filter-passing neighbours (one chunk each) that are not candidates yet."""
+    present = {h.doc_id for h in cands.hits.values()}
+    for chunk in chunks:
+        if chunk.doc_id in present or chunk.doc_id not in scores:
+            continue
+        score, path = scores[chunk.doc_id]
+        key = key_of(chunk, unit)
+        cands.hits[key] = Hit(
+            key=key, doc_id=chunk.doc_id, score=score, graph_path=path, other_chunk=chunk.chunk_id
+        )

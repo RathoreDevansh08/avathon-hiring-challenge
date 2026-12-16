@@ -89,3 +89,49 @@ def test_snippet_from_text_cuts_at_word_boundary() -> None:
     snippet = snippet_from_text(long, limit=20)
     assert snippet.endswith(" …")
     assert len(snippet) <= 22
+
+
+def test_merge_anchor_paths_adds_scores_and_keeps_the_strongest_path() -> None:
+    from knowledge_assistant.retrieval.models import GraphPath
+    from knowledge_assistant.retrieval.ranking import merge_anchor_paths
+
+    voltix = [GraphPath(doc_id="A", path="Voltix <- PARTY <- A", hops=1, score=1.0)]
+    rahul = [
+        GraphPath(doc_id="A", path="Rahul -> ATTENDED -> A", hops=1, score=0.5),
+        GraphPath(doc_id="B", path="Rahul -> ATTENDED -> B", hops=1, score=0.9),
+    ]
+    merged = merge_anchor_paths([("Voltix", 1.0, voltix), ("Rahul", 0.9, rahul)])
+    assert merged == [
+        ("A", "Voltix <- PARTY <- A", "Voltix"),
+        ("B", "Rahul -> ATTENDED -> B", "Rahul"),
+    ]
+    assert merge_anchor_paths([]) == []
+
+
+def test_neighbour_scores_decay_from_their_seed() -> None:
+    from knowledge_assistant.retrieval.ranking import Reach, neighbour_scores
+
+    reached = [
+        Reach("N", "S1", 1, 0.9, "S1 <- DISCUSSES <- N"),
+        Reach("N", "S2", 2, 1.0, "S2 -> REFERENCES -> X -> REFERENCES -> N"),
+        Reach("M", "UNKNOWN", 1, 1.0, "?"),
+    ]
+    scores = neighbour_scores({"S1": 1.0, "S2": 0.5}, reached)
+    assert scores == {"N": (pytest.approx(0.45), "S1 <- DISCUSSES <- N")}
+
+
+def test_add_neighbours_skips_existing_docs_and_unscored_chunks() -> None:
+    from knowledge_assistant.retrieval.ranking import add_neighbours
+
+    cands = collect(FTS, [], [], unit="doc")
+    add_neighbours(
+        cands,
+        {"N": (0.3, "d1 <- DISCUSSES <- N"), "d1": (9.0, "x")},
+        [ChunkScore("cn", "N", 0.0), ChunkScore("c1", "d1", 0.0), ChunkScore("cz", "Z", 0.0)],
+        unit="doc",
+    )
+    assert cands.hits["N"].score == 0.3
+    assert cands.hits["N"].chunk_id == "cn"
+    assert cands.hits["N"].graph_path == "d1 <- DISCUSSES <- N"
+    assert "Z" not in cands.hits
+    assert cands.hits["d1"].fts_rank == 0.9

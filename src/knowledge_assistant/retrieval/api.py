@@ -9,7 +9,12 @@ from datetime import date
 from typing import Any, Literal
 
 from knowledge_assistant.identity import AccessContext
-from knowledge_assistant.platform import get_embedder, get_engine, get_neo4j_driver
+from knowledge_assistant.platform import (
+    get_embedder,
+    get_engine,
+    get_neo4j_driver,
+    get_reranker,
+)
 from knowledge_assistant.retrieval.models import (
     ActionItemView,
     AttrKey,
@@ -89,6 +94,7 @@ def get_service() -> RetrievalService:
                     get_engine(),
                     get_neo4j_driver(),
                     get_embedder(),
+                    get_reranker(),
                     record=record_retrieval,
                     trace_id=current_trace_id,
                 )
