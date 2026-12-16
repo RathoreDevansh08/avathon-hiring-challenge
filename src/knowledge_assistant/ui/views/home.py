@@ -12,6 +12,7 @@ from knowledge_assistant.ui.components import (
     search,
     session_view,
     sidebar,
+    uploads,
 )
 
 
@@ -24,5 +25,6 @@ def render(ctx: AccessContext) -> None:
     filter_bar.render_primary(options)
     filter_bar.render_more(options)
     search.render(ctx)
+    uploads.render(ctx)
     st.divider()
     agent_panel.render(ctx)
