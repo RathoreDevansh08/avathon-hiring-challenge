@@ -3,7 +3,8 @@
 **Enterprise Knowledge Assistant**: search, a knowledge graph and an agentic RAG workflow over a
 company's unstructured documents. This is a submission for problem **S2: Gen AI for Enterprise
 Documents**. The problem statement and the original requirements are kept unchanged in
-[Challenge statement (S2)](#challenge-statement-s2).
+[Challenge statement (S2)](#challenge-statement-s2). The short technical write-up (approach,
+rejected alternatives, results and limitations) is in [WRITEUP.md](WRITEUP.md).
 
 ## Table of contents
 
@@ -172,6 +173,8 @@ Then edit `.env`:
 - The other defaults work as they are: `DATABASE_URL` points at `localhost:5433`, the embedder and
   reranker settings, `LOG_LEVEL`, and `TELEMETRY_STORE_PROMPTS=false` (only prompt hashes are
   stored). `LANGSMITH_API_KEY` is optional.
+- On a rate-limited free tier, lower `LLM_MAX_CONCURRENCY` (default 4, parallel LLM calls during
+  ingestion) and raise `LLM_MAX_ATTEMPTS` (default 3, retries with backoff on HTTP 429).
 
 **2. Start the backing services.**
 
@@ -501,7 +504,7 @@ flowchart TD
 |---|---|---|
 | `guardrail` | fast, temperature 0 | A rule pre-filter refuses obvious prompt-injection markers and requests for colleagues' personal data with no LLM call. Everything else is classified `in_scope` / `out_of_scope` / `unsafe`. LLM errors fail the run, so the guardrail can't fail open |
 | `refuse` | — | Ends the run with a polite reason |
-| `understand_query` | smart, temperature 0 | Rewrites the query and turns it into a structured `SearchFilters`: people **with roles** ("Rahul attended" → attendee), dates **with kinds** ("expiring before June" → expiry), sub_types, containers, entities, topics, attribute predicates, `latest_only` and `related`. Names go through `retrieval.resolve_mentions`, so filters only hold canonical ids. It classifies the question shape (`lookup` / `relational` / `mixed`) and picks 1–3 categories. It never widens filters the user set |
+| `understand_query` | smart, temperature 0 | Rewrites the query and turns it into a structured `SearchFilters`: people **with roles** ("Rahul attended" → attendee), dates **with kinds** ("expiring before June" → expiry), sub_types, containers, entities, topics, attribute predicates, `latest_only` and `related`. Names go through `retrieval.resolve_mentions`, so filters only hold canonical ids. It classifies the question shape (`lookup` / `relational` / `mixed`) and picks 1–3 categories. It never widens filters the user set. The extracted filters are only guesses, so a cheap retrieval probe (no LLM call) checks them: if they match no chunk the user can see while the user's own filters do, the guesses are dropped and the plan says so. This stops a wrong category or sub_type from hiding the documents search already found |
 | `review_plan` ⏸ | — | HITL 1: shows the rewritten query, question shape, categories and filters as editable chips |
 | `select_configs` | fast, temperature 0 | The config agent proposes hyperparameters per category. Code clamps them to hard bounds (below) and logs any clamping |
 | category agents | per config | Run in parallel through `Send()`. Each calls `retrieve_chunks(mode="hybrid", filters ∧ category)`. For relational or mixed questions it may also call up to 3 allow-listed graph tools (graph templates, action items, decisions); the docs they find join the context through a second ACL-filtered retrieval. The LLM then extracts `Finding`s from the numbered evidence only |
@@ -1006,6 +1009,7 @@ Recall@k, and faithfulness for RAG.
 
 ## Further reading
 
+- [WRITEUP.md](WRITEUP.md): technical write-up (problem, algorithm decisions with rejected alternatives, results, error analysis, limitations)
 - [CAPABILITY-MAP.md](CAPABILITY-MAP.md): module index, dependency rules and scope tiers
 - [spec/SPEC.md](spec/SPEC.md): project-wide spec (stack, commands, structure, testing, boundaries)
 - [spec/DATA-MODEL.md](spec/DATA-MODEL.md): every searchable field and every graph node and relationship

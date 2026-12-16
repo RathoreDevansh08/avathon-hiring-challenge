@@ -241,7 +241,20 @@ User decisions: contract-first with one agent per module in its own worktree; te
 - [x] T10.6 AppTest smoke tests + `docs/demo-script.md`
 
 ## End-of-build checkpoint
-- [ ] All module branches merged into the integration branch; migrations chain 0001→0006 applies cleanly
-- [ ] Full test pass (unit, integration, provider contracts) and fixes
-- [ ] Corpus ingested, evaluation run, report generated
-- [ ] `docker compose up --build` serves the full app; CI green
+- [x] All module branches merged into the integration branch; migrations chain 0001→0006 applies cleanly
+- [x] Full test pass (unit + integration: 854 passed, 88.8% combined coverage) and fixes
+- [~] Corpus ingested (203 docs, 317 chunks, 368 links; graph-sync drift = none). Extraction was seeded from `data/ground_truth/extractions.yaml` because of Groq free-tier limits (100 requests/day). The full evaluation run and report are still pending; a retrieval-only check over the golden set gives recall@5 = 82% with 0 ACL leaks
+- [ ] `docker compose up --build` serves the full app; CI green (not verified yet)
+
+## Integration (branch `chore/integration`)
+- [x] I.1 agent-workflow: steps read from the pre-start checkpoint without a full state
+- [x] I.2 retrieval: `related` filter resolved through the graph; role EXISTS aliased; spans as `int4range`; RRF rank fix
+- [x] I.3 sample-data: empty banned-name list no longer drops every prose sentence
+- [x] I.4 ui: whole-corpus toggle no longer sticks; source review reads the agent's `candidates`
+- [x] I.5 platform: `LLM_MAX_ATTEMPTS` / `LLM_MAX_CONCURRENCY` for rate-limited tiers
+- [x] I.6 ingestion: topic vocabulary covers every scenario topic; uploads keep the sessions doc id
+- [x] I.7 agent-workflow: guessed filters that match no accessible chunk are dropped (fixes summaries always saying "Not found")
+- [x] I.8 End-to-end run of the Streamlit app on the sample data
+- [x] I.9 Technical write-up ([WRITEUP.md](../WRITEUP.md))
+- [ ] I.10 Fix the truncated query text of `GQ-REL-04` in `eval/golden_queries.yaml`
+- [ ] I.11 Re-run ingestion with real LLM extraction, then run the evaluation and publish the report
