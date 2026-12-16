@@ -12,6 +12,7 @@ from knowledge_assistant.sample_data.contracts import (
     SeedData,
     SourceMeta,
 )
+from knowledge_assistant.sample_data.validator import run_checks
 
 
 @dataclass(frozen=True)
@@ -61,5 +62,10 @@ def load_extraction_truth(data_root: Path) -> list[ExtractionTruth]:
 
 
 def validate(data_root: Path) -> ValidationReport:
-    """All checks in SPEC-sample-data `validate`. CI runs it."""
-    raise NotImplementedError("implemented in T3.5")
+    """All checks in SPEC-sample-data `validate`. CI runs it.
+
+    Golden-set doc ids are also checked when `<data_root>/../eval/` exists.
+    """
+    eval_root = data_root.resolve().parent / "eval"
+    errors, counts = run_checks(data_root, eval_root=eval_root if eval_root.is_dir() else None)
+    return ValidationReport(errors=errors, counts_by_sub_type=counts)
