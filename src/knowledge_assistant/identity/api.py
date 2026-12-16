@@ -21,6 +21,8 @@ from knowledge_assistant.identity.models import (
     UserView,
 )
 from knowledge_assistant.identity.passwords import PasswordPolicyError
+from knowledge_assistant.identity.provider import PasswordAuthProvider
+from knowledge_assistant.identity.seed_files import SeedError, load_identity_seed
 from knowledge_assistant.identity.service import IdentityService
 from knowledge_assistant.platform import get_engine
 
@@ -32,7 +34,9 @@ __all__ = [
     "AuthSession",
     "IdentityService",
     "InvalidCredentials",
+    "PasswordAuthProvider",
     "PasswordPolicyError",
+    "SeedError",
     "SessionExpired",
     "UserNotFound",
     "UserView",
@@ -74,4 +78,4 @@ def list_users() -> list[UserView]:
 
 def seed(seed_root: Path, *, password: str) -> None:
     """Upsert teams, users, access items and user->access-item grants from data/seed."""
-    raise NotImplementedError("contract stub: seeding lands with T4.4")
+    default_service().seed(load_identity_seed(seed_root), password=password)

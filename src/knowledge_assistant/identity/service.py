@@ -33,6 +33,7 @@ from knowledge_assistant.identity.passwords import (
     check_password_policy,
     is_locked,
 )
+from knowledge_assistant.identity.seed_files import IdentitySeed
 from knowledge_assistant.identity.tokens import (
     hash_token,
     is_session_live,
@@ -221,6 +222,45 @@ class IdentityService:
             if access_item_ids is not None:
                 repo.replace_grants(conn, user_id, access_item_ids)
         return user_id
+
+    def seed(self, seed: IdentitySeed, *, password: str) -> None:
+        """Upsert teams, access items, users and grants in one transaction.
+
+        Every seeded user gets `password` (hashed per user, own salt). Grants are replaced so they
+        match `user_access` exactly; a user without an entry ends up with no grants.
+        """
+        check_password_policy(password)
+        hashes = {user.username: self._hashing.hash(password) for user in seed.users}
+        grants = {name.casefold(): items for name, items in seed.user_access.items()}
+        with self._engine.begin() as conn:
+            team_ids = {
+                team.id: repo.upsert_team(conn, slug=team.id, name=team.name) for team in seed.teams
+            }
+            for item in seed.access_items:
+                repo.upsert_access_item(
+                    conn,
+                    item_id=item.id,
+                    kind=item.kind,
+                    name=item.name,
+                    team_id=team_ids[item.team] if item.team else None,
+                )
+            for user in seed.users:
+                user_id = repo.upsert_user(
+                    conn,
+                    username=user.username,
+                    display_name=user.display_name,
+                    email=user.email,
+                    aliases=list(user.aliases),
+                    team_id=team_ids[user.team],
+                    password_hash=hashes[user.username],
+                )
+                repo.replace_grants(conn, user_id, grants.get(user.username.casefold(), []))
+        log.info(
+            "identity.seeded",
+            teams=len(seed.teams),
+            users=len(seed.users),
+            access_items=len(seed.access_items),
+        )
 
     @staticmethod
     def _access_context(conn: Connection, user_id: UUID) -> AccessContext | None:
