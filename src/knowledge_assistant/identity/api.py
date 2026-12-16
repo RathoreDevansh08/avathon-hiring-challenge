@@ -1,86 +1,81 @@
-"""Public API of the identity module (spec/SPEC-identity.md). CONTRACT: stubs until implemented."""
+"""Public API of the identity module (spec/SPEC-identity.md).
 
-from datetime import datetime
+The module-level functions use a process-wide `IdentityService` built lazily from the platform
+engine and the system clock. Tests and callers that need injection construct `IdentityService`
+(or `PasswordAuthProvider`) themselves.
+"""
+
+from functools import lru_cache
 from pathlib import Path
-from typing import Protocol
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from knowledge_assistant.identity.models import (
+    AccessContext,
+    AccountLocked,
+    AuthError,
+    AuthProvider,
+    AuthSession,
+    InvalidCredentials,
+    SessionExpired,
+    UserNotFound,
+    UserView,
+)
+from knowledge_assistant.identity.passwords import PasswordPolicyError
+from knowledge_assistant.identity.provider import PasswordAuthProvider
+from knowledge_assistant.identity.seed_files import SeedError, load_identity_seed
+from knowledge_assistant.identity.service import IdentityService
+from knowledge_assistant.platform import get_engine
+
+__all__ = [
+    "AccessContext",
+    "AccountLocked",
+    "AuthError",
+    "AuthProvider",
+    "AuthSession",
+    "IdentityService",
+    "InvalidCredentials",
+    "PasswordAuthProvider",
+    "PasswordPolicyError",
+    "SeedError",
+    "SessionExpired",
+    "UserNotFound",
+    "UserView",
+    "authenticate",
+    "get_access_context",
+    "list_users",
+    "logout",
+    "resolve_session",
+    "seed",
+]
 
 
-class AccessContext(BaseModel):
-    """Who is asking and what they may see. Passed explicitly to every ACL decision."""
-
-    model_config = ConfigDict(frozen=True)
-
-    user_id: UUID
-    username: str
-    person_id: str  # "person:<username>", resolves "me / my" in queries
-    display_name: str
-    team_ids: frozenset[str]
-    access_item_ids: frozenset[str]
-
-
-class AuthSession(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    token: str  # raw token: returned to the client once, never stored (only its SHA-256)
-    user_id: UUID
-    expires_at: datetime
-
-
-class UserView(BaseModel):
-    user_id: UUID
-    username: str
-    display_name: str
-    email: str
-    team_id: str
-    aliases: list[str]
-
-
-class AuthError(Exception):
-    """Base class for authentication failures (messages are safe to show users)."""
-
-
-class InvalidCredentials(AuthError):
-    """Unknown user or wrong password (deliberately indistinguishable)."""
-
-
-class AccountLocked(AuthError):
-    """Too many failed attempts; retry after the lock expires."""
-
-
-class SessionExpired(AuthError):
-    """Token unknown, expired or revoked."""
-
-
-class AuthProvider(Protocol):
-    """Swap point for SSO/OIDC later."""
-
-    def authenticate(self, username: str, password: str) -> AuthSession: ...
+@lru_cache(maxsize=1)
+def default_service() -> IdentityService:
+    """Process-wide service on `platform.get_engine()` (no connection opened until first use)."""
+    return IdentityService(get_engine())
 
 
 def authenticate(username: str, password: str) -> AuthSession:
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    return default_service().authenticate(username, password)
 
 
 def resolve_session(token: str) -> AccessContext:
     """Validate a token (sliding 8 h TTL) and return the caller's AccessContext."""
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    return default_service().resolve_session(token)
 
 
 def logout(token: str) -> None:
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    default_service().logout(token)
 
 
 def get_access_context(user_id: UUID) -> AccessContext:
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    return default_service().get_access_context(user_id)
 
 
 def list_users() -> list[UserView]:
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    return default_service().list_users()
 
 
 def seed(seed_root: Path, *, password: str) -> None:
     """Upsert teams, users, access items and user->access-item grants from data/seed."""
-    raise NotImplementedError("contract stub: implemented by the identity module")
+    default_service().seed(load_identity_seed(seed_root), password=password)
