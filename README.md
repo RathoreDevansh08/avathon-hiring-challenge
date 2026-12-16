@@ -6,6 +6,8 @@ Documents**. The problem statement and the original requirements are kept unchan
 [Challenge statement (S2)](#challenge-statement-s2). The short technical write-up (approach,
 rejected alternatives, results and limitations) is in [WRITEUP.md](WRITEUP.md).
 
+▶️ **Demo video:** [watch the walkthrough and Streamlit demo](https://drive.google.com/file/d/1QMW7bMtO1TiSxxLf1vMflrLT_JmwtZHt/view?usp=sharing)
+
 ## Table of contents
 
 1. [Project description](#1-project-description)
