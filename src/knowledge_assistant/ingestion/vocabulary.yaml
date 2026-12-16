@@ -14,7 +14,7 @@ topics:
   - id: vendor-management
     label: Vendor management
     aliases: [vendor management, vendors, supplier, suppliers, supplier management]
-  - id: legal-compliance
+  - id: compliance
     label: Legal and compliance
     aliases: [compliance, regulatory, regulation, legal, liability, terms and conditions]
   - id: data-privacy
@@ -26,25 +26,25 @@ topics:
   - id: outage-handling
     label: Outage handling
     aliases: [outage, outages, outage handling, outage response, power outage, downtime]
-  - id: incident-management
+  - id: incident-response
     label: Incident management
     aliases: [incident, incidents, incident response, postmortem, post-mortem, root cause]
   - id: maintenance
     label: Maintenance
     aliases: [maintenance, preventive maintenance, maintenance window, repairs]
-  - id: field-service
+  - id: field-maintenance
     label: Field service
     aliases: [field service, site visit, technician, technicians, field work, dispatching crews]
   - id: safety
     label: Health and safety
     aliases: [safety, hse, health and safety, lockout, ppe]
-  - id: inverter-firmware
+  - id: firmware
     label: Inverter firmware
     aliases: [firmware, inverter firmware, firmware update, firmware rollout, inverters]
   - id: grid-operations
     label: Grid operations
     aliases: [grid ops, grid operations, grid, dispatch, grid stability, frequency control]
-  - id: energy-forecasting
+  - id: forecasting
     label: Energy forecasting
     aliases: [forecasting, forecast, load forecast, generation forecast]
   - id: battery-storage
@@ -71,7 +71,7 @@ topics:
   - id: billing
     label: Billing and invoicing
     aliases: [billing, invoicing, invoice, invoices, payments]
-  - id: reporting-kpis
+  - id: kpi-reporting
     label: Reporting and KPIs
     aliases: [kpi, kpis, reporting, metrics, monthly report, availability]
   - id: release-management
@@ -89,7 +89,7 @@ topics:
   - id: cost-optimization
     label: Cost and budget
     aliases: [cost, costs, budget, budgets, savings, cost optimization, spend]
-  - id: onboarding-training
+  - id: onboarding
     label: Onboarding and training
     aliases: [onboarding, training, knowledge transfer, handover]
   - id: documentation
@@ -101,7 +101,7 @@ topics:
   - id: project-planning
     label: Project planning
     aliases: [planning, roadmap, milestone, milestones, timeline, project status]
-  - id: sla
+  - id: customer-sla
     label: Service levels (SLA)
     aliases: [sla, slas, service level, service levels, uptime, response time]
   - id: audit
@@ -110,3 +110,24 @@ topics:
   - id: process-sop
     label: Processes and SOPs
     aliases: [sop, sops, standard operating procedure, process, procedure, procedures]
+  - id: licensing
+    label: Software licensing
+    aliases: [licence, license, licensing, licence renewal, seats, subscription]
+  - id: data-migration
+    label: Data migration
+    aliases: [migration, data migration, cutover, legacy system, switch-off, backfill]
+  - id: mobile-app
+    label: Mobile app
+    aliases: [mobile app, mobile, ios, android, field app]
+  - id: spare-parts
+    label: Spare parts
+    aliases: [spare parts, spares, parts, inventory, stock, replacement parts]
+  - id: on-call
+    label: On-call
+    aliases: [on-call, on call, rota, pager, escalation rota, standby]
+  - id: finance
+    label: Finance
+    aliases: [finance, budget, invoice, invoices, spend, forecast budget, cost centre]
+  - id: social
+    label: Social and office
+    aliases: [team lunch, offsite, celebration, office, social event, birthday]
