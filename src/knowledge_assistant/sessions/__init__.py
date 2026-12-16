@@ -1,6 +1,9 @@
 """Public/private search sessions, history and popular searches. See spec/SPEC-sessions.md."""
 
 from knowledge_assistant.sessions.api import (
+    HIDDEN_ANSWER_NOTICE,
+    InvalidCursor,
+    InvalidUpload,
     NotSessionOwner,
     Page,
     PopularSearch,
@@ -19,11 +22,15 @@ from knowledge_assistant.sessions.api import (
     popular_searches,
     record_answer,
     record_search,
+    refresh_popular_searches,
     rename,
     set_visibility,
 )
 
 __all__ = [
+    "HIDDEN_ANSWER_NOTICE",
+    "InvalidCursor",
+    "InvalidUpload",
     "NotSessionOwner",
     "Page",
     "PopularSearch",
@@ -42,6 +49,7 @@ __all__ = [
     "popular_searches",
     "record_answer",
     "record_search",
+    "refresh_popular_searches",
     "rename",
     "set_visibility",
 ]
