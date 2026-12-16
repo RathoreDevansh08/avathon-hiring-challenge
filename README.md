@@ -300,6 +300,28 @@ password you put in `SEED_USER_PASSWORD`. Useful pairs for the demo:
 
 [docs/demo-script.md](docs/demo-script.md) is a 15-minute walkthrough of every feature.
 
+### Sample questions
+
+Each question below returns its expected documents in the top 5 results, run as the listed user
+on the sample corpus. Search first, then click **Generate summary** for a cited answer.
+
+| Log in as | Query | What it shows |
+|---|---|---|
+| `rahul.mehta` | Which meetings did Rahul attend about the Voltix renewal? | Graph: person → attended → meeting about Voltix (COL-MTG-001/002/003) |
+| `tomas.lindqvist` | What was decided in the Atlas steering committee meetings? | Decisions taken from the meeting series (COL-MTG-004…007) |
+| `tomas.lindqvist` | Which documents implement the Renewal Reminder Service Design v2? | Document-to-document links (design → PR/README) |
+| `lena.vogel` | Who worked on Project Beacon? | People connected to a project in the graph |
+| `rahul.mehta` | List the active SOPs for grid operations. | Filters by type and status |
+| `rahul.mehta` | What is the latest maintenance plan for Lakeside Substation? | Latest version wins; superseded versions are ranked lower |
+| `mei.chen` | When is Project Atlas scheduled to go live? | Answer drawn from several sources |
+| `kiran.rao` | Did GridSight meet the Brightwater availability guarantee in February 2026? | Reports + Teams + meetings |
+| `lena.vogel` | How quickly does Kestrel deliver critical spare parts to North Ridge? | Contract + SOP + SharePoint |
+| `priya.nair` | What is the notice period for the Voltix maintenance agreement? | Good one for summarisation (expected: 90 days, written notice) |
+
+To see access control, ask the last question as `priya.nair` and then as the restricted
+`marco.silva`: Marco never sees the contract. Questions outside professional use, such as
+*"Should I put my savings into index funds?"*, are refused by the guardrail.
+
 ---
 
 ## 3. Data model
@@ -708,8 +730,14 @@ per-hop limits and a 2 s timeout:
 
 ### Example subgraph (real corpus ids)
 
-The Voltix renewal around contract `ENT-CON-001`, from the sidecars and `data/planted_links.yaml`.
-Solid edges come from system metadata. The dashed edge is mention-derived (found by extraction).
+The Voltix renewal around contract `ENT-CON-001`, drawn from the live Neo4j graph after ingesting
+the sample corpus. Every edge shown exists in the database. For readability the picture leaves out
+`MENTIONS_*` edges, most `SIMILAR_TO` edges and some attendances.
+
+![Knowledge graph around the Voltix contract ENT-CON-001](docs/images/knowledge-graph.png)
+
+The same neighbourhood as a diagram, from the sidecars and `data/planted_links.yaml`. Solid edges
+come from system metadata. The dashed edge is mention-derived (found by extraction).
 
 ```mermaid
 flowchart LR
