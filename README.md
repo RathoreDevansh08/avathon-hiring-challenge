@@ -300,6 +300,28 @@ password you put in `SEED_USER_PASSWORD`. Useful pairs for the demo:
 
 [docs/demo-script.md](docs/demo-script.md) is a 15-minute walkthrough of every feature.
 
+### Sample questions
+
+Each question below returns its expected documents in the top 5 results, run as the listed user
+on the sample corpus. Search first, then click **Generate summary** for a cited answer.
+
+| Log in as | Query | What it shows |
+|---|---|---|
+| `rahul.mehta` | Which meetings did Rahul attend about the Voltix renewal? | Graph: person → attended → meeting about Voltix (COL-MTG-001/002/003) |
+| `tomas.lindqvist` | What was decided in the Atlas steering committee meetings? | Decisions taken from the meeting series (COL-MTG-004…007) |
+| `tomas.lindqvist` | Which documents implement the Renewal Reminder Service Design v2? | Document-to-document links (design → PR/README) |
+| `lena.vogel` | Who worked on Project Beacon? | People connected to a project in the graph |
+| `rahul.mehta` | List the active SOPs for grid operations. | Filters by type and status |
+| `rahul.mehta` | What is the latest maintenance plan for Lakeside Substation? | Latest version wins; superseded versions are ranked lower |
+| `mei.chen` | When is Project Atlas scheduled to go live? | Answer drawn from several sources |
+| `kiran.rao` | Did GridSight meet the Brightwater availability guarantee in February 2026? | Reports + Teams + meetings |
+| `lena.vogel` | How quickly does Kestrel deliver critical spare parts to North Ridge? | Contract + SOP + SharePoint |
+| `priya.nair` | What is the notice period for the Voltix maintenance agreement? | Good one for summarisation (expected: 90 days, written notice) |
+
+To see access control, ask the last question as `priya.nair` and then as the restricted
+`marco.silva`: Marco never sees the contract. Questions outside professional use, such as
+*"Should I put my savings into index funds?"*, are refused by the guardrail.
+
 ---
 
 ## 3. Data model
