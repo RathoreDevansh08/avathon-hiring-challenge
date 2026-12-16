@@ -4,10 +4,12 @@ Every function takes the caller's AccessContext and applies the ACL inside SQL/C
 The boundary models live in `models.py` and are re-exported here unchanged.
 """
 
+import threading
 from datetime import date
 from typing import Any, Literal
 
 from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.platform import get_embedder, get_engine
 from knowledge_assistant.retrieval.models import (
     ActionItemView,
     AttrKey,
@@ -32,6 +34,8 @@ from knowledge_assistant.retrieval.models import (
     SearchRequest,
     TemplateId,
 )
+from knowledge_assistant.retrieval.service import RetrievalService
+from knowledge_assistant.telemetry import current_trace_id, record_retrieval, traced
 
 __all__ = [
     "ActionItemView",
@@ -54,6 +58,7 @@ __all__ = [
     "Scope",
     "SearchFilters",
     "SearchMode",
+    "RetrievalService",
     "SearchRequest",
     "TemplateId",
     "graph_query",
@@ -63,18 +68,50 @@ __all__ = [
     "resolve_mentions",
     "retrieve_chunks",
     "search_documents",
+    "set_service",
+    "get_service",
 ]
+
+
+# --- service wiring ------------------------------------------------------------------------
+
+_service: RetrievalService | None = None
+_service_lock = threading.Lock()
+
+
+def get_service() -> RetrievalService:
+    """The process-wide service, built lazily from the platform factories."""
+    global _service
+    if _service is None:
+        with _service_lock:
+            if _service is None:
+                _service = RetrievalService.from_connections(
+                    get_engine(),
+                    get_embedder(),
+                    record=record_retrieval,
+                    trace_id=current_trace_id,
+                )
+    return _service
+
+
+def set_service(service: RetrievalService | None) -> None:
+    """Inject a service (tests, alternative wiring). `None` restores lazy default wiring."""
+    global _service
+    with _service_lock:
+        _service = service
 
 
 # --- functions -----------------------------------------------------------------------------
 
 
+@traced("retrieval.search_documents")
 def search_documents(req: SearchRequest, ctx: AccessContext) -> DocumentResults:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    return get_service().search_documents(req, ctx)
 
 
+@traced("retrieval.retrieve_chunks")
 def retrieve_chunks(req: SearchRequest, ctx: AccessContext) -> ChunkResults:
-    raise NotImplementedError("contract stub: implemented by the retrieval module")
+    return get_service().retrieve_chunks(req, ctx)
 
 
 def list_filter_options(ctx: AccessContext) -> FilterOptions:

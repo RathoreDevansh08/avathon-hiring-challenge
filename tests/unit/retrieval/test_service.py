@@ -1,0 +1,202 @@
+"""RetrievalService pipeline with an in-memory repository (no database, no model)."""
+
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from typing import Any
+from uuid import UUID
+
+import pytest
+
+from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.platform import FakeEmbedder
+from knowledge_assistant.retrieval.filters import CompiledFilters
+from knowledge_assistant.retrieval.models import SearchFilters, SearchRequest
+from knowledge_assistant.retrieval.repository import ChunkRow, ChunkScore, DocRow
+from knowledge_assistant.retrieval.service import RetrievalService, StageTimer
+from knowledge_assistant.telemetry import RetrievalEvent
+
+CTX = AccessContext(
+    user_id=UUID(int=1),
+    username="priya.nair",
+    person_id="person:priya.nair",
+    display_name="Priya Nair",
+    team_ids=frozenset({"legal-procurement"}),
+    access_item_ids=frozenset({"mtg-voltix-renewal"}),
+)
+WHEN = datetime(2026, 2, 10, 9, tzinfo=UTC)
+
+
+def _doc(doc_id: str) -> DocRow:
+    return DocRow(
+        doc_id=doc_id,
+        title=f"title {doc_id}",
+        sub_type="meeting",
+        category="collaboration",
+        source_system="teams_meetings",
+        source_url=f"https://example/{doc_id}",
+        format="md",
+        event_at=WHEN,
+        container_id="series-voltix-renewal",
+        topic_ids=["topic:pricing"],
+        entity_ids=["org:voltix"],
+        people={"organizer": ["Priya Nair"]},
+    )
+
+
+class FakeRepo:
+    """Records calls; returns canned rankings. Every method receives the compiled filters."""
+
+    def __init__(self) -> None:
+        self.fts = [ChunkScore("c1", "D1", 0.9), ChunkScore("c3", "D2", 0.4)]
+        self.sem = [ChunkScore("c2", "D1", 0.8), ChunkScore("c4", "D3", 0.7)]
+        self.calls: list[str] = []
+        self.wheres: list[CompiledFilters] = []
+        self.supersedes: list[tuple[str, str]] = []
+        self.hidden: set[str] = set()
+
+    def fts_chunks(self, query: str, where: CompiledFilters, limit: int) -> list[ChunkScore]:
+        self.calls.append(f"fts:{limit}")
+        self.wheres.append(where)
+        return self.fts[:limit]
+
+    def semantic_chunks(
+        self, vector: Sequence[float], where: CompiledFilters, limit: int
+    ) -> list[ChunkScore]:
+        self.calls.append(f"semantic:{limit}")
+        self.wheres.append(where)
+        assert len(vector) == 384
+        return self.sem[:limit]
+
+    def best_chunks_for_docs(
+        self, doc_ids: Sequence[str], where: CompiledFilters, *, vector: Any
+    ) -> list[ChunkScore]:
+        self.calls.append("best")
+        return [ChunkScore(f"b-{d}", d, 0.1) for d in doc_ids if d not in self.hidden]
+
+    def headlines(
+        self, query: str, chunk_ids: Sequence[str], where: CompiledFilters
+    ) -> dict[str, str]:
+        return {c: f"<b>{query}</b> in {c}" for c in chunk_ids}
+
+    def chunk_rows(self, chunk_ids: Sequence[str], where: CompiledFilters) -> dict[str, ChunkRow]:
+        owner = {c.chunk_id: c.doc_id for c in [*self.fts, *self.sem]}
+        return {
+            c: ChunkRow(c, owner.get(c, c[2:]), f"text of {c}", "s", 0, 10, ["p"], WHEN)
+            for c in chunk_ids
+        }
+
+    def doc_rows(self, doc_ids: Sequence[str], where: CompiledFilters) -> dict[str, DocRow]:
+        return {d: _doc(d) for d in doc_ids if d not in self.hidden}
+
+    def supersedes_pairs(
+        self, doc_ids: Sequence[str], where: CompiledFilters
+    ) -> list[tuple[str, str]]:
+        return [p for p in self.supersedes if p[0] in doc_ids and p[1] in doc_ids]
+
+    def visible_doc_ids(self, doc_ids: Sequence[str], where: CompiledFilters) -> set[str]:
+        return {d for d in doc_ids if d not in self.hidden}
+
+
+class Clock:
+    def __init__(self) -> None:
+        self.now = 0.0
+
+    def __call__(self) -> float:
+        self.now += 0.001
+        return self.now
+
+
+@pytest.fixture
+def repo() -> FakeRepo:
+    return FakeRepo()
+
+
+@pytest.fixture
+def events() -> list[RetrievalEvent]:
+    return []
+
+
+@pytest.fixture
+def service(repo: FakeRepo, events: list[RetrievalEvent]) -> RetrievalService:
+    return RetrievalService(
+        repo,  # duck-typed fake repository
+        FakeEmbedder(384),
+        record=events.append,
+        trace_id=lambda: UUID(int=7),
+        clock=Clock(),
+    )
+
+
+def test_fts_mode_ranks_by_ts_rank_and_snippets_with_headline(
+    service: RetrievalService, repo: FakeRepo
+) -> None:
+    out = service.search_documents(SearchRequest(query="voltix", mode="fts", k=5), CTX)
+    assert [h.doc_id for h in out.hits] == ["D1", "D2"]
+    assert out.hits[0].score == 0.9
+    assert out.hits[0].snippet.startswith("<b>voltix</b>")
+    assert not any(c.startswith("semantic") for c in repo.calls)
+    assert out.trace_id == UUID(int=7)
+
+
+def test_semantic_mode_overfetches_k_times_four(service: RetrievalService, repo: FakeRepo) -> None:
+    out = service.search_documents(SearchRequest(query="voltix", mode="semantic", k=3), CTX)
+    assert "semantic:12" in repo.calls
+    assert [h.doc_id for h in out.hits] == ["D1", "D3"]
+    assert out.hits[0].match.vector_sim == 0.8
+
+
+def test_hybrid_fuses_with_rrf(service: RetrievalService) -> None:
+    out = service.search_documents(SearchRequest(query="voltix", k=10), CTX)
+    assert out.hits[0].doc_id == "D1"
+    assert out.hits[0].score == pytest.approx(2 / 61)
+    assert out.total_candidates == 3
+
+
+def test_every_stage_receives_acl_first_filters(service: RetrievalService, repo: FakeRepo) -> None:
+    service.search_documents(SearchRequest(query="q", filters=SearchFilters(teams=["x"])), CTX)
+    assert repo.wheres
+    for where in repo.wheres:
+        assert "access_item_ids" in str(where.doc_clauses[0])
+
+
+def test_hydration_drops_docs_the_acl_recheck_hides(
+    service: RetrievalService, repo: FakeRepo
+) -> None:
+    repo.hidden = {"D1"}
+    out = service.search_documents(SearchRequest(query="voltix", mode="fts"), CTX)
+    assert [h.doc_id for h in out.hits] == ["D2"]
+
+
+def test_chunks_are_returned_with_citation_anchors(service: RetrievalService) -> None:
+    out = service.retrieve_chunks(SearchRequest(query="voltix", mode="fts", k=2), CTX)
+    assert [h.chunk_id for h in out.hits] == ["c1", "c3"]
+    assert out.hits[0].text == "text of c1"
+    assert out.hits[0].char_end == 10
+
+
+def test_min_score_and_k(service: RetrievalService) -> None:
+    out = service.search_documents(
+        SearchRequest(query="voltix", mode="fts", k=1, min_score=0.5), CTX
+    )
+    assert [h.doc_id for h in out.hits] == ["D1"]
+
+
+def test_telemetry_event_has_stage_latencies(
+    service: RetrievalService, events: list[RetrievalEvent]
+) -> None:
+    service.search_documents(SearchRequest(query="voltix", k=10), CTX)
+    (event,) = events
+    assert event.mode == "hybrid"
+    assert event.returned_doc_ids[0] == "D1"
+    assert {"embed", "fts", "semantic", "fuse", "hydrate", "total"} <= set(
+        event.latency_ms_by_stage
+    )
+
+
+def test_stage_timer_accumulates() -> None:
+    timer = StageTimer(Clock())
+    with timer.stage("a"):
+        pass
+    with timer.stage("a"):
+        pass
+    assert timer.stages["a"] == pytest.approx(2.0)

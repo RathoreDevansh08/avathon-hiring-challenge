@@ -29,11 +29,13 @@ from knowledge_assistant.retrieval.api import (
     RelatedFilter,
     ResolvedRef,
     RetrievalError,
+    RetrievalService,
     Scope,
     SearchFilters,
     SearchMode,
     SearchRequest,
     TemplateId,
+    get_service,
     graph_query,
     list_action_items,
     list_decisions,
@@ -41,6 +43,7 @@ from knowledge_assistant.retrieval.api import (
     resolve_mentions,
     retrieve_chunks,
     search_documents,
+    set_service,
 )
 
 __all__ = [
@@ -67,6 +70,7 @@ __all__ = [
     "RelatedFilter",
     "ResolvedRef",
     "RetrievalError",
+    "RetrievalService",
     "Role",
     "Scope",
     "SearchFilters",
@@ -82,4 +86,6 @@ __all__ = [
     "resolve_mentions",
     "retrieve_chunks",
     "search_documents",
+    "get_service",
+    "set_service",
 ]
