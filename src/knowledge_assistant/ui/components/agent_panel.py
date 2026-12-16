@@ -324,7 +324,8 @@ def _payload_filters(run: RunView, pending: PendingReview) -> SearchFilters:
 
 def _payload_sources(pending: PendingReview) -> list[dict[str, str]]:
     """Sources offered at HITL#2 as [{doc_id, title}], tolerant of the payload's exact shape."""
-    raw = pending.payload.get("sources") or pending.payload.get("merged_chunks") or []
+    payload = pending.payload
+    raw = payload.get("candidates") or payload.get("sources") or payload.get("merged_chunks") or []
     out: dict[str, dict[str, str]] = {}
     if isinstance(raw, list):
         for item in raw:
