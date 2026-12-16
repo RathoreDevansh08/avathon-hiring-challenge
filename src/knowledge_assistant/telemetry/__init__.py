@@ -2,6 +2,7 @@
 
 from knowledge_assistant.telemetry.api import (
     AgentStepEvent,
+    InstrumentedLLMClient,
     RetrievalEvent,
     ReviewAction,
     TelemetrySink,
@@ -20,6 +21,7 @@ from knowledge_assistant.telemetry.api import (
 
 __all__ = [
     "AgentStepEvent",
+    "InstrumentedLLMClient",
     "RetrievalEvent",
     "ReviewAction",
     "TelemetrySink",

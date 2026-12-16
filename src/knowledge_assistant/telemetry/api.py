@@ -19,6 +19,10 @@ from knowledge_assistant.telemetry.context import (
     open_span,
     traced_callable,
 )
+from knowledge_assistant.telemetry.instrumented import (
+    InstrumentedLLMClient,
+    enable_langsmith_if_configured,
+)
 from knowledge_assistant.telemetry.log_config import configure_logging as _configure_logging
 from knowledge_assistant.telemetry.models import (
     AgentStepEvent,
@@ -39,6 +43,7 @@ F = TypeVar("F", bound=Callable[..., Any])
 
 __all__ = [
     "AgentStepEvent",
+    "InstrumentedLLMClient",
     "RetrievalEvent",
     "ReviewAction",
     "TelemetrySink",
@@ -117,8 +122,18 @@ def record_feedback(
 
 
 def instrument(llm: LLMClient, *, module: str) -> LLMClient:
-    """Wrap an LLM client so every model call is recorded in `telemetry.llm_calls`."""
-    raise NotImplementedError("contract stub: implemented by the telemetry module")
+    """Wrap an LLM client so every model call is recorded in `telemetry.llm_calls`.
+
+    Re-instrumenting an instrumented client re-wraps its inner client (no double counting).
+    Also enables LangSmith tracing when `LANGSMITH_API_KEY` is configured.
+    """
+    enable_langsmith_if_configured()
+    inner = llm.inner if isinstance(llm, InstrumentedLLMClient) else llm
+    return InstrumentedLLMClient(inner, module=module, emit=_emit_record)
+
+
+def _emit_record(record: TelemetryRecord) -> None:
+    _emit(lambda: record)
 
 
 def configure_logging(level: str = "INFO") -> None:
