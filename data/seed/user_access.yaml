@@ -1,0 +1,35 @@
+# username -> access item ids. Team defaults plus a few cross-team grants.
+# marco.silva is the restricted contractor: no legal items, no SharePoint folders, no mail groups,
+# no meetings and no reports. He sees only the field-service channel, the FieldOps repo,
+# the FIELD Confluence space and #general.
+user_access:
+  priya.nair: [mail-legal, mail-allhands, chan-legal, chan-general, mtg-voltix-renewal,
+               sp-legal-contracts, repo-contract-registry, cf-platform]
+  sofia.russo: [mail-legal, mail-allhands, chan-legal, chan-general, mtg-voltix-renewal,
+                sp-legal-contracts, repo-contract-registry]
+  david.okoye: [mail-legal, mail-allhands, chan-legal, chan-general, mtg-voltix-renewal,
+                sp-legal-contracts, sp-field-service]
+  rahul.mehta: [mail-gridops, mail-allhands, chan-grid-ops, chan-general, mtg-gridops-weekly,
+                mtg-incident-review, mtg-atlas-steering, mtg-voltix-renewal, sp-gridops-reports,
+                sp-legal-contracts, cf-gridops, repo-forecast-engine]
+  anna.berg: [mail-gridops, mail-allhands, chan-grid-ops, chan-general, mtg-gridops-weekly,
+              mtg-incident-review, mtg-atlas-steering, sp-gridops-reports, cf-gridops,
+              repo-forecast-engine]
+  kiran.rao: [mail-gridops, mail-allhands, chan-grid-ops, chan-general, mtg-gridops-weekly,
+              mtg-incident-review, sp-gridops-reports, cf-gridops, repo-forecast-engine]
+  tomas.lindqvist: [mail-platform, mail-allhands, chan-platform-eng, chan-general,
+                    mtg-atlas-steering, mtg-beacon-review, mtg-incident-review,
+                    repo-forecast-engine, repo-fieldops-app, repo-contract-registry,
+                    sp-platform-docs, cf-platform, cf-gridops]
+  mei.chen: [mail-platform, mail-allhands, chan-platform-eng, chan-general, mtg-atlas-steering,
+             mtg-beacon-review, repo-forecast-engine, repo-fieldops-app, repo-contract-registry,
+             sp-platform-docs, cf-platform]
+  omar.haddad: [mail-platform, mail-allhands, chan-platform-eng, chan-general,
+                mtg-incident-review, repo-forecast-engine, repo-fieldops-app,
+                repo-contract-registry, sp-platform-docs, cf-platform, cf-gridops]
+  lena.vogel: [mail-field, mail-allhands, chan-field-service, chan-general, mtg-beacon-review,
+               mtg-incident-review, sp-field-service, sp-legal-contracts, cf-field,
+               repo-fieldops-app]
+  jonas.weber: [mail-field, mail-allhands, chan-field-service, chan-general, mtg-beacon-review,
+                mtg-incident-review, sp-field-service, cf-field, repo-fieldops-app]
+  marco.silva: [chan-field-service, chan-general, cf-field, repo-fieldops-app]

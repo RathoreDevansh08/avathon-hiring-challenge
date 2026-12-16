@@ -1,0 +1,43 @@
+# Canonical entities (fictional) with the alias spellings the corpus uses.
+# Id format: <prefix>:<slug> with prefixes org, proj, sys, comp, prod, loc.
+entities:
+  # organizations
+  - {id: "org:avathon", type: org, name: Avathon, aliases: [Avathon Inc]}
+  - {id: "org:voltix", type: org, name: Voltix Ltd, aliases: [Voltix, VLX]}
+  - {id: "org:helioserve", type: org, name: HelioServe GmbH, aliases: [HelioServe, HSV]}
+  - {id: "org:brightwater", type: org, name: Brightwater Utilities, aliases: [Brightwater, BWU]}
+  - {id: "org:kestrel", type: org, name: Kestrel Logistics, aliases: [Kestrel, KSL]}
+  # projects
+  - {id: "proj:atlas", type: project, name: Project Atlas, aliases: [Atlas, ATL]}
+  - {id: "proj:beacon", type: project, name: Project Beacon, aliases: [Beacon, BCN]}
+  - {id: "proj:cobalt", type: project, name: Project Cobalt, aliases: [Cobalt, CBT]}
+  # systems
+  - id: "sys:inverter-firmware"
+    type: system
+    name: Inverter Firmware
+    aliases: [inverter firmware, INV-FW]
+  - {id: "sys:scada", type: system, name: GridView SCADA, aliases: [GridView, SCADA]}
+  - {id: "sys:forecast-engine", type: system, name: Forecast Engine, aliases: [forecast engine, FCE]}
+  - {id: "sys:fieldops-app", type: system, name: FieldOps App, aliases: [FieldOps, FieldOps mobile app]}
+  - id: "sys:contract-registry"
+    type: system
+    name: Contract Registry
+    aliases: [contract registry, CReg]
+  # components
+  - {id: "comp:alert-router", type: component, name: Alert Router, aliases: [alert router, AlertRouter]}
+  - id: "comp:renewal-scheduler"
+    type: component
+    name: Renewal Scheduler
+    aliases: [renewal scheduler, RenewalScheduler]
+  - id: "comp:telemetry-ingest"
+    type: component
+    name: Telemetry Ingest
+    aliases: [telemetry ingest, TI pipeline]
+  - {id: "comp:offline-sync", type: component, name: Offline Sync, aliases: [offline sync, OfflineSync]}
+  # products
+  - {id: "prod:gridsight", type: product, name: Avathon GridSight, aliases: [GridSight, GSight]}
+  - {id: "prod:fieldkit", type: product, name: Avathon FieldKit, aliases: [FieldKit, FKit]}
+  # locations
+  - {id: "loc:north-ridge", type: location, name: North Ridge Solar Park, aliases: [North Ridge, NRSP]}
+  - {id: "loc:lakeside", type: location, name: Lakeside Substation, aliases: [Lakeside, LKS]}
+  - {id: "loc:harbor-wind", type: location, name: Harbor Wind Farm, aliases: [Harbor Wind, HWF]}

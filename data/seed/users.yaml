@@ -1,0 +1,65 @@
+# Seeded Avathon users (fictional). No passwords here: the demo password comes from `.env`.
+# `aliases` are the spellings the corpus actually uses (first name, initials, nicknames).
+users:
+  - username: priya.nair
+    display_name: Priya Nair
+    email: priya.nair@avathon.example
+    team: legal-procurement
+    aliases: [Priya, P. Nair]
+  - username: sofia.russo
+    display_name: Sofia Russo
+    email: sofia.russo@avathon.example
+    team: legal-procurement
+    aliases: [Sofia, S. Russo]
+  - username: david.okoye
+    display_name: David Okoye
+    email: david.okoye@avathon.example
+    team: legal-procurement
+    aliases: [David, D. Okoye]
+  - username: rahul.mehta
+    display_name: Rahul Mehta
+    email: rahul.mehta@avathon.example
+    team: grid-ops
+    aliases: [Rahul, R. Mehta]
+  - username: anna.berg
+    display_name: Anna Berg
+    email: anna.berg@avathon.example
+    team: grid-ops
+    aliases: [Anna, A. Berg]
+  - username: kiran.rao
+    display_name: Kiran Rao
+    email: kiran.rao@avathon.example
+    team: grid-ops
+    aliases: [Kiran, K. Rao]
+  - username: tomas.lindqvist
+    display_name: Tomas Lindqvist
+    email: tomas.lindqvist@avathon.example
+    team: platform-eng
+    aliases: [Tomas, T. Lindqvist]
+  - username: mei.chen
+    display_name: Mei Chen
+    email: mei.chen@avathon.example
+    team: platform-eng
+    aliases: [Mei, M. Chen]
+  - username: omar.haddad
+    display_name: Omar Haddad
+    email: omar.haddad@avathon.example
+    team: platform-eng
+    aliases: [Omar, O. Haddad]
+  - username: lena.vogel
+    display_name: Lena Vogel
+    email: lena.vogel@avathon.example
+    team: field-service
+    aliases: [Lena, L. Vogel]
+  - username: jonas.weber
+    display_name: Jonas Weber
+    email: jonas.weber@avathon.example
+    team: field-service
+    aliases: [Jonas, J. Weber]
+  - username: marco.silva
+    display_name: Marco Silva
+    email: marco.silva@avathon.example
+    team: field-service
+    aliases: [Marco, M. Silva]
+    # Contractor: field-service channel, repo and space only. No legal, reports or field docs.
+    restricted: true

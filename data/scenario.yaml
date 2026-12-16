@@ -1,0 +1,70 @@
+# The Avathon world (fictional) that the corpus generator builds from.
+# People, teams, entities and access items live in data/seed/. The per-document blueprint lives in
+# src/knowledge_assistant/sample_data/generation/blueprint*.py and references the ids below.
+company: Avathon
+domain: avathon.example
+period: {start: 2025-01-01, end: 2026-11-30}
+
+teams: [grid-ops, platform-eng, legal-procurement, field-service]
+
+projects:
+  - id: proj:atlas
+    summary: Migrate day-ahead generation forecasting to the new Forecast Engine (go-live 2026-06-15).
+    owner_team: platform-eng
+  - id: proj:beacon
+    summary: FieldOps mobile app with offline work orders for technicians (pilot at Harbor Wind).
+    owner_team: field-service
+  - id: proj:cobalt
+    summary: Contract Registry with automated renewal reminders for vendor contracts.
+    owner_team: platform-eng
+
+vendors_and_customers:
+  - {id: org:voltix, relation: vendor, about: inverter maintenance (agreement ENT-CON-001)}
+  - {id: org:helioserve, relation: vendor, about: GridView SCADA licence (ENT-CON-004 -> ENT-CON-005)}
+  - {id: org:kestrel, relation: vendor, about: spare-parts logistics SOW (ENT-CON-007 -> ENT-CON-008)}
+  - {id: org:brightwater, relation: customer, about: GridSight forecasting service (ENT-CON-009)}
+
+events:
+  - {date: 2025-04-01, what: Voltix maintenance agreement 2025 takes effect}
+  - {date: 2026-02-03, what: North Ridge outage caused by inverter firmware 3.2.1}
+  - {date: 2026-06-15, what: Project Atlas go-live}
+  - {date: 2026-07-01, what: Renewed HelioServe SCADA licence takes effect}
+  - {date: 2026-09-01, what: Kestrel SOW amendment 1 takes effect}
+  - {date: 2026-12-31, what: Voltix renewal notice deadline}
+
+# Controlled topic vocabulary used by data/ground_truth/extractions.yaml.
+topics:
+  - {id: contract-renewal, label: Contract renewal}
+  - {id: vendor-management, label: Vendor management}
+  - {id: licensing, label: Software licensing}
+  - {id: outage-handling, label: Outage handling}
+  - {id: incident-response, label: Incident response}
+  - {id: firmware, label: Firmware updates}
+  - {id: forecasting, label: Generation forecasting}
+  - {id: data-migration, label: Data migration}
+  - {id: mobile-app, label: Mobile app}
+  - {id: field-maintenance, label: Field maintenance}
+  - {id: spare-parts, label: Spare parts}
+  - {id: kpi-reporting, label: KPI reporting}
+  - {id: customer-sla, label: Customer SLA}
+  - {id: security, label: Security and access}
+  - {id: compliance, label: Compliance and audit}
+  - {id: onboarding, label: Onboarding}
+  - {id: on-call, label: On-call}
+  - {id: finance, label: Finance}
+  - {id: safety, label: Health and safety}
+  - {id: architecture, label: Architecture}
+  - {id: social, label: Social and office}
+
+# Target document counts per source (validate checks +/-20%).
+sources:
+  collaboration/email_threads: 40
+  collaboration/teams_channels: 30
+  collaboration/meeting_summaries: 20
+  enterprise/contracts: 12
+  enterprise/sops: 15
+  enterprise/reports: 15
+  enterprise/design_docs: 15
+  knowledge/github: 25
+  knowledge/sharepoint: 15
+  knowledge/confluence: 15
