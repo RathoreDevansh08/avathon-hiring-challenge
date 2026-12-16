@@ -1,3 +1,8 @@
+from typing import cast
+
+from neo4j import Driver
+from sqlalchemy import Engine
+
 from knowledge_assistant.platform import FakeEmbedder, FakeLLM
 from knowledge_assistant.platform.health import (
     CheckResult,
@@ -89,3 +94,111 @@ def test_llm_check_pings_the_fast_tier_and_reports_model_and_latency() -> None:
     assert "fake-model:fast" in result.detail
     assert "ms" in result.detail
     assert llm.calls[0].tier == "fast"
+
+
+# --- database / graph checks against small in-memory stand-ins ---------------------------------
+
+
+class _Result:
+    def __init__(self, value: object) -> None:
+        self._value = value
+
+    def scalar_one(self) -> object:
+        return self._value
+
+    def scalar(self) -> object:
+        return self._value
+
+    def scalars(self) -> list[str]:
+        assert isinstance(self._value, list)
+        return self._value
+
+
+class _Conn:
+    def __init__(self, answers: dict[str, object]) -> None:
+        self._answers = answers
+
+    def __enter__(self) -> "_Conn":
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        return None
+
+    def execute(self, statement: object) -> _Result:
+        sql = str(statement)
+        for needle, value in self._answers.items():
+            if needle in sql:
+                return _Result(value)
+        raise AssertionError(f"unexpected SQL: {sql}")
+
+
+class _Engine:
+    def __init__(self, answers: dict[str, object]) -> None:
+        self._answers = answers
+
+    def connect(self) -> _Conn:
+        return _Conn(self._answers)
+
+
+class _ServerInfo:
+    agent = "Neo4j/5.26.0"
+    address = "localhost:7687"
+
+
+class _Driver:
+    def verify_connectivity(self) -> None:
+        return None
+
+    def get_server_info(self) -> _ServerInfo:
+        return _ServerInfo()
+
+
+def _db_results(answers: dict[str, object]) -> dict[str, CheckResult]:
+    checks = default_checks(
+        engine=cast(Engine, _Engine(answers)),
+        driver=cast(Driver, _Driver()),
+        include_llm=False,
+        embedder=FakeEmbedder(dim=8),
+        embedding_dim=8,
+    )
+    return {r.name: r for r in run_checks(checks)}
+
+
+_ALL_SCHEMAS = ["identity", "docs", "telemetry", "sessions", "eval", "agent", "public"]
+
+
+def test_healthy_database_and_graph_report_versions() -> None:
+    results = _db_results(
+        {"server_version": "16.4", "pg_extension": "0.8.0", "schemata": _ALL_SCHEMAS}
+    )
+
+    assert results["postgres"] == CheckResult("postgres", True, "PostgreSQL 16.4")
+    assert results["pgvector"] == CheckResult("pgvector", True, "vector 0.8.0")
+    assert results["schemas"].ok
+    assert results["neo4j"].detail == "Neo4j Neo4j/5.26.0 at localhost:7687"
+    assert results["embedder"].detail.startswith("fake dim=8")
+    assert "llm" not in results
+
+
+def test_missing_extension_and_schemas_fail_with_a_migration_hint() -> None:
+    results = _db_results({"server_version": "16.4", "pg_extension": None, "schemata": ["docs"]})
+
+    assert not results["pgvector"].ok
+    assert "alembic upgrade head" in results["pgvector"].detail
+    assert not results["schemas"].ok
+    assert "missing schemas" in results["schemas"].detail
+
+
+def test_embedding_dimension_mismatch_fails_the_embedder_row() -> None:
+    checks = default_checks(
+        engine=cast(Engine, _Engine({})),
+        driver=cast(Driver, _Driver()),
+        include_llm=False,
+        embedder=FakeEmbedder(dim=4),
+        embedding_dim=8,
+    )
+
+    results = {r.name: r for r in run_checks(checks)}
+
+    assert not results["embedder"].ok
+    assert "EMBEDDING_DIM=8" in results["embedder"].detail

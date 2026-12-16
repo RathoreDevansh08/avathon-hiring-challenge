@@ -56,7 +56,7 @@ def test_username_and_email_are_citext(migrated_engine: Engine) -> None:
                     "WHERE table_schema = 'identity' AND table_name = 'users' "
                     "AND column_name IN ('username', 'email')"
                 )
-            ).tuples()
+            ).all()
         )
 
     assert types == {"username": "citext", "email": "citext"}

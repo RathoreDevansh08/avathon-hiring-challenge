@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 import yaml
 
-from knowledge_assistant.identity import IdentityService
+from knowledge_assistant.identity import IdentityService, UserNotFound
 from knowledge_assistant.identity.seed_files import load_identity_seed
 from knowledge_assistant.sample_data import load_seed
 
@@ -49,10 +49,14 @@ def _write_seed(root: Path, suffix: str, user_access: dict[str, list[str]]) -> P
 
 
 def _contexts(service: IdentityService) -> dict[str, frozenset[str]]:
-    return {
-        user.username: service.get_access_context(user.user_id).access_item_ids
-        for user in service.list_users()
-    }
+    """Access items per active user; other tests in the shared DB deactivate some users."""
+    contexts: dict[str, frozenset[str]] = {}
+    for user in service.list_users():
+        try:
+            contexts[user.username] = service.get_access_context(user.user_id).access_item_ids
+        except UserNotFound:
+            continue
+    return contexts
 
 
 def test_seed_grants_match_user_access_exactly(service: IdentityService, tmp_path: Path) -> None:
