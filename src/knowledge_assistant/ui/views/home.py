@@ -1,13 +1,16 @@
-"""Home page: sidebar (sessions, history) and the main pane (filters, results, agent panel)."""
+"""Home page: sidebar (sessions, history) and the main pane (filters, results, agent panel).
+
+The sidebar renders first so its clicks can still prefill the main pane's widgets this run.
+"""
 
 import streamlit as st
 
 from knowledge_assistant.identity import AccessContext
-from knowledge_assistant.ui import gate
+from knowledge_assistant.ui.components import session_view, sidebar
 
 
 def render(ctx: AccessContext) -> None:
-    with st.sidebar:
-        st.markdown(f"**{ctx.display_name}**  \n`{ctx.username}`")
-        st.button("Log out", key="ka.logout", on_click=gate.sign_out, icon=":material/logout:")
+    sidebar.render(ctx)
     st.title("Enterprise Knowledge Assistant")
+    session_view.render_new_session_form(ctx)
+    session_view.render_viewed_session(ctx)
