@@ -81,7 +81,7 @@ def test_upload_meta_is_a_session_scoped_upload() -> None:
         now=T0,
     )
 
-    assert meta.sub_type == SubType.SHAREPOINT_DOC
+    assert meta.sub_type == SubType.SHAREPOINT_DOC.value
     assert meta.source_system == SourceSystem.UPLOAD
     assert meta.title == "Q3 notes"
     assert meta.access_item_ids == [f"session:{SESSION_ID}"]  # granted to nobody
