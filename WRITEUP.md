@@ -1,6 +1,6 @@
 # Enterprise Knowledge Assistant: Technical Write-Up
 
-**AVATHON | AI Intelligence Challenge**
+**AVATHON | AI Intelligence Challenge**<br>
 **Name:** Devansh Rathore  **Scenario S2:** Gen AI for Enterprise Documents
 
 ---
