@@ -4,6 +4,10 @@ The LLM (smart tier, temperature 0) proposes mentions; names are mapped to canon
 `retrieval.resolve_mentions` so filters never hold free-text names. Unresolved names stay in the
 free-text query. The result is intersected with the user's own filters: it may narrow them but
 never widen them.
+
+The extracted filters are guesses. If they match no chunk the user can see while the user's own
+filters do, the guesses are dropped (one cheap retrieval probe each, no LLM call) so a wrong
+category or sub-type cannot hide the documents the search already found.
 """
 
 from dataclasses import dataclass
@@ -25,8 +29,10 @@ from knowledge_assistant.retrieval import (
     PersonFilter,
     RelatedFilter,
     ResolvedRef,
+    RetrievalError,
     Role,
     SearchFilters,
+    SearchRequest,
     SubType,
 )
 
@@ -179,6 +185,26 @@ def choose_categories(proposed: list[Category], user_categories: list[Category])
 # --- resolution (calls retrieval) ----------------------------------------------------------
 
 
+def has_evidence(
+    deps: AgentDeps,
+    ctx: AccessContext,
+    query: str,
+    filters: SearchFilters,
+    categories: list[Category],
+) -> bool:
+    """Whether any chunk the user can see matches `filters` within `categories`."""
+    probe = SearchRequest(
+        query=query,
+        mode="hybrid",
+        filters=filters.model_copy(update={"categories": categories}),
+        k=1,
+    )
+    try:
+        return bool(deps.retrieve_chunks(probe, ctx).hits)
+    except RetrievalError:
+        return True  # can't tell: keep the plan as extracted
+
+
 def resolve_analysis(deps: AgentDeps, ctx: AccessContext, analysis: QueryAnalysis) -> Resolution:
     unresolved: list[str] = []
 
@@ -255,9 +281,17 @@ class UnderstandQueryNode:
         filters = narrow_filters(state.user_filters, resolution.filters, state.candidate_doc_ids)
         categories = choose_categories(analysis.categories, state.user_filters.categories)
         rewritten = ensure_terms_in_query(analysis.rewritten_query, resolution.unresolved)
+        relaxed = False
+        if not has_evidence(self.deps, state.user, rewritten, filters, categories):
+            user_only = narrow_filters(state.user_filters, SearchFilters(), state.candidate_doc_ids)
+            all_categories = choose_categories([], state.user_filters.categories)
+            if has_evidence(self.deps, state.user, rewritten, user_only, all_categories):
+                filters, categories, relaxed = user_only, all_categories, True
         summary = f"{analysis.question_shape} question → {', '.join(map(str, categories))}"
         if resolution.unresolved:
             summary += f"; {len(resolution.unresolved)} unresolved name(s) kept as text"
+        if relaxed:
+            summary += "; extracted filters matched nothing, so only your filters are used"
         return NodeResult(
             update={
                 "rewritten_query": rewritten,
@@ -273,6 +307,7 @@ class UnderstandQueryNode:
                 "categories": [str(c) for c in categories],
                 "filters": filters.model_dump(mode="json", exclude_defaults=True),
                 "unresolved_mentions": len(resolution.unresolved),
+                "relaxed_filters": relaxed,
             },
             hyperparams={"tier": "smart", "temperature": 0.0},
         )
