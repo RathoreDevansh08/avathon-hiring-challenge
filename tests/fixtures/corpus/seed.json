@@ -1,0 +1,99 @@
+{
+  "teams": [
+    {
+      "id": "fx-legal",
+      "name": "Legal (fixture)"
+    },
+    {
+      "id": "fx-grid",
+      "name": "Grid Ops (fixture)"
+    },
+    {
+      "id": "fx-platform",
+      "name": "Platform (fixture)"
+    }
+  ],
+  "users": [
+    {
+      "username": "fx.mira",
+      "display_name": "Mira Kovac",
+      "email": "mira.kovac@avathon.example",
+      "team": "fx-legal",
+      "aliases": [
+        "M. Kovac"
+      ]
+    },
+    {
+      "username": "fx.tomas",
+      "display_name": "Tomas Reyes",
+      "email": "tomas.reyes@avathon.example",
+      "team": "fx-grid",
+      "aliases": [
+        "T. Reyes"
+      ]
+    },
+    {
+      "username": "fx.ines",
+      "display_name": "Ines Halvorsen",
+      "email": "ines.halvorsen@avathon.example",
+      "team": "fx-grid",
+      "aliases": []
+    },
+    {
+      "username": "fx.olu",
+      "display_name": "Olu Adeyemi",
+      "email": "olu.adeyemi@avathon.example",
+      "team": "fx-platform",
+      "aliases": []
+    }
+  ],
+  "external_contacts": [
+    {
+      "id": "ext:k.brandt@fixvolt.example",
+      "name": "Karl Brandt",
+      "email": "k.brandt@fixvolt.example",
+      "org": "org:fixvolt",
+      "aliases": [
+        "K. Brandt"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "org:fixvolt",
+      "type": "org",
+      "name": "FixVolt GmbH",
+      "aliases": [
+        "FixVolt",
+        "FXV"
+      ]
+    },
+    {
+      "id": "proj:fx-orion",
+      "type": "project",
+      "name": "Project Orion",
+      "aliases": [
+        "Orion"
+      ]
+    },
+    {
+      "id": "sys:fx-billing",
+      "type": "system",
+      "name": "Billing engine",
+      "aliases": [
+        "billing engine",
+        "billing system"
+      ]
+    },
+    {
+      "id": "sys:fx-inverter-firmware",
+      "type": "system",
+      "name": "Inverter firmware",
+      "aliases": [
+        "firmware"
+      ]
+    }
+  ],
+  "access_items": [],
+  "user_access": {}
+}

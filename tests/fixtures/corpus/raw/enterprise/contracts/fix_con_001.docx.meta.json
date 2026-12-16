@@ -1,0 +1,46 @@
+{
+  "doc_id": "FIX-CON-001",
+  "sub_type": "contract",
+  "title": "FixVolt maintenance agreement",
+  "source_system": "sharepoint",
+  "source_url": "https://fixtures.example/FIX-CON-001",
+  "format": "docx",
+  "container": {
+    "kind": "sharepoint_folder",
+    "id": "fx-sp-legal"
+  },
+  "access_item_ids": [
+    "fx-sp-legal"
+  ],
+  "owning_team": "fx-legal",
+  "people": [
+    {
+      "person": "fx.mira",
+      "role": "owner"
+    },
+    {
+      "person": "ext:k.brandt@fixvolt.example",
+      "role": "signatory"
+    },
+    {
+      "person": "fx.olu",
+      "role": "approver"
+    }
+  ],
+  "created_at": "2026-01-15T00:00:00Z",
+  "updated_at": "2026-01-15T00:00:00Z",
+  "event_at": "2026-01-15T00:00:00Z",
+  "attributes": {
+    "contract_type": "maintenance",
+    "counterparty": "org:fixvolt",
+    "value_amount": 120000,
+    "currency": "EUR",
+    "effective_date": "2026-01-15",
+    "expiry_date": "2027-01-14",
+    "renewal_notice_days": 90,
+    "auto_renew": true,
+    "status": "active"
+  },
+  "version": "1.0",
+  "sensitivity": "confidential"
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Renewal reminder emails not sent",
+  "author": "fx.olu",
+  "created_at": "2026-02-15T09:00:00Z",
+  "body": "The billing engine does not send renewal reminders.",
+  "state": "closed",
+  "labels": [
+    "bug"
+  ],
+  "comments": [
+    {
+      "author": "fx.tomas",
+      "created_at": "2026-02-15T10:00:00Z",
+      "body": "Confirmed on staging."
+    }
+  ]
+}

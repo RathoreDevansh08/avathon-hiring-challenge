@@ -1,0 +1,44 @@
+{
+  "doc_id": "FIX-GHP-001",
+  "sub_type": "github_pr",
+  "title": "Send renewal reminders",
+  "source_system": "github",
+  "source_url": "https://fixtures.example/FIX-GHP-001",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "fx-repo-billing"
+  },
+  "access_item_ids": [
+    "fx-repo-billing"
+  ],
+  "owning_team": "fx-platform",
+  "people": [
+    {
+      "person": "fx.olu",
+      "role": "author"
+    },
+    {
+      "person": "fx.tomas",
+      "role": "reviewer"
+    }
+  ],
+  "created_at": "2026-02-18T09:00:00Z",
+  "updated_at": "2026-02-19T12:00:00Z",
+  "event_at": "2026-02-19T12:00:00Z",
+  "attributes": {
+    "repo": "avathon/fx-billing",
+    "number": 41,
+    "state": "merged",
+    "labels": [
+      "feature"
+    ],
+    "base_branch": "main",
+    "files_changed": [
+      "reminders.py"
+    ],
+    "closes_issues": [
+      37
+    ]
+  }
+}

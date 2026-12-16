@@ -1,15 +1,28 @@
-"""Public API of the ingestion module (spec/SPEC-ingestion.md). CONTRACT: stubs until implemented.
+"""Public API of the ingestion module (spec/SPEC-ingestion.md).
 
 Owns Postgres schema `docs` (spec/DATA-MODEL.md §6) and the Neo4j projection (§7). The table and
 graph layouts in DATA-MODEL are part of this contract: `retrieval` queries them directly.
+
+The functions here wire the process-wide platform clients into `service.IngestionService`; code
+that needs other clients (tests, scripts) builds the service itself with injected dependencies.
 """
 
+import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from knowledge_assistant.sample_data import EntityType, SourceMeta
+from knowledge_assistant.platform import get_embedder, get_engine, get_llm, get_neo4j_driver
+from knowledge_assistant.sample_data import EntityType, SeedData, SourceMeta, load_seed
+from knowledge_assistant.telemetry import instrument
+
+if TYPE_CHECKING:
+    from knowledge_assistant.ingestion.service import IngestionService
+
+SEED_DIRNAME = "seed"
+MAX_PARSE_WORKERS = 4
 
 
 class DocFailure(BaseModel):
@@ -75,27 +88,58 @@ class RegistryMatch(BaseModel):
     score: float  # 0..1
 
 
+def default_service(
+    *, seed: SeedData | None = None, with_llm: bool = True, parse_workers: int = 0
+) -> "IngestionService":
+    """An `IngestionService` on the process-wide platform clients.
+
+    The LLM is wrapped with `telemetry.instrument` so every extraction call is recorded. It is
+    only created when needed (`with_llm`), so read-only lookups work without LLM configuration.
+    """
+    from knowledge_assistant.ingestion.service import IngestionService
+
+    llm = instrument(get_llm(), module="ingestion") if with_llm else None
+    return IngestionService(
+        engine=get_engine(),
+        driver=get_neo4j_driver(),
+        llm=llm,
+        embedder=get_embedder(),
+        seed=seed,
+        parse_workers=parse_workers,
+    )
+
+
+def _seed_for(source_dir: Path) -> SeedData | None:
+    """`data/raw` -> `data/seed` (the committed layout); None when there is no seed dir."""
+    seed_dir = source_dir.resolve().parent / SEED_DIRNAME
+    return load_seed(seed_dir) if seed_dir.is_dir() else None
+
+
 def run_ingestion(source_dir: Path, *, force: bool = False, prune: bool = False) -> IngestionReport:
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    workers = min(MAX_PARSE_WORKERS, os.cpu_count() or 1)
+    service = default_service(seed=_seed_for(source_dir), parse_workers=workers)
+    return service.run(source_dir, force=force, prune=prune)
 
 
 def ingest_upload(path: Path, meta: SourceMeta, *, owner_user_id: UUID, session_id: UUID) -> str:
     """Ingest one file into a session (visible only to its owner there). Returns the doc id."""
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    return default_service().ingest_upload(
+        path, meta, owner_user_id=owner_user_id, session_id=session_id
+    )
 
 
 def graph_sync(*, verify: bool = False) -> GraphSyncReport:
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    return default_service(with_llm=False).graph_sync(verify=verify)
 
 
 def get_person(person_id: str) -> PersonRecord | None:
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    return default_service(with_llm=False).get_person(person_id)
 
 
 def get_entity(entity_id: str) -> EntityRecord | None:
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    return default_service(with_llm=False).get_entity(entity_id)
 
 
 def search_registry(name: str, *, kind: str | None = None, limit: int = 5) -> list[RegistryMatch]:
     """Exact id/email/alias first, then Neo4j full-text, then embedding similarity."""
-    raise NotImplementedError("contract stub: implemented by the ingestion module")
+    return default_service(with_llm=False).search_registry(name, kind=kind, limit=limit)

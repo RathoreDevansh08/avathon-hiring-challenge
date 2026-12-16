@@ -1,0 +1,44 @@
+{
+  "doc_id": "FIX-EML-001",
+  "sub_type": "email_thread",
+  "title": "FixVolt renewal - notice period",
+  "source_system": "outlook",
+  "source_url": "https://fixtures.example/FIX-EML-001",
+  "format": "json",
+  "container": {
+    "kind": "mailbox_group",
+    "id": "fx-mail-legal"
+  },
+  "access_item_ids": [
+    "fx-mail-legal"
+  ],
+  "owning_team": "fx-legal",
+  "people": [
+    {
+      "person": "mira.kovac@avathon.example",
+      "role": "sender"
+    },
+    {
+      "person": "fx.tomas",
+      "role": "recipient"
+    },
+    {
+      "person": "fx.ines",
+      "role": "cc"
+    }
+  ],
+  "created_at": "2026-02-02T09:00:00Z",
+  "updated_at": "2026-02-02T11:30:00Z",
+  "event_at": "2026-02-02T11:30:00Z",
+  "attributes": {
+    "subject": "FixVolt renewal - notice period",
+    "mailbox_group": "fx-mail-legal",
+    "message_count": 2,
+    "has_attachments": true
+  },
+  "thread_id": "fx-thread-renewal",
+  "attachments": [
+    "FIX-CON-001"
+  ],
+  "sensitivity": "confidential"
+}
