@@ -243,7 +243,7 @@ class IngestionService:
         state = _RunState()
         resolver = self._prepare_registries()
         digest = content_hash(path.read_bytes(), meta)
-        doc_id = f"UPL-{session_id.hex[:8]}-{digest[:12]}"
+        doc_id = meta.doc_id  # chosen by sessions: `UPL-XXX-NNN`, unique, fits the id pattern
         job = _Job(meta, path, digest, doc_id, owner_user_id=owner_user_id, session_id=session_id)
         processed = self._process([job], resolver, state)
         if not processed:

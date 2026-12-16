@@ -42,3 +42,9 @@ def test_get_llm_uses_llm_provider_from_settings_and_is_cached(
     finally:
         get_llm.cache_clear()
         get_settings.cache_clear()
+
+
+def test_retry_attempts_come_from_llm_max_attempts(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_MAX_ATTEMPTS", "20")
+
+    assert create_llm(_settings("fake")).retry_policy.max_attempts == 20

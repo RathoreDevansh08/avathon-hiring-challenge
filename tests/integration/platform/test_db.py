@@ -2,6 +2,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
 from sqlalchemy import Engine, text
 
 from knowledge_assistant.platform import session_scope
@@ -39,7 +40,8 @@ def test_upgrading_again_is_a_no_op(migrated_engine: Engine, alembic_config: Con
 
     command.upgrade(alembic_config, "head")
 
-    assert _current_revision(migrated_engine) == before == "0001"
+    head = ScriptDirectory.from_config(alembic_config).get_current_head()
+    assert _current_revision(migrated_engine) == before == head
 
 
 def test_downgrade_to_base_removes_schemas_and_upgrade_restores_them(

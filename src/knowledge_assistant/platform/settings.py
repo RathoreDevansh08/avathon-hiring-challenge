@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     # the recommended setup is `openai_compatible` (hosted open-weight models, see SPEC-platform).
     llm_provider: str = "ollama"
     llm_timeout_s: float = Field(default=120, gt=0)
+    # Raise both for rate-limited free tiers: more attempts (each waits the Retry-After) and
+    # fewer parallel batch calls (ingestion extraction).
+    llm_max_attempts: int = Field(default=3, ge=1)
+    llm_max_concurrency: int = Field(default=4, ge=1)
 
     # Hosted, OpenAI-compatible API (Groq by default)
     llm_base_url: str = "https://api.groq.com/openai/v1"

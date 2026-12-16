@@ -164,6 +164,65 @@ def test_candidate_doc_ids_restrict_the_search(
     assert update["filters"].doc_ids == ["D1", "D2"]
 
 
+def test_guessed_filters_are_dropped_when_they_match_no_accessible_chunk(
+    ctx: AccessContext,
+    make_deps: Callable[..., AgentDeps],
+    retrieval: Any,
+    make_chunk: Callable[..., Any],
+) -> None:
+    # The plan lives in a knowledge doc; the LLM guessed "enterprise report" and would see nothing.
+    retrieval.chunks = [
+        make_chunk("c1", "KNW-SHP-013", "Lakeside maintenance plan", category=Category.KNOWLEDGE)
+    ]
+    analysis = QueryAnalysis(
+        rewritten_query="latest maintenance plan for Lakeside Substation",
+        categories=[Category.ENTERPRISE],
+        sub_types=[SubType.REPORT],
+        latest_only=True,
+    )
+
+    update, _ = _run(make_deps, ctx, analysis, candidate_doc_ids=["KNW-SHP-013"])
+
+    filters: SearchFilters = update["filters"]
+    assert Category.KNOWLEDGE in update["categories"]
+    assert filters.sub_types == []
+    assert filters.latest_only is False
+    assert filters.doc_ids == ["KNW-SHP-013"]
+
+
+def test_relaxing_keeps_the_users_own_filters(
+    ctx: AccessContext,
+    make_deps: Callable[..., AgentDeps],
+    retrieval: Any,
+    make_chunk: Callable[..., Any],
+) -> None:
+    retrieval.chunks = [make_chunk("c1", "D1", "text", category=Category.KNOWLEDGE)]
+    user = SearchFilters(scope="team", categories=[Category.KNOWLEDGE, Category.ENTERPRISE])
+    analysis = QueryAnalysis(
+        rewritten_query="q", categories=[Category.ENTERPRISE], sub_types=[SubType.REPORT]
+    )
+
+    update, _ = _run(make_deps, ctx, analysis, user_filters=user)
+
+    assert update["filters"].scope == "team"
+    assert update["filters"].sub_types == []
+    assert update["categories"] == [Category.KNOWLEDGE, Category.ENTERPRISE]
+
+
+def test_guessed_filters_are_kept_when_relaxing_finds_nothing_either(
+    ctx: AccessContext, make_deps: Callable[..., AgentDeps], retrieval: Any
+) -> None:
+    retrieval.chunks = []
+    analysis = QueryAnalysis(
+        rewritten_query="q", categories=[Category.ENTERPRISE], sub_types=[SubType.REPORT]
+    )
+
+    update, _ = _run(make_deps, ctx, analysis)
+
+    assert update["filters"].sub_types == [SubType.REPORT]
+    assert update["categories"] == [Category.ENTERPRISE]
+
+
 def test_narrow_filters_only_shrinks_user_lists() -> None:
     user = SearchFilters(entities=["org:voltix", "proj:atlas"], doc_ids=["D1"])
     extracted = SearchFilters(entities=["org:voltix", "org:other"])

@@ -66,7 +66,7 @@ def test_cosine_similarity_from_distance() -> None:
 def test_idf_topic_weight_decreases_with_degree_and_is_capped() -> None:
     assert idf_topic_weight(0) == 1.0
     assert idf_topic_weight(1) == 1.0
-    assert idf_topic_weight(2) == 1.0  # 1/log(3) > 1 -> capped
+    assert idf_topic_weight(2) == pytest.approx(1 / math.log(3))  # 1/log(3) < 1: not capped
     assert idf_topic_weight(40) == pytest.approx(1 / math.log(41))
     assert idf_topic_weight(40) < idf_topic_weight(5)
 

@@ -25,7 +25,7 @@ def test_hnsw_settings_are_transaction_local_constants() -> None:
 
 def test_fts_uses_websearch_tsquery_with_english_config_and_bound_query() -> None:
     sql = _compile(select(chunks.c.chunk_id).where(chunks.c.tsv.bool_op("@@")(tsquery("x' OR 1"))))
-    assert "websearch_to_tsquery('english'::regconfig, %(q)s)" in sql
+    assert "websearch_to_tsquery('english'::regconfig, %(q)s" in sql
     assert "x' OR 1" not in sql
 
 

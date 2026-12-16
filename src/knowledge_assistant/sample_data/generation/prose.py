@@ -46,9 +46,9 @@ class ProseSanitizer:
     """Drops sentences that could carry facts or names."""
 
     def __init__(self, banned_names: Iterable[str]) -> None:
-        words = sorted({n for n in banned_names if n}, key=len, reverse=True)
-        alternation = "|".join(re.escape(w) for w in words)
-        self._banned = re.compile(rf"(?i)(?<!\w)(?:{alternation}|avathon)(?!\w)")
+        words = sorted({n for n in banned_names if n} | {"avathon"}, key=len, reverse=True)
+        alternation = "|".join(re.escape(w) for w in words)  # never empty: "" matches everything
+        self._banned = re.compile(rf"(?i)(?<!\w)(?:{alternation})(?!\w)")
 
     def clean(self, paragraph: str) -> str:
         text = unicodedata.normalize("NFKC", paragraph.translate(_ASCII_MAP))

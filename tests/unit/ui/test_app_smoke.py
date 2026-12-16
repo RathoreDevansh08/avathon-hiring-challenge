@@ -277,7 +277,10 @@ def test_login_success_keeps_only_the_token(backend: Backend) -> None:
 
     assert not at.exception
     assert at.session_state[state.AUTH] == SESSION_HANDLE
-    assert at.session_state[login.CREDENTIAL_FIELD_KEY] == ""  # cleared on submit
+    # The password widget is either cleared or gone once the form is no longer rendered.
+    assert login.CREDENTIAL_FIELD_KEY not in at.session_state or (
+        at.session_state[login.CREDENTIAL_FIELD_KEY] == ""
+    )
     assert "Priya Nair" in "\n".join(m.value for m in at.sidebar.markdown)
 
 

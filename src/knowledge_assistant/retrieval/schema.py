@@ -16,7 +16,7 @@ from sqlalchemy import (
     Table,
     Text,
 )
-from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, INT4RANGE, JSONB, TSVECTOR, UUID
 
 EMBEDDING_DIM = 384
 
@@ -146,7 +146,7 @@ action_items = Table(
     Column("owner_person_id", Text),
     Column("due", Date),
     Column("status", Text),
-    Column("span", Text),
+    Column("span", INT4RANGE),
 )
 
 decisions = Table(
@@ -157,7 +157,7 @@ decisions = Table(
     Column("text", Text),
     Column("decided_by_person_id", Text),
     Column("decided_at", DateTime(timezone=True)),
-    Column("span", Text),
+    Column("span", INT4RANGE),
 )
 
 chunks = Table(

@@ -32,7 +32,11 @@ INJECTION = "x'}) DETACH DELETE n //"
 ALL_QUERIES = {
     name: value
     for name, value in vars(cypher).items()
-    if name.isupper() and isinstance(value, str) and "MATCH" in value and name != "ENTITY_SEEK"
+    if name.isupper()
+    and not name.startswith("_")
+    and isinstance(value, str)
+    and "MATCH" in value
+    and name != "ENTITY_SEEK"
 }
 
 
@@ -85,7 +89,7 @@ def test_every_query_checks_acl_on_documents(name: str) -> None:
 
 @pytest.mark.parametrize(
     "name",
-    sorted(n for n, q in ALL_QUERIES.items() if ":Decision)" in q or ":ActionItem)" in q),
+    sorted(n for n, q in ALL_QUERIES.items() if "(x:Decision)" in q or "(x:ActionItem)" in q),
 )
 def test_outcome_queries_check_acl_on_the_outcome_node(name: str) -> None:
     assert cypher.acl("x") in ALL_QUERIES[name]

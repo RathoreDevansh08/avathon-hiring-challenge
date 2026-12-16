@@ -14,7 +14,13 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from knowledge_assistant.platform import get_embedder, get_engine, get_llm, get_neo4j_driver
+from knowledge_assistant.platform import (
+    get_embedder,
+    get_engine,
+    get_llm,
+    get_neo4j_driver,
+    get_settings,
+)
 from knowledge_assistant.sample_data import EntityType, SeedData, SourceMeta, load_seed
 from knowledge_assistant.telemetry import instrument
 
@@ -106,6 +112,7 @@ def default_service(
         embedder=get_embedder(),
         seed=seed,
         parse_workers=parse_workers,
+        llm_concurrency=get_settings().llm_max_concurrency,
     )
 
 

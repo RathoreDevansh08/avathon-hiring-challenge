@@ -64,7 +64,10 @@ def render(ctx: AccessContext) -> None:
     cols[0].checkbox(
         "Use my whole accessible corpus (not just these results)",
         key=state.RUN_WHOLE_CORPUS,
-        value=not has_results,
+        # A keyed widget keeps its first value across reruns, so the default must not depend on
+        # whether a search has run yet. Without results the run uses the whole corpus anyway.
+        value=False,
+        disabled=not has_results,
     )
     cols[1].toggle(
         "Auto-approve steps",
@@ -321,7 +324,8 @@ def _payload_filters(run: RunView, pending: PendingReview) -> SearchFilters:
 
 def _payload_sources(pending: PendingReview) -> list[dict[str, str]]:
     """Sources offered at HITL#2 as [{doc_id, title}], tolerant of the payload's exact shape."""
-    raw = pending.payload.get("sources") or pending.payload.get("merged_chunks") or []
+    payload = pending.payload
+    raw = payload.get("candidates") or payload.get("sources") or payload.get("merged_chunks") or []
     out: dict[str, dict[str, str]] = {}
     if isinstance(raw, list):
         for item in raw:

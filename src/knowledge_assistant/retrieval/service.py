@@ -313,7 +313,14 @@ class RetrievalService:
 
     def _rank(self, req: SearchRequest, ctx: AccessContext, *, unit: Unit) -> _Ranked:
         timer = StageTimer(self._clock)
-        where = compile_filters(req.filters, ctx)
+        related_ids: list[str] | None = None
+        if (rel := req.filters.related) is not None:
+            with timer.stage("related"):  # needs Neo4j, so it is resolved here, not in filters
+                params = RelatedDocsParams(
+                    doc_id=rel.doc_id, link_types=rel.link_types, hops=rel.hops
+                )
+                related_ids = self._graph.related_docs(params, ctx).doc_ids
+        where = compile_filters(req.filters, ctx, related_doc_ids=related_ids)
         vector = self._embed(req, timer)
         fetch = self._fetch_size(req)
 
