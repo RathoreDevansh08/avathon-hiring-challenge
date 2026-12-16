@@ -24,6 +24,7 @@ from knowledge_assistant.agent_workflow.models import (
     StepView,
     ThreadNotFound,
 )
+from knowledge_assistant.agent_workflow.service import default_service
 from knowledge_assistant.identity import AccessContext
 
 __all__ = [
@@ -52,19 +53,21 @@ __all__ = [
 
 
 def start_run(req: AgentRequest, ctx: AccessContext, *, hitl_mode: HitlMode) -> RunStatus:
-    raise NotImplementedError("contract stub: implemented by the agent-workflow module")
+    """Run until the first review point (manual) or to the end (auto)."""
+    return default_service().start_run(req, ctx, hitl_mode=hitl_mode)
 
 
 def resume(thread_id: str, ctx: AccessContext, command: ReviewCommand) -> RunStatus:
-    raise NotImplementedError("contract stub: implemented by the agent-workflow module")
+    """Answer the pending review. Raises InvalidReview for a bad patch or no pending review."""
+    return default_service().resume(thread_id, ctx, command)
 
 
 def get_run(thread_id: str, ctx: AccessContext) -> RunView:
-    raise NotImplementedError("contract stub: implemented by the agent-workflow module")
+    return default_service().get_run(thread_id, ctx)
 
 
 def list_steps(thread_id: str, ctx: AccessContext) -> list[StepView]:
-    raise NotImplementedError("contract stub: implemented by the agent-workflow module")
+    return default_service().list_steps(thread_id, ctx)
 
 
 def rewind(
