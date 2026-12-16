@@ -149,11 +149,13 @@ def _person_clause(person: PersonFilter) -> ColumnElement[bool]:
     in_any_role = documents.c.person_ids.contains([person.person_id])
     if not person.roles:
         return in_any_role
+    # An alias, so the EXISTS still has a FROM when the outer query itself selects doc_people.
+    dp = doc_people.alias("dp_filter")
     with_role = exists(
-        select(doc_people.c.doc_id).where(
-            doc_people.c.doc_id == documents.c.doc_id,
-            doc_people.c.person_id == person.person_id,
-            doc_people.c.role.in_(sorted(str(r) for r in person.roles)),
+        select(dp.c.doc_id).where(
+            dp.c.doc_id == documents.c.doc_id,
+            dp.c.person_id == person.person_id,
+            dp.c.role.in_(sorted(str(r) for r in person.roles)),
         )
     )
     # The array predicate is implied by the EXISTS but lets the GIN index prune first.

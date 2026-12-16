@@ -106,7 +106,7 @@ def test_person_with_roles_uses_exists_on_doc_people() -> None:
         SearchFilters(people=[PersonFilter(person_id="person:rahul.mehta", roles=[Role.ATTENDEE])])
     )
     assert "EXISTS (SELECT" in sql
-    assert "doc_people.role IN" in sql
+    assert "dp_filter.role IN" in sql
 
 
 def test_document_date_kinds_use_columns_and_others_use_doc_dates() -> None:
@@ -215,7 +215,7 @@ def test_every_role_of_every_sub_type_compiles(sub_type: SubType, role: Role) ->
             people=[PersonFilter(person_id="person:x", roles=[role])],
         )
     )
-    assert "doc_people.role IN" in sql
+    assert "dp_filter.role IN" in sql
 
 
 @pytest.mark.parametrize("kind", list(DateKind))

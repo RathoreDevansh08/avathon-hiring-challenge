@@ -13,6 +13,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from neo4j import Driver
+from psycopg.types.range import Range
 from sqlalchemy import Engine, delete, insert
 
 from knowledge_assistant.identity import AccessContext
@@ -432,14 +433,14 @@ def _seed_pg(engine: Engine) -> None:
             conn.execute(
                 insert(action_items).values(
                     id=aid, doc_id=doc_id, text=text_value, owner_person_id=owner, due=due,
-                    status=status, span="",
+                    status=status, span=Range(0, len(text_value), bounds="[)"),
                 )
             )  # fmt: skip
         for did, doc_id, text_value, by, at in DECISIONS:
             conn.execute(
                 insert(decisions).values(
                     id=did, doc_id=doc_id, text=text_value, decided_by_person_id=by,
-                    decided_at=at, span="",
+                    decided_at=at, span=Range(0, len(text_value), bounds="[)"),
                 )
             )  # fmt: skip
 

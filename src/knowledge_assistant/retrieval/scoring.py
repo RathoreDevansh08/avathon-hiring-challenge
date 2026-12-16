@@ -45,10 +45,11 @@ def reciprocal_rank_fusion[K](
     scores: dict[K, float] = {}
     for ranking in rankings:
         seen: set[K] = set()
-        for rank, item in enumerate(ranking, start=1):
+        for item in ranking:
             if item in seen:
                 continue
             seen.add(item)
+            rank = len(seen)  # duplicates do not push later items down
             scores[item] = scores.get(item, 0.0) + 1.0 / (k + rank)
     return sorted(scores.items(), key=lambda pair: (-pair[1], str(pair[0])))
 
