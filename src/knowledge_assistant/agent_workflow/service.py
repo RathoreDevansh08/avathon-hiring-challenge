@@ -42,9 +42,11 @@ from knowledge_assistant.agent_workflow.models import (
     ThreadNotFound,
 )
 from knowledge_assistant.agent_workflow.review import ReviewNode, validate_review
+from knowledge_assistant.agent_workflow.rewind import fork_update
 from knowledge_assistant.agent_workflow.state import AgentState, StepRecord
 from knowledge_assistant.agent_workflow.understand import UnderstandQueryNode
 from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.telemetry import AgentStepEvent
 
 log = structlog.get_logger(__name__)
 
@@ -178,6 +180,37 @@ class AgentService:
     def list_steps(self, thread_id: str, ctx: AccessContext) -> list[StepView]:
         _, state = self._load(thread_id, ctx)
         return self._steps(thread_id, state)
+
+    def rewind(
+        self, thread_id: str, checkpoint_id: str, ctx: AccessContext, *, patch: dict[str, Any]
+    ) -> RunStatus:
+        """Fork from an earlier step checkpoint with a patched state and resume the fork."""
+        _, state = self._load(thread_id, ctx)
+        snapshots = {
+            checkpoint_id_of(s): s for s in self._graph.get_state_history(run_config(thread_id))
+        }
+        target = snapshots.get(checkpoint_id)
+        if target is None:
+            raise InvalidReview("Unknown checkpoint for this run")
+        parent_id = (
+            target.parent_config["configurable"].get("checkpoint_id")
+            if target.parent_config
+            else None
+        )
+        parent = snapshots.get(str(parent_id)) if parent_id else None
+        values, as_node = fork_update(target, parent, patch)
+        with self._trace("agent.rewind", ctx, state.user_filters.session_id):
+            fork_config = self._graph.update_state(target.config, values, as_node=as_node)
+            self._deps.record_step(
+                AgentStepEvent(
+                    thread_id=thread_id,
+                    node=as_node,
+                    output_summary={"patched_fields": sorted(patch)},
+                    review_action="rewound",
+                )
+            )
+            self._invoke(None, thread_id, config=fork_config)
+        return self._status(thread_id, ctx)
 
     # --- internals --------------------------------------------------------------------------
 

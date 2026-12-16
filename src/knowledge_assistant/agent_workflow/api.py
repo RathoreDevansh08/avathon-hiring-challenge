@@ -73,5 +73,9 @@ def list_steps(thread_id: str, ctx: AccessContext) -> list[StepView]:
 def rewind(
     thread_id: str, checkpoint_id: str, ctx: AccessContext, *, patch: dict[str, Any]
 ) -> RunStatus:
-    """Fork from an earlier checkpoint with an edited state and resume (stretch)."""
-    raise NotImplementedError("contract stub: implemented by the agent-workflow module")
+    """Fork from an earlier checkpoint with an edited state and resume (stretch).
+
+    `checkpoint_id` is a `StepView.checkpoint_id` from `list_steps`; `patch` may set plan and
+    source fields only. The original branch's checkpoints are kept.
+    """
+    return default_service().rewind(thread_id, checkpoint_id, ctx, patch=patch)
