@@ -51,6 +51,7 @@ __all__ = [
     "popular_searches",
     "record_answer",
     "record_search",
+    "refresh_popular_searches",
     "rename",
     "set_visibility",
 ]
@@ -108,11 +109,17 @@ def get_session(session_id: UUID, ctx: AccessContext) -> SessionView:
 
 
 def popular_searches(*, limit: int = 10, window_days: int = 30) -> list[PopularSearch]:
-    raise NotImplementedError("contract stub: implemented by the sessions module")
+    """Popular public query text with counts (no results). Refreshes the view if > 10 min old."""
+    return _service().popular_searches(limit=limit, window_days=window_days)
+
+
+def refresh_popular_searches() -> None:
+    """Refresh the popular-searches view now (additive helper: on-demand refresh)."""
+    _service().refresh_popular_searches()
 
 
 def add_session_file(
     session_id: UUID, ctx: AccessContext, *, path: Path, filename: str
 ) -> SessionFileView:
     """Stretch: ingest an uploaded file into this session (via ingestion.ingest_upload)."""
-    raise NotImplementedError("contract stub: implemented by the sessions module")
+    return _service().add_session_file(session_id, ctx, path=path, filename=filename)

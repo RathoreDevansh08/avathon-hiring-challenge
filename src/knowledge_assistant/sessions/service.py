@@ -1,18 +1,24 @@
 """Session use cases. The engine and clock are injected; `api.py` wires the process defaults."""
 
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Protocol
 from uuid import UUID, uuid4
 
 from sqlalchemy import Engine
 
 from knowledge_assistant.agent_workflow import RunView
 from knowledge_assistant.identity import AccessContext
+from knowledge_assistant.ingestion import ingest_upload
 from knowledge_assistant.retrieval import DocumentResults, SearchRequest
+from knowledge_assistant.sample_data import SourceMeta
 from knowledge_assistant.sessions import repository as repo
 from knowledge_assistant.sessions import rules
 from knowledge_assistant.sessions.models import (
     Page,
+    PopularSearch,
+    SessionFileView,
     SessionNotFound,
     SessionSummary,
     SessionView,
@@ -20,6 +26,15 @@ from knowledge_assistant.sessions.models import (
 )
 
 Clock = Callable[[], datetime]
+POPULAR_MAX_AGE = timedelta(minutes=10)  # SPEC-sessions: refreshed every 10 min or on demand
+
+
+class IngestUpload(Protocol):
+    """Signature of `ingestion.ingest_upload`; injected so tests need no ingestion pipeline."""
+
+    def __call__(
+        self, path: Path, meta: SourceMeta, *, owner_user_id: UUID, session_id: UUID
+    ) -> str: ...
 
 
 def utc_now() -> datetime:
@@ -29,9 +44,18 @@ def utc_now() -> datetime:
 class SessionService:
     """All writes are owner-only; reads apply the viewer's ACL (see `get_session`)."""
 
-    def __init__(self, engine: Engine, *, clock: Clock = utc_now) -> None:
+    def __init__(
+        self,
+        engine: Engine,
+        *,
+        clock: Clock = utc_now,
+        ingest: IngestUpload = ingest_upload,
+        popular_max_age: timedelta = POPULAR_MAX_AGE,
+    ) -> None:
         self._engine = engine
         self._clock = clock
+        self._ingest = ingest
+        self._popular_max_age = popular_max_age
 
     # --- lifecycle (T8.2) -------------------------------------------------------------------
 
@@ -159,3 +183,63 @@ class SessionService:
                 session_id=session_id,
             )
         return rules.session_view(session, queries, files, accessible, viewer_id=ctx.user_id)
+
+    # --- popular searches (T8.4) ------------------------------------------------------------
+
+    def refresh_popular_searches(self) -> None:
+        """Refresh `mv_popular_searches` now (on demand)."""
+        with self._engine.begin() as conn:
+            repo.refresh_popular_searches(conn)
+
+    def popular_searches(self, *, limit: int = 10, window_days: int = 30) -> list[PopularSearch]:
+        """Normalized query text and counts from public sessions only; never results/answers."""
+        page_size = rules.clamp_limit(limit)
+        days = rules.check_window_days(window_days)
+        with self._engine.begin() as conn:
+            if days == rules.POPULAR_VIEW_WINDOW_DAYS:
+                repo.refresh_popular_searches_if_stale(conn, max_age=self._popular_max_age)
+                rows = repo.popular_from_view(conn, limit=page_size)
+            else:
+                # The view bakes in a 30-day window; other windows aggregate live (same rules).
+                rows = repo.popular_live(conn, window_days=days, limit=page_size)
+        return [PopularSearch(query=r.query, count=r.count, last_used=r.last_used) for r in rows]
+
+    # --- session uploads (T8.4, stretch) ----------------------------------------------------
+
+    def add_session_file(
+        self, session_id: UUID, ctx: AccessContext, *, path: Path, filename: str
+    ) -> SessionFileView:
+        doc_format = rules.upload_format(filename, path.stat().st_size)
+        with self._engine.connect() as conn:
+            rules.ensure_owner(repo.get_session(conn, session_id), ctx.user_id)
+            number = repo.count_session_files(conn, session_id) + 1
+            doc_id = rules.upload_doc_id(session_id, number)
+            while repo.doc_id_taken(conn, doc_id):
+                number += 1
+                doc_id = rules.upload_doc_id(session_id, number)
+        now = self._clock()
+        meta = rules.upload_meta(
+            doc_id=doc_id,
+            session_id=session_id,
+            filename=filename,
+            doc_format=doc_format,
+            ctx=ctx,
+            now=now,
+        )
+        # Ingestion runs outside any sessions transaction: it is slow and owns its own writes.
+        ingested_doc_id = self._ingest(path, meta, owner_user_id=ctx.user_id, session_id=session_id)
+        with self._engine.begin() as conn:
+            rules.ensure_owner(repo.get_session(conn, session_id, for_update=True), ctx.user_id)
+            row = repo.insert_file(
+                conn,
+                file_id=uuid4(),
+                session_id=session_id,
+                doc_id=ingested_doc_id,
+                filename=filename,
+                uploaded_by=ctx.user_id,
+                now=now,
+            )
+            repo.touch(conn, session_id, now=now, title_if_unset=None)
+        return SessionFileView(
+            doc_id=row.doc_id, filename=row.filename, uploaded_at=row.uploaded_at
+        )

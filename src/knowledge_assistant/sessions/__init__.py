@@ -22,6 +22,7 @@ from knowledge_assistant.sessions.api import (
     popular_searches,
     record_answer,
     record_search,
+    refresh_popular_searches,
     rename,
     set_visibility,
 )
@@ -48,6 +49,7 @@ __all__ = [
     "popular_searches",
     "record_answer",
     "record_search",
+    "refresh_popular_searches",
     "rename",
     "set_visibility",
 ]

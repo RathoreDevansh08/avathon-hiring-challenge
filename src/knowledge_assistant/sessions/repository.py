@@ -5,12 +5,12 @@ transactions.
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from uuid import UUID
 
 from sqlalchemy import Connection, text
 
-from knowledge_assistant.sessions.records import FileRow, QueryRow, SessionRow
+from knowledge_assistant.sessions.records import FileRow, PopularRow, QueryRow, SessionRow
 
 # Statements are complete literals (no string building), so every value is a bound parameter.
 _SELECT_SESSION = """
@@ -84,6 +84,28 @@ SELECT d.doc_id
  WHERE d.doc_id = ANY(CAST(:doc_ids AS text[]))
    AND (d.access_item_ids && CAST(:access_item_ids AS text[])
         OR (d.owner_user_id::text = :viewer_id AND d.session_id::text = :session_id))
+"""
+
+_SELECT_POPULAR_FROM_VIEW = """
+SELECT query, count, last_used
+  FROM sessions.mv_popular_searches
+ ORDER BY count DESC, last_used DESC, query
+ LIMIT :limit
+"""
+
+# Same normalization and visibility rules as mv_popular_searches, for non-default windows.
+_SELECT_POPULAR_LIVE = """
+SELECT lower(btrim(regexp_replace(q.query, '\\s+', ' ', 'g'))) AS query,
+       count(*)::integer                                       AS count,
+       max(q.created_at)                                       AS last_used
+  FROM sessions.session_queries q
+  JOIN sessions.search_sessions s ON s.id = q.session_id
+ WHERE s.visibility = 'public'
+   AND s.archived_at IS NULL
+   AND q.created_at >= now() - make_interval(days => :days)
+ GROUP BY 1
+ ORDER BY count DESC, last_used DESC, query
+ LIMIT :limit
 """
 
 _SELECT_QUERY = """
@@ -162,7 +184,7 @@ def mark_archived(conn: Connection, session_id: UUID, *, now: datetime) -> None:
     )
 
 
-def touch(conn: Connection, session_id: UUID, *, now: datetime, title_if_unset: str) -> None:
+def touch(conn: Connection, session_id: UUID, *, now: datetime, title_if_unset: str | None) -> None:
     """Bump updated_at; set the derived title only when the user has not chosen one."""
     conn.execute(
         text(
@@ -287,3 +309,83 @@ def accessible_doc_ids(
         },
     ).scalars()
     return {str(doc_id) for doc_id in rows}
+
+
+# --- popular searches ----------------------------------------------------------------------
+
+
+def refresh_popular_searches(conn: Connection) -> None:
+    conn.execute(text("SELECT sessions.refresh_popular_searches()"))
+
+
+def refresh_popular_searches_if_stale(conn: Connection, *, max_age: timedelta) -> bool:
+    refreshed = conn.execute(
+        text("SELECT sessions.refresh_popular_searches_if_stale(:max_age)"), {"max_age": max_age}
+    ).scalar_one()
+    return bool(refreshed)
+
+
+def popular_from_view(conn: Connection, *, limit: int) -> list[PopularRow]:
+    rows = conn.execute(text(_SELECT_POPULAR_FROM_VIEW), {"limit": limit}).mappings()
+    return [PopularRow(**row) for row in rows]
+
+
+def popular_live(conn: Connection, *, window_days: int, limit: int) -> list[PopularRow]:
+    rows = conn.execute(
+        text(_SELECT_POPULAR_LIVE), {"days": window_days, "limit": limit}
+    ).mappings()
+    return [PopularRow(**row) for row in rows]
+
+
+# --- session files -------------------------------------------------------------------------
+
+
+def count_session_files(conn: Connection, session_id: UUID) -> int:
+    count = conn.execute(
+        text("SELECT count(*) FROM sessions.session_files WHERE session_id = :sid"),
+        {"sid": session_id},
+    ).scalar_one()
+    return int(count)
+
+
+def doc_id_taken(conn: Connection, doc_id: str) -> bool:
+    """Read-only check in ingestion's docs.documents, so generated upload ids never collide."""
+    found = conn.execute(
+        text("SELECT 1 FROM docs.documents WHERE doc_id = :doc_id"), {"doc_id": doc_id}
+    ).first()
+    return found is not None
+
+
+def insert_file(
+    conn: Connection,
+    *,
+    file_id: UUID,
+    session_id: UUID,
+    doc_id: str,
+    filename: str,
+    uploaded_by: UUID,
+    now: datetime,
+) -> FileRow:
+    row = (
+        conn.execute(
+            text(
+                "INSERT INTO sessions.session_files "
+                "(id, session_id, doc_id, filename, uploaded_by, uploaded_at) "
+                "VALUES (:id, :sid, :doc_id, :filename, :uploaded_by, :now) "
+                "ON CONFLICT (session_id, doc_id) DO UPDATE "
+                "SET filename = EXCLUDED.filename, uploaded_at = EXCLUDED.uploaded_at "
+                "RETURNING id, session_id, doc_id, filename, uploaded_by, uploaded_at"
+            ),
+            {
+                "id": file_id,
+                "sid": session_id,
+                "doc_id": doc_id,
+                "filename": filename,
+                "uploaded_by": uploaded_by,
+                "now": now,
+            },
+        )
+        .mappings()
+        .one()
+    )
+    return FileRow(**row)

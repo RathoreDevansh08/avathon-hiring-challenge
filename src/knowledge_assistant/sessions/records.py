@@ -35,6 +35,13 @@ class QueryRow:
 
 
 @dataclass(frozen=True, slots=True)
+class PopularRow:
+    query: str
+    count: int
+    last_used: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class FileRow:
     id: UUID
     session_id: UUID
