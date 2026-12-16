@@ -1,0 +1,44 @@
+{
+  "doc_id": "FIX-MTG-002",
+  "sub_type": "meeting",
+  "title": "FixVolt renewal sync #2",
+  "source_system": "teams_meetings",
+  "source_url": "https://fixtures.example/FIX-MTG-002",
+  "format": "md",
+  "container": {
+    "kind": "meeting_series",
+    "id": "fx-series-renewal"
+  },
+  "access_item_ids": [
+    "fx-mtg-renewal"
+  ],
+  "owning_team": "fx-legal",
+  "people": [
+    {
+      "person": "fx.mira",
+      "role": "organizer"
+    },
+    {
+      "person": "fx.ines",
+      "role": "attendee",
+      "attrs": {
+        "attended": true
+      }
+    },
+    {
+      "person": "fx.tomas",
+      "role": "attendee",
+      "attrs": {
+        "attended": true
+      }
+    }
+  ],
+  "created_at": "2026-02-17T09:00:00Z",
+  "updated_at": "2026-02-17T09:00:00Z",
+  "event_at": "2026-02-17T09:00:00Z",
+  "attributes": {
+    "occurrence_no": 2,
+    "duration_min": 15
+  },
+  "series_id": "fx-series-renewal"
+}

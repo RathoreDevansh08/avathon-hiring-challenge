@@ -1,0 +1,16 @@
+{
+  "channel": "fx-grid",
+  "team": "Grid Ops",
+  "messages": [
+    {
+      "author": "fx.ines",
+      "posted_at": "2026-02-05T10:00:00Z",
+      "text": "Does the FixVolt contract cover inverter firmware updates?"
+    },
+    {
+      "author": "fx.tomas",
+      "posted_at": "2026-02-05T10:05:00Z",
+      "text": "Yes, firmware updates are in scope until expiry."
+    }
+  ]
+}

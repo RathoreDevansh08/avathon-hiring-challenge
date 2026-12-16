@@ -1,0 +1,246 @@
+{
+  "FIX-EML-001": {
+    "summary_1line": "Mira tells Tomas the FixVolt notice period is 90 days.",
+    "topics": [
+      "contract-renewal"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "FixVolt",
+        "type": "org",
+        "span": "the FixVolt contract renewal notice period is 90 days"
+      },
+      {
+        "name": "Orion",
+        "type": "project",
+        "span": "I will check the Orion budget before Friday"
+      }
+    ],
+    "people_mentioned": [
+      {
+        "name": "Mira",
+        "span": "Thanks Mira."
+      }
+    ],
+    "doc_mentions": [
+      {
+        "text": "the FixVolt contract",
+        "span": "the FixVolt contract renewal notice period"
+      }
+    ],
+    "key_dates": [],
+    "decisions": [],
+    "action_items": [
+      {
+        "text": "check the Orion budget",
+        "owner": "Tomas",
+        "status": "open",
+        "span": "I will check the Orion budget before Friday"
+      }
+    ]
+  },
+  "FIX-EML-002": {
+    "summary_1line": "Ines follows up: notice goes out by 1 March.",
+    "topics": [
+      "contract-renewal"
+    ],
+    "entities_mentioned": [],
+    "people_mentioned": [],
+    "doc_mentions": [
+      {
+        "text": "FixVolt renewal sync #1",
+        "span": "Following up on the FixVolt renewal sync #1"
+      }
+    ],
+    "key_dates": [
+      {
+        "kind": "deadline",
+        "date": "2026-03-01",
+        "span": "send the notice by 2026-03-01"
+      }
+    ],
+    "decisions": [],
+    "action_items": []
+  },
+  "FIX-TMS-001": {
+    "summary_1line": "Firmware updates are covered by the FixVolt contract.",
+    "topics": [
+      "inverter-firmware",
+      "contract-renewal"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "inverter firmware",
+        "type": "system",
+        "span": "cover inverter firmware updates"
+      },
+      {
+        "name": "FixVolt",
+        "type": "org",
+        "span": "Does the FixVolt contract cover"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [
+      {
+        "text": "the FixVolt contract",
+        "span": "Does the FixVolt contract cover"
+      }
+    ],
+    "key_dates": [],
+    "decisions": [],
+    "action_items": []
+  },
+  "FIX-MTG-001": {
+    "summary_1line": "The team decides to renew FixVolt for a year.",
+    "topics": [
+      "contract-renewal"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "FixVolt",
+        "type": "org",
+        "span": "the FixVolt contract is 90 days"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [
+      {
+        "text": "the FixVolt contract",
+        "span": "The notice period in the FixVolt contract"
+      }
+    ],
+    "key_dates": [],
+    "decisions": [
+      {
+        "text": "renew for one more year",
+        "decided_by": "Mira",
+        "span": "Mira: Decision: we renew for one more year"
+      }
+    ],
+    "action_items": [
+      {
+        "text": "draft the renewal letter",
+        "owner": "Tomas",
+        "due": "2026-02-20",
+        "status": "open",
+        "span": "Tomas: I will draft the renewal letter by 2026-02-20"
+      }
+    ]
+  },
+  "FIX-MTG-002": {
+    "summary_1line": "FixVolt accepted the renewal.",
+    "topics": [
+      "contract-renewal",
+      "inverter-firmware"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "FixVolt",
+        "type": "org",
+        "span": "FixVolt accepted the renewal"
+      },
+      {
+        "name": "Orion",
+        "type": "project",
+        "span": "Orion firmware rollout can continue"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [],
+    "key_dates": [],
+    "decisions": [],
+    "action_items": []
+  },
+  "FIX-CON-001": {
+    "summary_1line": "Maintenance agreement with FixVolt, 90-day renewal notice.",
+    "topics": [
+      "contract-renewal",
+      "pricing"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "FixVolt GmbH",
+        "type": "org",
+        "span": "between Avathon and FixVolt GmbH"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [],
+    "key_dates": [
+      {
+        "kind": "renewal",
+        "date": "2027-01-14",
+        "span": "before expiry on 2027-01-14"
+      },
+      {
+        "kind": "renewal",
+        "date": "2027-02-14",
+        "span": "before expiry on 2027-01-14"
+      }
+    ]
+  },
+  "FIX-SOP-001": {
+    "summary_1line": "Old outage procedure.",
+    "topics": [
+      "outage-handling"
+    ],
+    "entities_mentioned": [],
+    "people_mentioned": [],
+    "doc_mentions": [],
+    "key_dates": []
+  },
+  "FIX-SOP-002": {
+    "summary_1line": "Current outage procedure.",
+    "topics": [
+      "outage-handling",
+      "monitoring-alerting"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "billing engine",
+        "type": "system",
+        "span": "in the billing engine"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [],
+    "key_dates": []
+  },
+  "FIX-GHI-001": {
+    "summary_1line": "Renewal reminders are not sent.",
+    "topics": [
+      "billing"
+    ],
+    "entities_mentioned": [
+      {
+        "name": "billing engine",
+        "type": "system",
+        "span": "The billing engine does not send"
+      }
+    ],
+    "people_mentioned": [],
+    "doc_mentions": [],
+    "key_dates": []
+  },
+  "FIX-GHP-001": {
+    "summary_1line": "Sends renewal reminders.",
+    "topics": [
+      "billing",
+      "contract-renewal"
+    ],
+    "entities_mentioned": [],
+    "people_mentioned": [],
+    "doc_mentions": [
+      {
+        "text": "FIX-CON-001",
+        "span": "required by FIX-CON-001"
+      },
+      {
+        "text": "#37",
+        "span": "Closes #37"
+      }
+    ],
+    "key_dates": []
+  }
+}

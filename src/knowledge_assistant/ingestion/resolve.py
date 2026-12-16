@@ -312,7 +312,13 @@ class Resolver:
     def _fulltext_hit(self, name: str, kind: RegistryKind, type_: str | None) -> Resolution | None:
         if self._fulltext is None or len(name.strip()) < 3:
             return None
-        hits = self._fulltext.search(name, kind=kind, type=type_, limit=2)
+        known = self.registry.index(kind, type_).names
+        # the graph may hold nodes Postgres doesn't (stale projection): only registry ids count
+        hits = [
+            hit
+            for hit in self._fulltext.search(name, kind=kind, type=type_, limit=5)
+            if hit[0] in known
+        ][:2]
         if not hits or hits[0][1] < self._fulltext_min_score:
             return None
         if len(hits) > 1 and hits[0][1] < hits[1][1] * FULLTEXT_MARGIN:

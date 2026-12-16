@@ -1,0 +1,37 @@
+{
+  "doc_id": "FIX-GHI-001",
+  "sub_type": "github_issue",
+  "title": "Renewal reminder emails not sent",
+  "source_system": "github",
+  "source_url": "https://fixtures.example/FIX-GHI-001",
+  "format": "json",
+  "container": {
+    "kind": "repo",
+    "id": "fx-repo-billing"
+  },
+  "access_item_ids": [
+    "fx-repo-billing"
+  ],
+  "owning_team": "fx-platform",
+  "people": [
+    {
+      "person": "fx.olu",
+      "role": "author"
+    },
+    {
+      "person": "fx.tomas",
+      "role": "assignee"
+    }
+  ],
+  "created_at": "2026-02-15T09:00:00Z",
+  "updated_at": "2026-02-15T09:00:00Z",
+  "event_at": "2026-02-15T09:00:00Z",
+  "attributes": {
+    "repo": "avathon/fx-billing",
+    "number": 37,
+    "state": "closed",
+    "labels": [
+      "bug"
+    ]
+  }
+}

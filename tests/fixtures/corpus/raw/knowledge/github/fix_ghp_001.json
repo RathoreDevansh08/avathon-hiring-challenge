@@ -1,0 +1,13 @@
+{
+  "title": "Send renewal reminders",
+  "author": "fx.olu",
+  "created_at": "2026-02-18T09:00:00Z",
+  "body": "Closes #37. Implements the renewal reminder required by FIX-CON-001.",
+  "state": "merged",
+  "comments": [
+    {
+      "author": "fx.tomas",
+      "body": "LGTM"
+    }
+  ]
+}
