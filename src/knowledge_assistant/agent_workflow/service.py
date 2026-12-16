@@ -91,7 +91,9 @@ def first_seen_checkpoints(history: list[StateSnapshot]) -> dict[str, str]:
     """step_id → id of the first checkpoint (oldest first) whose state contains that step."""
     seen: dict[str, str] = {}
     for snapshot in history:
-        for step in AgentState.model_validate(snapshot.values).steps:
+        # The pre-`__start__` checkpoint holds only defaults, not a full AgentState.
+        for raw in snapshot.values.get("steps", []):
+            step = StepRecord.model_validate(raw)
             seen.setdefault(step.step_id, checkpoint_id_of(snapshot))
     return seen
 
