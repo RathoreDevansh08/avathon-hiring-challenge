@@ -64,7 +64,10 @@ def render(ctx: AccessContext) -> None:
     cols[0].checkbox(
         "Use my whole accessible corpus (not just these results)",
         key=state.RUN_WHOLE_CORPUS,
-        value=not has_results,
+        # A keyed widget keeps its first value across reruns, so the default must not depend on
+        # whether a search has run yet. Without results the run uses the whole corpus anyway.
+        value=False,
+        disabled=not has_results,
     )
     cols[1].toggle(
         "Auto-approve steps",
